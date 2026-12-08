@@ -1,0 +1,331 @@
+import type { Project, ProjectCategory, ProjectStatus } from "@/types";
+
+/* ──────────────────────────────────────────────────────────────
+   PROJECT DATA — source of truth for the gallery and case studies.
+
+   Rules:
+   • "completed" ......... only what the resume documents as built.
+   • "in-development" .... what the code genuinely does today + what is planned.
+   • "concept" ........... proposed work. Never describe it as built.
+   • repo / demo / screenshots stay undefined until real, public URLs exist.
+
+   Sources: SumitPachkore_RESUME.pdf (Nov 2026), ssc-platform repository
+   README + commit history (Dec 2026), IPABOTS "Ticket Diagram.pdf".
+   ────────────────────────────────────────────────────────────── */
+
+export const statusMeta: Record<ProjectStatus, { label: string; short: string; description: string }> = {
+  completed: { label: "Completed", short: "LIVE · DONE", description: "Built and documented." },
+  "in-development": { label: "In development", short: "IN BUILD", description: "Working code exists; parts are still planned." },
+  concept: { label: "Concept", short: "PROPOSED", description: "Designed, not yet built." },
+};
+
+export const categoryMeta: Record<ProjectCategory, string> = {
+  agentic: "Agentic & Automation",
+  generative: "Generative AI",
+  "ml-vision": "ML & Vision",
+  security: "Security",
+  product: "Product",
+};
+
+export const projects: Project[] = [
+  {
+    slug: "sahyadri-scholars",
+    index: "01",
+    title: "Sahyadri Scholars",
+    shortTitle: "Sahyadri Scholars",
+    kicker: "AI-assisted learning platform · Maharashtra SSC",
+    summary:
+      "A visual learning platform for Maharashtra SSC students: one short video per topic in English and Marathi, quizzes, progress tracking and an admin studio, with lesson videos produced from AI-written scripts.",
+    status: "in-development",
+    statusNote: "Working prototype with Std 10 demo content. Not yet used by real students.",
+    categories: ["product", "generative"],
+    stack: ["python", "fastapi", "postgresql", "sql", "docker", "github", "prompt-engineering", "llms"],
+    problem:
+      "SSC students learn mostly from dense textbook pages. Visual, bilingual explanations that follow the board syllabus chapter by chapter are hard to find, and teachers have no easy way to publish them.",
+    goals: [
+      "Explain every topic with a short visual lesson in the student's language.",
+      "Keep content organised exactly like the board syllabus: class › subject › chapter › topic.",
+      "Let a single admin publish, reorder and maintain content without touching code.",
+      "Protect students' data and lesson media from the start.",
+    ],
+    built: [
+      "Installable student web app (PWA) with sign-up, sign-in and an editable profile.",
+      "Course-style learning UI: subjects, chapter drill-down, topic mastery and progress bars.",
+      "One video per topic with English and Marathi voice tracks; the voice follows the app language.",
+      "Topic quizzes with retry, plus community doubts answered by verified teachers.",
+      "Admin dashboard: student database (search, edit, CSV export, password reset), per-class content studio, drag-to-reorder chapters and topics.",
+      "Lesson videos served only through short-lived signed links; passwords stored as salted PBKDF2 hashes.",
+      "Optional AI tutor that switches on when an API key is configured.",
+      "Plans and purchase flow in demo mode (no money moves without payment keys).",
+      "CI on every push: smoke tests on SQLite and Postgres 16, then a Docker image.",
+    ],
+    planned: [
+      "Std 8 and 9 content alongside the Std 10 demo content.",
+      "Permanent storage for lesson videos.",
+      "Real payments, privacy and parental-consent review before any real student uses it.",
+      "More AI-produced material: study notes, revision sheets and practice questions.",
+    ],
+    implementation: [
+      {
+        heading: "Content pipeline",
+        body: "Topic explanations start as AI-written video scripts, in English with Marathi versions. Each finished topic video, with its English and Marathi voice tracks, is uploaded through the admin studio.",
+      },
+      {
+        heading: "One service, two databases",
+        body: "A single FastAPI service serves the student app, the admin dashboard and the API. It uses PostgreSQL when DATABASE_URL is set and falls back to SQLite locally; tables are created on start.",
+      },
+      {
+        heading: "Per-class isolation",
+        body: "Students only ever see their own class: subjects, lessons, quizzes and progress are filtered by the class in their profile, and that class is set by the admin, not the student.",
+      },
+    ],
+    challenges: [
+      "Students are minors, so privacy, consent wording and data minimisation have to be settled before launch.",
+      "Free hosting tiers have temporary disks: video storage has to move off the app server.",
+      "Long chapter names widened the page on phones and had to be handled explicitly.",
+    ],
+    architectureId: "sahyadri",
+    visual: "classroom",
+  },
+  {
+    slug: "market-intelligence",
+    index: "02",
+    title: "Real-Time Market Intelligence Platform",
+    shortTitle: "Market Intelligence",
+    kicker: "Multi-agent n8n workflow · LLM risk analysis",
+    summary:
+      "A scheduled multi-agent workflow that gathers the last 24 hours of competitor news and social signals from live APIs, summarises them with LLM chains, classifies risk and alerts a human before anything goes out.",
+    status: "completed",
+    statusNote: "Built and documented on the resume.",
+    categories: ["agentic", "generative"],
+    stack: ["n8n", "openai", "gemini", "rest-apis", "gmail", "sheets", "structured-outputs", "ai-agents", "agentic-workflows", "tool-calling", "prompt-engineering", "llms"],
+    problem:
+      "Tracking competitors means reading a constant stream of news and social posts. Doing it by hand is slow and inconsistent, and a fully automatic system can send out wrong conclusions.",
+    goals: [
+      "Collect competitor signals automatically on a schedule.",
+      "Turn raw articles into short summaries with a consistent risk label.",
+      "Escalate only what matters, with a person approving before action.",
+      "Keep an auditable record of every run.",
+    ],
+    built: [
+      "Scheduled multi-agent n8n workflow collecting 24-hour competitor news and social signals from SerpAPI and NewsAPI.",
+      "LLM chains (OpenAI / Gemini) that summarise findings and classify risk as Low, Medium or High.",
+      "Structured JSON outputs enforced with an output parser and n8n's Information Extractor.",
+      "Gmail human-in-the-loop approval step.",
+      "Email alerts triggered for Medium and High risk.",
+      "Every run logged to Google Sheets.",
+    ],
+    implementation: [
+      { heading: "Agents with narrow jobs", body: "Collection, summarisation and classification are separate steps, so each prompt stays short and each output can be checked on its own." },
+      { heading: "Structure before action", body: "Model output is parsed into fixed JSON fields before any routing decision. A response that does not fit the schema cannot trigger an alert." },
+      { heading: "Human in the loop", body: "A Gmail approval gate sits between the model's judgement and the outgoing alert." },
+    ],
+    architectureId: "market-intel",
+    visual: "signal",
+  },
+  {
+    slug: "secure-code-review",
+    index: "03",
+    title: "Secure Code Review Assistant",
+    shortTitle: "Secure Code Review",
+    kicker: "AI security tool · static analysis + LLM",
+    summary:
+      "A web-based code security tool that runs Bandit and ESLint to detect potential vulnerabilities, then uses Gemini to explain each finding in plain language and suggest a fix, with scan history and rescan verification.",
+    status: "completed",
+    statusNote: "Built and documented on the resume.",
+    categories: ["security", "generative"],
+    stack: ["python", "bandit", "eslint", "gemini", "llms", "prompt-engineering"],
+    problem:
+      "Static analysers are accurate but terse: their warnings are hard for newer developers to act on. LLMs explain well but should not be trusted to find vulnerabilities on their own.",
+    goals: [
+      "Detect issues with proven static analysers, not with the model.",
+      "Explain every finding in plain language with a concrete fix.",
+      "Prove that a fix worked by scanning again.",
+    ],
+    built: [
+      "Web-based scanner wrapping Bandit (Python) and ESLint (JavaScript).",
+      "Gemini integration that explains findings in plain language and suggests fixes.",
+      "Scan history, and rescan verification to confirm a fix.",
+    ],
+    implementation: [
+      { heading: "Detection and explanation are separate", body: "The analysers decide what is a finding; Gemini only explains and suggests. The model cannot invent or hide a vulnerability." },
+      { heading: "Closing the loop", body: "A rescan re-runs the same analysers on the edited code, so a fix is verified by the tool, not by the model's opinion." },
+    ],
+    architectureId: "code-review",
+    visual: "scanner",
+  },
+  {
+    slug: "ticket-classification",
+    index: "04",
+    title: "IPABOTS Ticket Classification",
+    shortTitle: "Ticket Classification",
+    kicker: "Internship project · Vertex AI",
+    summary:
+      "An end-to-end ML pipeline on Google Cloud Vertex AI that classifies support tickets and auto-routes them by keywords and intent, with confidence filtering and a retraining loop.",
+    status: "completed",
+    statusNote: "Internship project at IPABOTS, Jun – Jul 2025.",
+    categories: ["ml-vision"],
+    period: "Jun 2025 – Jul 2025",
+    context: "Internship project · IPABOTS",
+    stack: ["python", "vertex-ai", "gcp", "scikit-learn", "pandas", "nlp", "numpy"],
+    problem:
+      "Support tickets arrive as free text and have to reach the right team. Manual triage is slow, and a model that routes confidently-wrong tickets is worse than no model.",
+    goals: [
+      "Route tickets automatically by intent.",
+      "Let known keywords override the model where the business rule is certain.",
+      "Never auto-route a prediction the model is unsure about.",
+      "Improve the model from its own uncertain cases.",
+    ],
+    built: [
+      "End-to-end pipeline: data preparation and cleaning, train/test split, Google Cloud Storage, Vertex AI classification.",
+      "Preprocessing, feature engineering and validation.",
+      "Keyword overrides for special cases and confidence-score filtering.",
+      "Retraining workflow that flags predictions below 75% confidence as business-exception tickets.",
+    ],
+    results: ["The retraining workflow improved accuracy by 10–15% over time (as recorded on the resume)."],
+    architectureId: "tickets",
+    visual: "tickets",
+  },
+  {
+    slug: "ai-film-director",
+    index: "05",
+    title: "AI Film Director",
+    shortTitle: "AI Film Director",
+    kicker: "Script-to-production planning · multi-agent",
+    summary:
+      "A proposed AI-assisted workflow that turns a script into a scene-by-scene production plan: characters, locations, props, storyboard descriptions and image/video prompts that keep visual continuity.",
+    status: "concept",
+    statusNote: "Concept. Architecture designed, not yet implemented.",
+    categories: ["agentic", "generative"],
+    stack: ["llms", "ai-agents", "agentic-workflows", "structured-outputs", "prompt-engineering", "python"],
+    problem:
+      "Pre-production turns a script into breakdowns, shot lists and boards by hand. Generative image and video tools need consistent, detailed prompts, and continuity drifts between scenes.",
+    goals: [
+      "Break a script into scenes, characters, locations and props automatically.",
+      "Keep a single reference sheet per character and location so every prompt stays consistent.",
+      "Produce storyboard descriptions and generation prompts a director can edit.",
+    ],
+    planned: [
+      "Script upload and parsing into scenes.",
+      "Character, location and prop extraction into a shared 'production bible'.",
+      "Scene-by-scene production plans and cinematic storyboard descriptions.",
+      "Image and video prompt generation that reuses the bible for continuity.",
+      "Continuity checker that flags prompts contradicting earlier scenes.",
+    ],
+    architectureId: "film-director",
+    visual: "storyboard",
+  },
+  {
+    slug: "business-agent",
+    index: "06",
+    title: "Autonomous Business Agent",
+    shortTitle: "Business Agent",
+    kicker: "Operations agent · tools + approvals",
+    summary:
+      "A proposed AI operations agent that reads email, creates tasks, schedules meetings, updates spreadsheets, drafts reports and follows up, with a person approving anything that leaves the building.",
+    status: "concept",
+    statusNote: "Concept. Builds on patterns proven in the Market Intelligence workflow.",
+    categories: ["agentic"],
+    stack: ["ai-agents", "tool-calling", "agentic-workflows", "n8n", "gmail", "sheets", "rest-apis", "llms"],
+    problem:
+      "Small teams lose hours to inbox triage, scheduling and status reports: repetitive work that still needs judgement.",
+    goals: ["Handle routine operations end to end.", "Ask for approval before sending or committing anything.", "Leave an auditable log of every action."],
+    planned: [
+      "Email processing: classify, extract requests, draft replies.",
+      "Task management and meeting scheduling.",
+      "Spreadsheet updates and generated reports.",
+      "Follow-up automation with human approval gates.",
+    ],
+    visual: "inbox",
+  },
+  {
+    slug: "business-intelligence",
+    index: "07",
+    title: "AI Business Intelligence Analyst",
+    shortTitle: "BI Analyst",
+    kicker: "Natural-language analytics",
+    summary:
+      "A proposed analytics product where users ask questions about business data in plain language and get validated SQL, charts, trends and automated reports.",
+    status: "concept",
+    statusNote: "Concept. A rule-based slice of it runs in the Signal Lab.",
+    categories: ["generative", "agentic"],
+    stack: ["llms", "sql", "structured-outputs", "python", "pandas", "power-bi"],
+    problem: "Business questions wait in an analyst's queue because answering them needs SQL.",
+    goals: ["Translate questions into safe, read-only SQL.", "Show the query, not just the answer.", "Summarise trends in plain language."],
+    planned: [
+      "Schema-aware SQL generation with read-only validation.",
+      "Automatic chart selection.",
+      "Trend identification and narrative summaries.",
+      "Scheduled automated reports.",
+    ],
+    architectureId: "bi-analyst",
+    visual: "query",
+  },
+  {
+    slug: "document-intelligence",
+    index: "08",
+    title: "Intelligent Document Processing",
+    shortTitle: "Document Intelligence",
+    kicker: "OCR · extraction · validation",
+    summary:
+      "A proposed system that classifies documents, reads them with OCR, extracts structured fields, validates them, summarises them and flags inconsistencies for review.",
+    status: "concept",
+    statusNote: "Concept. An extraction demo runs in the Signal Lab.",
+    categories: ["generative", "ml-vision"],
+    stack: ["llms", "structured-outputs", "python", "nlp", "prompt-engineering"],
+    problem: "Invoices, forms and letters arrive as images and PDFs. Re-typing fields is slow and error-prone.",
+    goals: ["Extract fields into a fixed schema.", "Validate them with deterministic rules.", "Send only uncertain documents to a human."],
+    planned: [
+      "Document classification and OCR.",
+      "Structured field extraction with confidence per field.",
+      "Field validation and inconsistency detection (e.g. totals vs line items).",
+      "Document summarisation and human review queue.",
+    ],
+    architectureId: "doc-intel",
+    visual: "document",
+  },
+  {
+    slug: "traffic-monitoring",
+    index: "09",
+    title: "Intelligent Traffic Monitoring",
+    shortTitle: "Traffic Monitoring",
+    kicker: "Computer vision · traffic analysis",
+    summary:
+      "A proposed computer-vision system that detects and classifies vehicles in camera footage, estimates traffic density and analyses congestion over time.",
+    status: "concept",
+    statusNote: "Concept. Not yet implemented.",
+    categories: ["ml-vision"],
+    stack: ["python", "tensorflow", "cnn", "numpy", "pandas"],
+    problem: "Traffic is usually counted by hand or by fixed sensors, so congestion data is sparse and late.",
+    goals: ["Count and classify vehicles from ordinary video.", "Estimate density per lane and time window.", "Surface congestion patterns."],
+    planned: ["Vehicle detection.", "Vehicle classification.", "Traffic density estimation.", "Congestion analysis and reporting."],
+    visual: "traffic",
+  },
+];
+
+/** Smaller academic work from the resume: listed, not given case-study routes. */
+export const academicProjects = [
+  { title: "Meal Suggestion System", stack: ["python", "flask"], description: "Suggests personalised diet plans from health reports (blood sugar, cholesterol, BMI)." },
+  { title: "Image Classification System", stack: ["tensorflow", "cnn", "python"], description: "TensorFlow CNN for image classification, evaluated on accuracy and validation metrics." },
+  { title: "User Authentication System", stack: ["flask", "mysql", "python"], description: "Secure registration, login and OTP verification with Flask and MySQL backend APIs." },
+];
+
+export const projectBySlug = Object.fromEntries(projects.map((p) => [p.slug, p])) as Record<string, Project>;
+
+/** Projects (incl. academic) that use a given tech. */
+export function projectsUsing(techId: string) {
+  const main = projects.filter((p) => p.stack.includes(techId)).map((p) => ({ title: p.shortTitle, slug: p.slug as string | undefined, status: p.status }));
+  const academic = academicProjects.filter((p) => p.stack.includes(techId)).map((p) => ({ title: p.title, slug: undefined, status: "completed" as ProjectStatus }));
+  return [...main, ...academic];
+}
+
+/** Techs that appear in the same real (non-concept) project as techId. */
+export function relatedTechs(techId: string): string[] {
+  const set = new Set<string>();
+  const stacks = [
+    ...projects.filter((p) => p.status !== "concept").map((p) => p.stack),
+    ...academicProjects.map((p) => p.stack),
+  ];
+  for (const s of stacks) if (s.includes(techId)) s.forEach((t) => t !== techId && set.add(t));
+  return [...set];
+}
