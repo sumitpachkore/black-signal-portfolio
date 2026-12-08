@@ -1,0 +1,31 @@
+{
+  "name": "black-signal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BLACK / SIGNALÂ® â€” portfolio of Sumit Pachkore, AI Engineer",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "framer-motion": "^15.0.2",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.89.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@next/swc-wasm-nodejs": "^16.5.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}
+
