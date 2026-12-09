@@ -17,7 +17,18 @@ export const profile = {
     "Final-year B.Tech Computer Science student specialising in Artificial Intelligence and Analytics, with hands-on experience building LLM-powered multi-agent workflows in n8n, ML pipelines on Google Cloud Vertex AI and AI-assisted security tools.",
 } as const;
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+/** Canonical origin. Falls back to Vercel's production domain, then localhost; a malformed value never breaks the build. */
+export const siteUrl = (() => {
+  const raw = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/[^!-~]/g, "");
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  for (const c of [raw, vercel && `https://${vercel}`]) {
+    if (!c) continue;
+    try {
+      return new URL(c).origin;
+    } catch {}
+  }
+  return "http://localhost:3000";
+})();
 
 export const sections = [
   { id: "top", code: "00", label: "Index" },
