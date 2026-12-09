@@ -8,3 +8,7 @@ next-env.d.ts
 .vercel
 lighthouse-*.json
 .claude/
+
+.vercel
+.env*
+!.env.example
