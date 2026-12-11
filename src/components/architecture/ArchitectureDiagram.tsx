@@ -1,9 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Check, Pause, Play, RotateCcw, SkipForward, X } from "lucide-react";
 import type { ArchNode, Architecture } from "@/types";
 import { techName } from "@/data/skills";
+import { simulations } from "@/data/simulations";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { blip } from "@/lib/sound";
 import { cn } from "@/lib/utils";
@@ -27,7 +29,48 @@ const KIND_LABEL: Record<NonNullable<ArchNode["kind"]>, string> = {
 export function ArchitectureDiagram({ arch, compact = false }: { arch: Architecture; compact?: boolean }) {
   const desktop = useMediaQuery("(min-width: 768px)", true);
   const [sel, setSel] = useState<string>(arch.nodes[0].id);
-  const selected = arch.nodes.find((n) => n.id === sel) ?? arch.nodes[0];
+  const sim = simulations[arch.id];
+  const [run, setRun] = useState<{ i: number; playing: boolean; decision: "approved" | "rejected" | null } | null>(null);
+
+  // Steps after the approval gate depend on the visitor's decision.
+  const steps = useMemo(() => {
+    if (!sim) return [];
+    return run?.decision === "rejected" ? [...sim.steps.filter((s) => !s.onlyIfApproved), sim.rejectedEnd] : sim.steps;
+  }, [sim, run?.decision]);
+  const step = run ? steps[run.i] : null;
+  const atGate = !!step?.gate && run?.decision === null;
+  const done = !!run && run.i === steps.length - 1;
+
+  useEffect(() => {
+    if (!run?.playing || atGate || done) return;
+    const t = setTimeout(() => setRun((r) => r && { ...r, i: r.i + 1 }), 1900);
+    return () => clearTimeout(t);
+  }, [run, atGate, done]);
+
+  const current = useMemo(() => new Set(step ? [step.node, ...(step.also ?? [])] : []), [step]);
+  const visited = useMemo(() => {
+    if (!run) return null;
+    const v = new Set<string>();
+    steps.slice(0, run.i + 1).forEach((st) => [st.node, ...(st.also ?? [])].forEach((n) => v.add(n)));
+    return v;
+  }, [run, steps]);
+
+  const activeId = step ? step.node : sel;
+  const selected = arch.nodes.find((n) => n.id === activeId) ?? arch.nodes[0];
+
+  const startRun = () => {
+    setRun({ i: 0, playing: true, decision: null });
+    blip("open");
+  };
+  const decide = (decision: "approved" | "rejected") => {
+    setRun((r) => r && { i: r.i + 1, playing: true, decision });
+    blip(decision === "approved" ? "confirm" : "error");
+  };
+  const pick = (id: string) => {
+    setRun(null); // inspecting a component ends the run
+    setSel(id);
+    blip();
+  };
 
   const geo = useMemo(() => {
     const maxCol = Math.max(...arch.nodes.map((n) => n.col));
@@ -46,6 +89,10 @@ export function ArchitectureDiagram({ arch, compact = false }: { arch: Architect
   // Highlight every edge on a path through the selected node (upstream + downstream).
   const lit = useMemo(() => {
     const set = new Set<string>();
+    if (visited) {
+      for (const e of arch.edges) if (visited.has(e.from) && visited.has(e.to)) set.add(`${e.from}>${e.to}`);
+      return set;
+    }
     const walk = (id: string, dir: "up" | "down", seen = new Set<string>()) => {
       if (seen.has(id)) return;
       seen.add(id);
@@ -57,8 +104,16 @@ export function ArchitectureDiagram({ arch, compact = false }: { arch: Architect
     walk(sel, "down");
     walk(sel, "up");
     return set;
-  }, [arch, sel]);
-  const direct = useMemo(() => new Set(arch.edges.filter((e) => e.from === sel || e.to === sel).map((e) => `${e.from}>${e.to}`)), [arch, sel]);
+  }, [arch, sel, visited]);
+  const direct = useMemo(
+    () =>
+      new Set(
+        arch.edges
+          .filter((e) => (visited ? visited.has(e.from) && current.has(e.to) : e.from === sel || e.to === sel))
+          .map((e) => `${e.from}>${e.to}`),
+      ),
+    [arch, sel, visited, current],
+  );
 
   const edgePath = (from: string, to: string) => {
     const a = geo.pos[from], b = geo.pos[to];
@@ -85,8 +140,47 @@ export function ArchitectureDiagram({ arch, compact = false }: { arch: Architect
   };
 
   return (
-    <div className={cn("grid gap-8", compact && "gap-6")}>
+    <div className={cn("grid grid-cols-1 gap-8", compact && "gap-6")}>
       <div className="relative">
+        {sim && (
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              {!run ? (
+                <button type="button" onClick={startRun} className="btn btn-solid">
+                  <Play size={14} aria-hidden /> Run simulation
+                </button>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => (done ? startRun() : setRun((r) => r && { ...r, playing: !r.playing }))}
+                    disabled={atGate}
+                    className="btn disabled:opacity-50"
+                  >
+                    {done ? <Play size={14} aria-hidden /> : run.playing ? <Pause size={14} aria-hidden /> : <Play size={14} aria-hidden />}
+                    {done ? "Run again" : run.playing ? "Pause" : "Resume"}
+                  </button>
+                  <button type="button" onClick={() => setRun((r) => r && { ...r, i: r.i + 1, playing: false })} disabled={atGate || done} className="btn disabled:opacity-50">
+                    <SkipForward size={14} aria-hidden /> Next step
+                  </button>
+                  <button type="button" onClick={() => setRun(null)} className="btn">
+                    <RotateCcw size={14} aria-hidden /> Exit
+                  </button>
+                </>
+              )}
+            </div>
+            <p className="label max-w-md text-right">
+              {run ? (
+                <span className="text-signal tabular-nums">
+                  Step {String(run.i + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
+                  {atGate ? " · waiting for you" : done ? " · run complete" : ""}
+                </span>
+              ) : (
+                <>Simulated run · {sim.dataset}</>
+              )}
+            </p>
+          </div>
+        )}
         <div className="scrollbar-none overflow-x-auto border border-line bg-coal/60 p-3 md:p-5" data-cursor="Explore">
           <svg
             viewBox={`0 0 ${geo.width} ${geo.height}`}
@@ -128,8 +222,9 @@ export function ArchitectureDiagram({ arch, compact = false }: { arch: Architect
 
             {arch.nodes.map((n) => {
               const p = geo.pos[n.id];
-              const isSel = n.id === sel;
-              const onPath = [...lit].some((k) => k.split(">").includes(n.id));
+              const isSel = visited ? current.has(n.id) : n.id === sel;
+              const onPath = visited ? visited.has(n.id) : [...lit].some((k) => k.split(">").includes(n.id));
+              const dim = !!visited && !visited.has(n.id);
               const fill = isSel ? "var(--color-signal)" : "var(--color-obsidian)";
               const text = isSel ? "#050505" : onPath ? "var(--color-bone)" : "var(--color-ash)";
               const stroke = isSel ? "var(--color-signal)" : onPath ? "var(--color-bone)" : "var(--color-line-strong)";
@@ -139,17 +234,16 @@ export function ArchitectureDiagram({ arch, compact = false }: { arch: Architect
                   role="button"
                   tabIndex={0}
                   aria-pressed={isSel}
-                  onClick={() => {
-                    setSel(n.id);
-                    blip();
-                  }}
+                  onClick={() => pick(n.id)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      setSel(n.id);
-                      blip();
+                      pick(n.id);
                     }
                   }}
+                  aria-label={`${n.label}${run ? " (stops the simulation)" : ""}`}
+                  opacity={dim ? 0.4 : 1}
+                  style={{ transition: "opacity .4s" }}
                   className="cursor-pointer outline-none [&:focus-visible>.focus-ring]:opacity-100"
                 >
                   <rect className="focus-ring opacity-0" x={p.x - 4} y={p.y - 4} width={p.w + 8} height={p.h + 8} fill="none" stroke="var(--color-signal)" strokeDasharray="3 3" />
@@ -181,13 +275,72 @@ export function ArchitectureDiagram({ arch, compact = false }: { arch: Architect
       {/* Inspector */}
       <div aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
+          {run && step && sim ? (
+            <motion.div
+              key={`run-${run.i}-${run.decision}`}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="grid grid-cols-1 gap-6 border-t border-signal pt-5 md:grid-cols-12"
+            >
+              <div className="md:col-span-5">
+                <p className="label text-signal">
+                  Simulation · step {String(run.i + 1).padStart(2, "0")} · {KIND_LABEL[selected.kind ?? "process"]}
+                </p>
+                <h4 className="mt-2 font-display text-3xl leading-none tracking-tight">{step.title}</h4>
+                <p className="mt-4 text-pretty leading-relaxed text-ash">{selected.responsibility}</p>
+                {sim.failure[step.node] && (
+                  <div className="mt-5">
+                    <p className="label">If this step fails · design note</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-bone">{sim.failure[step.node]}</p>
+                  </div>
+                )}
+                <ol className="mt-6 space-y-1 border-l border-line pl-3 font-mono text-[0.75rem] leading-relaxed" aria-label="Run log">
+                  {steps.slice(0, run.i + 1).map((st, k) => (
+                    <li key={k} className={k === run.i ? "text-bone" : "text-concrete"}>
+                      <span className="text-signal">{String(k + 1).padStart(2, "0")}</span> {st.gate && run.decision ? `${run.decision} by reviewer` : st.log}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div className="min-w-0 md:col-span-7">
+                <p className="label">Input (sample)</p>
+                <pre className="mt-1.5 overflow-x-auto whitespace-pre-wrap border border-line bg-obsidian p-3 font-mono text-[0.75rem] leading-relaxed text-ash">{step.input}</pre>
+                <p className="label mt-4">Output (sample)</p>
+                <pre className="mt-1.5 overflow-x-auto whitespace-pre border border-line bg-obsidian p-3 font-mono text-[0.75rem] leading-relaxed text-signal">{step.output}</pre>
+                {atGate && (
+                  <div className="mt-4 border border-dashed border-line-strong p-4">
+                    <p className="text-sm text-bone">You are the reviewer. Approve the escalation?</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <button type="button" onClick={() => decide("approved")} className="btn btn-solid">
+                        <Check size={14} aria-hidden /> Approve
+                      </button>
+                      <button type="button" onClick={() => decide("rejected")} className="btn">
+                        <X size={14} aria-hidden /> Reject
+                      </button>
+                    </div>
+                  </div>
+                )}
+                {selected.tech.length > 0 && (
+                  <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
+                    {selected.tech.map((t) => (
+                      <li key={t} className="chip">
+                        {techName(t)}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </motion.div>
+          ) : (
           <motion.div
             key={selected.id}
             initial={{ opacity: 0, x: 12 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -8 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="grid gap-6 border-t border-signal pt-5 md:grid-cols-12"
+            className="grid grid-cols-1 gap-6 border-t border-signal pt-5 md:grid-cols-12"
           >
             <div className="md:col-span-5">
             <p className="label">{KIND_LABEL[selected.kind ?? "process"]}</p>
@@ -217,8 +370,15 @@ export function ArchitectureDiagram({ arch, compact = false }: { arch: Architect
                 </ul>
               </div>
             )}
+            {sim?.failure[selected.id] && (
+              <div className="mt-5">
+                <p className="label">If this step fails · design note</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-ash">{sim.failure[selected.id]}</p>
+              </div>
+            )}
             </div>
           </motion.div>
+          )}
         </AnimatePresence>
       </div>
     </div>
