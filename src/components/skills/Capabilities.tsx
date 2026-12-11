@@ -76,23 +76,21 @@ export function Capabilities() {
     <section id="capabilities" aria-labelledby="cap-title" className="relative py-24 md:py-40">
       <div className="shell">
         <SectionLabel code="03" label="Capabilities" />
-        <div className="mt-12 grid gap-8 md:mt-20 md:grid-cols-12">
-          <MaskHeading id="cap-title" lines={["A TECHNICAL", "UNIVERSE."]} className="text-[length:var(--text-giant)] md:col-span-8" />
-          <Reveal className="self-end md:col-span-4">
-            <p data-reveal className="text-pretty leading-relaxed text-ash">
-              No percentage bars. Every tool here is connected to the work it was used in. Select one to see where it was used and which tools it
-              shipped alongside.
-            </p>
-            <p data-reveal className="label mt-4">
-              {techs.length} tools · {skillCategories.length} domains · links = used together in a real project
-            </p>
-          </Reveal>
-        </div>
-
-        <div className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-6">
+        <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-12 lg:gap-6">
           {/* Category explorer: the accessible, keyboard-first control for the whole section */}
           <div className="lg:col-span-4">
-            <ul className="border-t border-line">
+            {/* Split layout: the title lives beside the map rather than above it. */}
+            <MaskHeading id="cap-title" lines={["A TECHNICAL", "UNIVERSE."]} className="text-[clamp(2.6rem,4.4vw,4.75rem)] leading-[0.9]" />
+            <Reveal>
+              <p data-reveal className="mt-5 text-pretty leading-relaxed text-ash">
+                No percentage bars. Every tool is connected to the work it was used in. Select one to see where it was used and what it shipped
+                alongside.
+              </p>
+              <p data-reveal className="label mt-4">
+                {techs.length} tools · {skillCategories.length} domains · links = used together in a built project
+              </p>
+            </Reveal>
+            <ul className="mt-10 border-t border-line">
               {skillCategories.map((cat) => {
                 const open = category === cat.id;
                 const items = techs.filter((t) => t.category === cat.id);

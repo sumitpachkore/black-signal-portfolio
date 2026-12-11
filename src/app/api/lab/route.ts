@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { callJson, getLlmConfig, LlmError } from "@/lib/llm";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
 import { buildSystemPrompt, EXTRACTION_SYSTEM, sanitizeExtraction, sanitizePromptResult, validateDocument, type Technique } from "@/lib/lab-engine";
+import { buildReviewUser, REVIEW_SYSTEM, sanitizeReview, scanCode } from "@/lib/code-review";
 import type { LabApiError } from "@/types";
 
 export const runtime = "nodejs";
@@ -40,21 +41,32 @@ export async function POST(req: Request) {
     return fail(400, { ok: false, code: "invalid_input", message: "Body must be JSON." });
   }
   const { task, input, technique } = (body ?? {}) as { task?: unknown; input?: unknown; technique?: unknown };
-  if (task !== "prompt" && task !== "extract") return fail(400, { ok: false, code: "invalid_input", message: "Unknown task." });
+  if (task !== "prompt" && task !== "extract" && task !== "review") return fail(400, { ok: false, code: "invalid_input", message: "Unknown task." });
   if (typeof input !== "string") return fail(400, { ok: false, code: "invalid_input", message: "Input must be text." });
-  const text = input.replace(/\u0000/g, "").trim();
-  const max = task === "prompt" ? 1200 : 2500;
+  // Code keeps its indentation; other inputs are trimmed.
+  const text = task === "review" ? input.replace(/\u0000/g, "").replace(/\s+$/, "") : input.replace(/\u0000/g, "").trim();
+  const max = task === "prompt" ? 1200 : task === "review" ? 3500 : 2500;
   if (text.length < 8) return fail(400, { ok: false, code: "invalid_input", message: "Please write at least a short sentence." });
   if (text.length > max) return fail(400, { ok: false, code: "invalid_input", message: `Please keep it under ${max} characters.` });
   const tech: Technique = TECHNIQUES.includes(technique as Technique) ? (technique as Technique) : "structured";
 
+  // Review: the server re-runs the rules itself and never trusts client-side findings.
+  const findings = task === "review" ? scanCode(text) : [];
+  if (task === "review" && findings.length === 0) return fail(400, { ok: false, code: "invalid_input", message: "The rules found nothing to explain in this code." });
+
   // ── Rate limit (per IP, sliding window) ──
   const rl = rateLimit(`lab:${clientKey(req)}`, LIMIT, WINDOW);
-  if (!rl.ok) return fail(429, { ok: false, code: "rate_limited", message: "Live demo limit reached. The simulated mode still works.", retryAfter: rl.retryAfter });
+  if (!rl.ok) return fail(429, { ok: false, code: "rate_limited", message: "Live demo limit reached. Rule-based and simulated results still work; try again later for AI.", retryAfter: rl.retryAfter });
 
   // ── Call the model (nothing is stored or logged) ──
   const started = Date.now();
   try {
+    if (task === "review") {
+      const raw = await callJson(cfg, { system: REVIEW_SYSTEM, user: buildReviewUser(text, findings.slice(0, 12)), maxTokens: 900 });
+      const data = sanitizeReview(raw, Math.min(findings.length, 12));
+      if (!data) return fail(502, { ok: false, code: "bad_output", message: "The model's answer did not match the schema, so it was rejected." });
+      return NextResponse.json({ ok: true, live: true, provider: cfg.provider, model: cfg.model, latencyMs: Date.now() - started, data }, { headers: { "Cache-Control": "no-store" } });
+    }
     if (task === "prompt") {
       const raw = await callJson(cfg, { system: buildSystemPrompt(tech), user: `TASK:\n"""${text}"""`, maxTokens: 600 });
       const data = sanitizePromptResult(raw);

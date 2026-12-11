@@ -36,9 +36,10 @@ export function UnderTheHood() {
     <section id="under-the-hood" aria-labelledby="hood-title" className="relative border-y border-line py-24 md:py-40">
       <div className="shell">
         <SectionLabel code="04" label="Under the Hood" />
-        <div className="mt-12 grid gap-8 md:mt-20 md:grid-cols-12">
-          <MaskHeading id="hood-title" lines={["UNDER", "THE HOOD."]} className="text-[length:var(--text-giant)] md:col-span-7" />
-          <Reveal className="self-end md:col-span-5">
+        {/* Blueprint title block: a different rhythm from the giant headlines elsewhere. */}
+        <div className="grid-bg mt-12 grid gap-8 border border-line px-5 py-10 md:mt-16 md:grid-cols-12 md:px-10 md:py-14">
+          <MaskHeading id="hood-title" lines={["UNDER", "THE HOOD."]} className="text-[clamp(2.6rem,6.5vw,6.5rem)] leading-[0.9] md:col-span-6" />
+          <Reveal className="self-end md:col-span-6">
             <p data-reveal className="text-pretty leading-relaxed text-ash">
               How the systems are actually wired. Select any component to see its responsibility, its input and output contract and the tools
               behind it. Built systems are marked <span className="text-signal">implemented</span>; concept designs are marked{" "}
