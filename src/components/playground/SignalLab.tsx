@@ -12,6 +12,9 @@ import { cn } from "@/lib/utils";
 const loading = () => (
   <div className="py-16">
     <Spinner label="Loading module" />
+    <noscript>
+      <p className="mt-4 text-center text-sm text-ash">These modules run in your browser and need JavaScript.</p>
+    </noscript>
   </div>
 );
 const CodeReview = dynamic(() => import("./CodeReview").then((m) => m.CodeReview), { loading, ssr: false });
@@ -56,7 +59,7 @@ export function SignalLab() {
               <span className="text-signal">~/signal-lab</span> $ ls modules <span className="text-concrete">→ {MODULES.length}</span>
             </span>
             <span className="label">
-              Live mode: {status === null ? "checking…" : live ? <span className="text-signal">on · {status.provider}</span> : "off on this deployment · rule-based and simulated modules active"}
+              {status === null ? "Rule-based and simulated modules ready" : live ? <span className="text-signal">Live AI on · {status.provider}</span> : "Live AI off on this deployment · rule-based and simulated modules active"}
             </span>
           </div>
           <div data-reveal className="grid gap-6 px-4 py-8 md:grid-cols-12 md:px-6 md:py-10">

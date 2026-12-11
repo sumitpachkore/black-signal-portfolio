@@ -171,7 +171,7 @@ export function Hero() {
               <span className="label-strong">Final-year B.Tech · AI &amp; Analytics</span>
             </span>
             <br />
-            <span suppressHydrationWarning>IST {time || "--:--"}</span>
+            <span suppressHydrationWarning>{time ? `IST ${time}` : "IST · UTC+5:30"}</span>
             {fine && (
               <span className="hidden md:inline" aria-hidden>
                 {" "}· X {coords.x.toFixed(1).padStart(5, "0")} Y {coords.y.toFixed(1).padStart(5, "0")}
