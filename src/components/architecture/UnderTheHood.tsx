@@ -43,7 +43,7 @@ export function UnderTheHood() {
             <p data-reveal className="text-pretty leading-relaxed text-ash">
               How the systems are actually wired. Select any component to see its responsibility, its input and output contract and the tools
               behind it. Built systems are marked <span className="text-signal">implemented</span>; concept designs are marked{" "}
-              <span className="text-bone">proposed</span>.
+              <span className="text-bone">proposed</span>. Market Intelligence can be run step by step on sample data, with you as the human approver.
             </p>
           </Reveal>
         </div>
