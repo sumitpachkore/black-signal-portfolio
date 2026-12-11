@@ -155,7 +155,7 @@ export function SelectedWork() {
           </div>
         </div>
         <p className="label mt-4" aria-live="polite">
-          {String(list.length).padStart(2, "0")} built · {String(concepts.length).padStart(2, "0")} in concept
+          {String(list.filter((p) => p.status === "completed").length).padStart(2, "0")} completed · {String(list.filter((p) => p.status !== "completed").length).padStart(2, "0")} in development · {String(concepts.length).padStart(2, "0")} concepts
         </p>
       </div>
 
@@ -241,7 +241,7 @@ export function SelectedWork() {
       {concepts.length > 0 && (
         <div className="shell mt-20 md:mt-28">
           <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-            <h3 className="font-display text-2xl tracking-tight md:text-3xl">Designing next</h3>
+            <h3 className="font-display text-2xl tracking-tight md:text-3xl">Experiments &amp; future systems</h3>
             <p className="label">Concepts · scope and architecture only, not built yet</p>
           </div>
           <ul className="mt-6 border-t border-line">

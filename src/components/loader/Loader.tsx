@@ -45,6 +45,8 @@ export function Loader() {
     }
     const el = root.current;
     el.style.animation = "none"; // JS is alive: disable the CSS failsafe
+    if (statusRef.current) statusRef.current.textContent = STATUS[0];
+    if (pctRef.current) pctRef.current.textContent = "000";
     const short = mode === "short";
     const s = short ? 0.3 : 0.55; // first visit ≈1.5s, returning ≈0.8s: brand moment, not a wait
     const counter = { v: 0 };
@@ -96,8 +98,7 @@ export function Loader() {
       id="bs-loader"
       ref={root}
       className="fixed inset-0 z-[400] select-none"
-      role="status"
-      aria-label="Loading the site"
+      aria-hidden="true"
       onClick={() => tl.current?.progress(1)}
     >
       <div data-l="top" className="absolute inset-x-0 top-0 h-1/2 bg-obsidian" />
@@ -113,8 +114,8 @@ export function Loader() {
           <div data-l="line" className="h-px w-full origin-left bg-bone/70" />
           <span data-l="dot" className="absolute -left-[3px] -top-[3px] h-[7px] w-[7px] rounded-full bg-signal" />
           <div data-l="status" className="label mt-4 flex justify-between">
-            <span ref={statusRef}>{STATUS[0]}</span>
-            <span ref={pctRef} className="tabular-nums text-signal">000</span>
+            <span ref={statusRef} />
+            <span ref={pctRef} className="tabular-nums text-signal" />
           </div>
         </div>
       </div>
