@@ -217,7 +217,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
             lastGroup = c.group;
             return (
               <li key={c.id} role="presentation">
-                {header && <div className="label px-4 pb-1 pt-3 text-[0.625rem]">{c.group}</div>}
+                {header && <div className="label px-4 pb-1 pt-3 text-[0.6875rem]">{c.group}</div>}
                 <div
                   id={`cmd-${c.id}`}
                   role="option"
@@ -235,7 +235,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
                 >
                   <span className={cn("h-1.5 w-1.5 shrink-0", i === idx ? "bg-obsidian" : "bg-line-strong")} aria-hidden />
                   <span className="flex-1 truncate">{c.label}</span>
-                  {c.hint && <span className={cn("font-mono text-[0.625rem] uppercase tracking-wider", i === idx ? "text-obsidian/70" : "text-concrete")}>{c.hint}</span>}
+                  {c.hint && <span className={cn("font-mono text-[0.6875rem] uppercase tracking-wider", i === idx ? "text-obsidian/70" : "text-concrete")}>{c.hint}</span>}
                   {i === idx && <CornerDownLeft size={13} aria-hidden />}
                 </div>
               </li>
@@ -243,7 +243,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
           })}
         </ul>
 
-        <div className="label flex items-center gap-4 border-t border-line px-4 py-2.5 text-[0.625rem]">
+        <div className="label flex items-center gap-4 border-t border-line px-4 py-2.5 text-[0.6875rem]">
           <span>↑↓ navigate</span>
           <span>↵ select</span>
           <span>esc close</span>

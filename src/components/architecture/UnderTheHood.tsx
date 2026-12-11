@@ -69,7 +69,7 @@ export function UnderTheHood() {
                 idx === i ? "text-bone" : "text-concrete hover:text-bone",
               )}
             >
-              <span className="label block text-[0.5625rem]">
+              <span className="label block text-[0.6875rem]">
                 {String(idx + 1).padStart(2, "0")} · {a.status === "proposed" ? "Proposed" : a.status === "implemented" ? "Built" : "In build"}
               </span>
               <span className="mt-1 block whitespace-nowrap font-display text-lg tracking-tight">{a.title.split(" · ")[0]}</span>

@@ -67,20 +67,21 @@ export function ArchitectureDiagram({ arch, compact = false }: { arch: Architect
         // same stage: vertical
         const x = a.x + a.w / 2;
         const [y1, y2] = a.y < b.y ? [a.y + a.h, b.y] : [a.y, b.y + b.h];
-        return { d: `M ${x} ${y1} L ${x} ${y2}`, mid: { x, y: (y1 + y2) / 2 } };
+        return { d: `M ${x} ${y1} L ${x} ${y2}`, mid: { x, y: (y1 + y2) / 2 }, room: Infinity };
       }
       const x1 = a.x + a.w, y1 = a.y + a.h / 2, x2 = b.x, y2 = b.y + b.h / 2;
       const mx = (x1 + x2) / 2;
-      return { d: `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`, mid: { x: mx, y: (y1 + y2) / 2 } };
+      return { d: `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`, mid: { x: mx, y: (y1 + y2) / 2 }, room: x2 - x1 };
     }
     if (a.y === b.y) {
       const y = a.y + a.h / 2;
       const [x1, x2] = a.x < b.x ? [a.x + a.w, b.x] : [a.x, b.x + b.w];
-      return { d: `M ${x1} ${y} L ${x2} ${y}`, mid: { x: (x1 + x2) / 2, y } };
+      // Short horizontal hop between neighbours: `room` is the visible gap a label must fit in.
+      return { d: `M ${x1} ${y} L ${x2} ${y}`, mid: { x: (x1 + x2) / 2, y }, room: Math.abs(x2 - x1) };
     }
     const x1 = a.x + a.w / 2, y1 = a.y + a.h, x2 = b.x + b.w / 2, y2 = b.y;
     const my = (y1 + y2) / 2;
-    return { d: `M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}`, mid: { x: (x1 + x2) / 2, y: my } };
+    return { d: `M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}`, mid: { x: (x1 + x2) / 2, y: my }, room: Infinity };
   };
 
   return (
@@ -106,12 +107,14 @@ export function ArchitectureDiagram({ arch, compact = false }: { arch: Architect
             {arch.edges.map((e) => {
               const k = `${e.from}>${e.to}`;
               const on = lit.has(k);
-              const { d, mid } = edgePath(e.from, e.to);
+              const { d, mid, room } = edgePath(e.from, e.to);
+              // Only draw a label where it fits between the boxes; otherwise nodes would cover it.
+              const showLabel = !!e.label && e.label.length * 6.8 + 10 <= room;
               return (
                 <g key={k}>
                   <path d={d} fill="none" stroke={on ? "var(--color-signal)" : "var(--color-line-strong)"} strokeWidth={on ? 1.5 : 1} markerEnd={`url(#${on ? "arrow-lit-" : "arrow-"}${arch.id})`} style={{ transition: "stroke .35s" }} />
                   {direct.has(k) && <path d={d} fill="none" stroke="var(--color-bone)" strokeWidth={1.5} className="edge-flow" />}
-                  {e.label && (
+                  {showLabel && e.label && (
                     <g transform={`translate(${mid.x} ${mid.y})`}>
                       <rect x={-e.label.length * 3.4 - 5} y={-8} width={e.label.length * 6.8 + 10} height={16} fill="var(--color-obsidian)" />
                       <text textAnchor="middle" dominantBaseline="central" fontSize="9.5" className="font-mono uppercase" letterSpacing="0.6" fill={on ? "var(--color-signal)" : "var(--color-concrete)"}>
@@ -166,7 +169,7 @@ export function ArchitectureDiagram({ arch, compact = false }: { arch: Architect
             })}
           </svg>
         </div>
-        <div className="label mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[0.625rem]">
+        <div className="label mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[0.6875rem]">
           <span>▭ process</span>
           <span>⬭ data store</span>
           <span>⬡ decision</span>

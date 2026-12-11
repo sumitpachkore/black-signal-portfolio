@@ -200,7 +200,7 @@ export function AgentSimulator() {
           const isGate = a.id === "human";
           return (
             <li key={a.id} className={cn("relative border-b border-r border-line bg-obsidian p-3 transition-colors duration-300", state === "active" && (isGate ? "bg-signal text-obsidian" : "bg-graphite"))} aria-current={state === "active" ? "step" : undefined}>
-              <span className={cn("label block text-[0.5625rem]", state === "active" && isGate && "text-obsidian")}>
+              <span className={cn("label block text-[0.6875rem]", state === "active" && isGate && "text-obsidian")}>
                 {String(i + 1).padStart(2, "0")} · {state === "done" ? "done" : state === "active" ? (isGate ? "waiting" : "working") : "queued"}
               </span>
               <span className={cn("mt-1 block text-sm font-medium", state === "idle" ? "text-concrete" : state === "active" && isGate ? "text-obsidian" : "text-bone")}>{a.label}</span>

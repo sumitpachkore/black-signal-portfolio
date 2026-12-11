@@ -233,10 +233,10 @@ export function Hero() {
         <div data-hero-fade className="mt-auto flex items-center justify-between pt-8 md:pt-10">
           <span className="label">{profile.tagline}</span>
           <a
-            href="#about"
+            href="#work"
             onClick={(e) => {
               e.preventDefault();
-              scrollToId("about");
+              scrollToId("work");
             }}
             className="label group flex items-center gap-3 hover:text-bone"
             aria-label="Scroll to the next section"

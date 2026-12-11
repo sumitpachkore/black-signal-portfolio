@@ -20,16 +20,16 @@ export default function Home() {
       <HashScroll />
       <Hero />
       <Suspense>
+        <ErrorBoundary label="Selected work">
+          <SelectedWork />
+        </ErrorBoundary>
+      </Suspense>
+      <Suspense>
         <About />
       </Suspense>
       <Suspense>
         <ErrorBoundary label="Capabilities">
           <Capabilities />
-        </ErrorBoundary>
-      </Suspense>
-      <Suspense>
-        <ErrorBoundary label="Selected work">
-          <SelectedWork />
         </ErrorBoundary>
       </Suspense>
       <Suspense>

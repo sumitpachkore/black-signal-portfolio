@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 
 /* Opening sequence: black → lime point → line expands → identity → status → reveal.
-   • First visit: ~2.6s. Returning visitor (localStorage): ~1s. Same session / reduced motion: none.
+   • First visit: ~1.5s. Returning visitor (localStorage): ~0.8s. Same session, deep link (#hash) or reduced motion: none.
    • Skippable at any point (button, Esc, Enter, click).
    • Server-rendered with a CSS failsafe, so the site is never blocked if JS fails. */
 
@@ -46,7 +46,7 @@ export function Loader() {
     const el = root.current;
     el.style.animation = "none"; // JS is alive: disable the CSS failsafe
     const short = mode === "short";
-    const s = short ? 0.4 : 1;
+    const s = short ? 0.3 : 0.55; // first visit ≈1.5s, returning ≈0.8s: brand moment, not a wait
     const counter = { v: 0 };
 
     const t = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: finish });

@@ -82,7 +82,7 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="relative py-24 md:py-40">
       <div className="shell">
-        <SectionLabel code="01" label="The Mind" />
+        <SectionLabel code="02" label="The Mind" />
 
         <MaskHeading
           id="about-title"
@@ -104,7 +104,7 @@ export function About() {
                 ["Languages", profile.languages.join(" · ")],
               ].map(([k, v]) => (
                 <div key={k} className="border-t border-line pt-3">
-                  <dt className="label text-[0.625rem]">{k}</dt>
+                  <dt className="label text-[0.6875rem]">{k}</dt>
                   <dd className="mt-1 text-ash">{v}</dd>
                 </div>
               ))}
@@ -225,7 +225,7 @@ export function About() {
                             <div className="flex-1">
                               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                                 <span className="font-display text-lg leading-tight text-bone group-hover:text-signal">{p.shortTitle}</span>
-                                <StatusBadge status={p.status} className="text-[0.5625rem]" />
+                                <StatusBadge status={p.status} className="text-[0.6875rem]" />
                               </div>
                               <p className="mt-1.5 text-sm leading-relaxed text-ash">{ex.note}</p>
                             </div>

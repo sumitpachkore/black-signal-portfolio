@@ -113,7 +113,7 @@ export function Journey() {
                     >
                       <span className="label pt-1.5 tabular-nums md:pr-6">{item.period}</span>
                       <span className="md:pl-8">
-                        <span className="label text-[0.625rem]">{KIND[item.kind]}</span>
+                        <span className="label text-[0.6875rem]">{KIND[item.kind]}</span>
                         <span className={cn("mt-1 block font-display text-[clamp(1.3rem,2.3vw,2rem)] leading-[1.05] tracking-tight transition-colors", isOpen ? "text-bone" : "text-ash group-hover:text-bone")}>
                           {item.title}
                         </span>

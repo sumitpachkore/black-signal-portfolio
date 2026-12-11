@@ -84,7 +84,7 @@ export function SignalLab() {
               >
                 <span className="flex items-center justify-between">
                   <span className={cn("label", active === m.id && "text-signal")}>{m.code}</span>
-                  <span className="label text-[0.5625rem]">{m.mode}</span>
+                  <span className="label text-[0.6875rem]">{m.mode}</span>
                 </span>
                 <span className={cn("mt-2 block font-display text-xl leading-tight tracking-tight transition-colors", active === m.id ? "text-bone" : "text-ash group-hover:text-bone")}>{m.title}</span>
                 <span className="mt-1.5 block text-xs leading-snug text-concrete">{m.blurb}</span>

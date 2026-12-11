@@ -143,17 +143,17 @@ export function Contact() {
             <p className="label">Or send a message</p>
             <div className="mt-4 grid gap-6 sm:grid-cols-2">
               <div>
-                <label htmlFor="c-name" className="label text-[0.625rem]">Name</label>
+                <label htmlFor="c-name" className="label text-[0.6875rem]">Name</label>
                 <input {...field("name")} autoComplete="name" className={cn("field", errors.name && "border-alert")} maxLength={80} />
                 {errors.name && <p id="c-name-err" className="mt-1.5 text-xs text-alert">{errors.name}</p>}
               </div>
               <div>
-                <label htmlFor="c-email" className="label text-[0.625rem]">Email</label>
+                <label htmlFor="c-email" className="label text-[0.6875rem]">Email</label>
                 <input {...field("email")} type="email" autoComplete="email" inputMode="email" className={cn("field", errors.email && "border-alert")} maxLength={120} />
                 {errors.email && <p id="c-email-err" className="mt-1.5 text-xs text-alert">{errors.email}</p>}
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="c-message" className="label text-[0.625rem]">What are you building?</label>
+                <label htmlFor="c-message" className="label text-[0.6875rem]">What are you building?</label>
                 <textarea {...field("message")} rows={5} className={cn("field resize-y", errors.message && "border-alert")} maxLength={3000} />
                 <div className="mt-1.5 flex justify-between">
                   {errors.message ? <p id="c-message-err" className="text-xs text-alert">{errors.message}</p> : <span />}
