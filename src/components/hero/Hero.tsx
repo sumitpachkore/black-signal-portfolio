@@ -7,6 +7,7 @@ import { INTRO_DONE, introAlreadyDone } from "@/components/loader/Loader";
 import { profile } from "@/data/profile";
 import { scrollToId } from "@/lib/utils";
 import { useFinePointer } from "@/hooks/useMediaQuery";
+import { SystemTrace } from "@/components/hero/SystemTrace";
 
 /* Headline layouts: desktop has 3 lines, mobile 4. Both are aria-hidden; the h1 carries the sentence once. */
 const DESKTOP = [
@@ -181,9 +182,9 @@ export function Hero() {
         </div>
 
         {/* Headline */}
-        <h1 id="hero-title" className="mt-[clamp(3.5rem,14vh,10rem)] font-display font-medium uppercase leading-[0.86] tracking-[-0.045em]">
+        <h1 id="hero-title" className="mt-[clamp(1.75rem,5vh,4.5rem)] font-display font-medium uppercase leading-[0.86] tracking-[-0.045em]">
           <span className="sr-only">I don&apos;t just use intelligence. I build it.</span>
-          <div ref={desk} aria-hidden className="hidden text-[clamp(3rem,10.6vw,15rem)] md:block">
+          <div ref={desk} aria-hidden className="hidden text-[clamp(3rem,9.4vw,13.5rem)] md:block">
             {DESKTOP.map((l) => (
               <div key={l.text} className={l.indent}>
                 <Line text={l.text} reactive />
@@ -197,36 +198,42 @@ export function Hero() {
           </div>
         </h1>
 
-        <div data-hero-rule aria-hidden className="mt-8 h-px w-full bg-line-strong md:mt-10" />
+        <div data-hero-rule aria-hidden className="mt-8 h-px w-full bg-line-strong md:mt-7" />
 
-        {/* Lower row */}
+        {/* Lower row: the claim on the left, the system that proves it on the right */}
         <div className="mt-6 grid gap-8 md:grid-cols-12 md:gap-6">
-          <p data-hero-fade className="max-w-[34rem] text-pretty text-[1.05rem] leading-relaxed text-ash md:col-span-5 md:text-lg">
-            I design and engineer intelligent systems, AI-powered products and automated workflows that solve real-world problems.
-          </p>
-          <div data-hero-fade className="flex flex-wrap gap-3 md:col-span-4 md:col-start-6 md:items-start">
-            <a
-              href="#work"
-              className="btn btn-solid"
-              data-cursor="Explore"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToId("work");
-              }}
-            >
-              Explore my work <ArrowDownRight size={15} aria-hidden />
-            </a>
-            <a href={profile.resume} target="_blank" rel="noopener" className="btn" data-cursor="Open">
-              View resume <ArrowUpRight size={15} aria-hidden />
-            </a>
+          <div className="md:col-span-5">
+            <p data-hero-fade className="max-w-[34rem] text-pretty text-[1.05rem] leading-relaxed text-ash md:text-lg">
+              I design and engineer intelligent systems, AI-powered products and automated workflows that solve real-world problems.
+            </p>
+            <div data-hero-fade className="mt-6 flex flex-wrap gap-3">
+              <a
+                href="#work"
+                className="btn btn-solid"
+                data-cursor="Explore"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToId("work");
+                }}
+              >
+                Explore my work <ArrowDownRight size={15} aria-hidden />
+              </a>
+              <a href={profile.resume} target="_blank" rel="noopener" className="btn" data-cursor="Open">
+                View resume <ArrowUpRight size={15} aria-hidden />
+              </a>
+            </div>
+            <p data-hero-fade className="label mt-6" aria-label="Disciplines">
+              {profile.roles.map((r, i) => (
+                <span key={r}>
+                  {i > 0 && " · "}
+                  <span className="text-signal">0{i + 1}</span> {r}
+                </span>
+              ))}
+            </p>
           </div>
-          <ul data-hero-fade className="label hidden space-y-1.5 md:col-span-3 md:block md:text-right" aria-label="Disciplines">
-            {profile.roles.map((r, i) => (
-              <li key={r}>
-                <span className="text-signal">0{i + 1}</span> {r}
-              </li>
-            ))}
-          </ul>
+          <div data-hero-fade className="min-w-0 md:col-span-7">
+            <SystemTrace />
+          </div>
         </div>
 
         {/* Scroll indicator */}
