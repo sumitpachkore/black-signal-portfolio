@@ -106,7 +106,7 @@ export function Cursor() {
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[300]" style={{ opacity: visible ? 1 : 0, transition: "opacity .3s" }}>
       <div ref={ring} className="absolute left-0 top-0 will-change-transform">
         <div
-          className="flex items-center justify-center rounded-full border font-mono text-[0.625rem] uppercase tracking-[0.14em] transition-[width,height,background-color,border-color,color] duration-300 ease-[cubic-bezier(.16,1,.3,1)]"
+          className="flex items-center justify-center rounded-full border font-mono text-[0.6875rem] uppercase tracking-[0.14em] transition-[width,height,background-color,border-color,color] duration-300 ease-[cubic-bezier(.16,1,.3,1)]"
           style={{
             width: ringSize,
             height: mode === "text" ? 26 : ringSize,

@@ -62,7 +62,9 @@ export function Capabilities() {
   const focus = hover ?? selected;
   const focusTech = focus ? techById[focus] : null;
   const related = useMemo(() => (selected ? relatedTechs(selected) : []), [selected]);
-  const used = useMemo(() => (selected ? projectsUsing(selected) : []), [selected]);
+  const usedAll = useMemo(() => (selected ? projectsUsing(selected) : []), [selected]);
+  const used = usedAll.filter((u) => u.status !== "concept");
+  const planned = usedAll.filter((u) => u.status === "concept");
 
   const pick = (id: string) => {
     setSelected((s) => (s === id ? null : id));
@@ -73,7 +75,7 @@ export function Capabilities() {
   return (
     <section id="capabilities" aria-labelledby="cap-title" className="relative py-24 md:py-40">
       <div className="shell">
-        <SectionLabel code="02" label="Capabilities" />
+        <SectionLabel code="03" label="Capabilities" />
         <div className="mt-12 grid gap-8 md:mt-20 md:grid-cols-12">
           <MaskHeading id="cap-title" lines={["A TECHNICAL", "UNIVERSE."]} className="text-[length:var(--text-giant)] md:col-span-8" />
           <Reveal className="self-end md:col-span-4">
@@ -272,12 +274,17 @@ export function Capabilities() {
                         ) : (
                           <span className="text-bone">{u.title} <span className="label">· academic</span></span>
                         )}
-                        <StatusBadge status={u.status} className="text-[0.5625rem]" />
+                        <StatusBadge status={u.status} className="text-[0.6875rem]" />
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p className="mt-3 text-sm text-ash">Coursework and tooling. Not tied to a listed project yet.</p>
+                  <p className="mt-3 text-sm text-ash">Coursework and tooling. Not tied to a built project yet.</p>
+                )}
+                {planned.length > 0 && (
+                  <p className="mt-4 text-sm leading-relaxed text-concrete">
+                    Planned for: {planned.map((u) => u.title).join(", ")} <span className="label">(concepts)</span>
+                  </p>
                 )}
               </div>
               <div className="md:col-span-4">

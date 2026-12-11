@@ -32,9 +32,9 @@ export const siteUrl = (() => {
 
 export const sections = [
   { id: "top", code: "00", label: "Index" },
-  { id: "about", code: "01", label: "The Mind" },
-  { id: "capabilities", code: "02", label: "Capabilities" },
-  { id: "work", code: "03", label: "Selected Work" },
+  { id: "work", code: "01", label: "Selected Work" },
+  { id: "about", code: "02", label: "The Mind" },
+  { id: "capabilities", code: "03", label: "Capabilities" },
   { id: "under-the-hood", code: "04", label: "Under the Hood" },
   { id: "lab", code: "05", label: "Signal Lab" },
   { id: "journey", code: "06", label: "Journey" },

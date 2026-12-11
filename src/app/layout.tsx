@@ -40,7 +40,7 @@ export const viewport: Viewport = {
 };
 
 /* Runs before paint: decides how the intro plays, and guarantees nothing stays hidden if JS fails later. */
-const boot = `(function(){var d=document.documentElement;d.classList.add('js');var m='play';try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)m='skip';else if(sessionStorage.getItem('bs-intro'))m='seen';else if(localStorage.getItem('bs-intro'))m='short';}catch(e){m='skip'}d.setAttribute('data-intro',m);d.setAttribute('data-hero-pending','');setTimeout(function(){d.removeAttribute('data-hero-pending')},5200)})();`;
+const boot = `(function(){var d=document.documentElement;d.classList.add('js');var m='play';try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)m='skip';else if(sessionStorage.getItem('bs-intro')||location.hash)m='seen';else if(localStorage.getItem('bs-intro'))m='short';}catch(e){m='skip'}d.setAttribute('data-intro',m);d.setAttribute('data-hero-pending','');setTimeout(function(){d.removeAttribute('data-hero-pending')},3200)})();`;
 
 const jsonLd = {
   "@context": "https://schema.org",

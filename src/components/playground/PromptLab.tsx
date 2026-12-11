@@ -22,7 +22,12 @@ export function PromptLab() {
   const [input, setInput] = useState(EXAMPLES[0]);
   const [tech, setTech] = useState<Technique>("structured");
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<Result | null>(null);
+  // Start with a labelled example so the panel is never blank (deterministic, no model call).
+  const [result, setResult] = useState<Result | null>(() => ({
+    mode: "simulated",
+    data: simulatePrompt(EXAMPLES[0], "structured"),
+    note: "Example output for the task on the left. Edit the task or pick a technique, then run it.",
+  }));
   const [error, setError] = useState<{ message: string; canSimulate: boolean } | null>(null);
   const [showJson, setShowJson] = useState(false);
   const live = status?.live === true;

@@ -36,7 +36,7 @@ export function ModeBadge({ mode, detail, className }: { mode: Mode; detail?: st
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 border px-2 py-1 font-mono text-[0.625rem] uppercase tracking-[0.12em]",
+        "inline-flex items-center gap-2 border px-2 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.12em]",
         mode === "live" ? "border-signal text-signal" : "border-line-strong text-bone",
         className,
       )}

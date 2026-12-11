@@ -135,7 +135,7 @@ export function Nav() {
               aria-keyshortcuts="Control+K /"
             >
               <span>Command</span>
-              <kbd className="font-mono text-[0.625rem] text-bone">Ctrl K</kbd>
+              <kbd className="font-mono text-[0.6875rem] text-bone">Ctrl K</kbd>
             </button>
             <button
               type="button"

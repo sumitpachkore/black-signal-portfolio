@@ -15,20 +15,18 @@ import { blip } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
 type CatFilter = "all" | ProjectCategory;
-type StatusFilter = "all" | ProjectStatus;
 
 export function SelectedWork() {
   const [cat, setCat] = useState<CatFilter>("all");
-  const [status, setStatus] = useState<StatusFilter>("all");
   const track = useRef<HTMLUListElement>(null);
   const [progress, setProgress] = useState(0);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
 
-  const list = useMemo(
-    () => projects.filter((p) => (cat === "all" || p.categories.includes(cat)) && (status === "all" || p.status === status)),
-    [cat, status],
-  );
+  /* Built work (completed + in development) leads; concepts are listed separately below, never mixed in. */
+  const inCat = useMemo(() => projects.filter((p) => cat === "all" || p.categories.includes(cat)), [cat]);
+  const list = useMemo(() => inCat.filter((p) => p.status !== "concept"), [inCat]);
+  const concepts = useMemo(() => inCat.filter((p) => p.status === "concept"), [inCat]);
 
   const counts = useMemo(() => {
     const c: Record<string, number> = { completed: 0, "in-development": 0, concept: 0 };
@@ -117,13 +115,13 @@ export function SelectedWork() {
   return (
     <section id="work" aria-labelledby="work-title" className="relative py-24 md:py-40">
       <div className="shell">
-        <SectionLabel code="03" label="Selected Work" />
+        <SectionLabel code="01" label="Selected Work" />
         <div className="mt-12 grid gap-8 md:mt-20 md:grid-cols-12">
           <MaskHeading id="work-title" lines={["SELECTED", "WORK."]} className="text-[length:var(--text-giant)] md:col-span-7" />
           <Reveal className="self-end md:col-span-5">
             <p data-reveal className="text-pretty leading-relaxed text-ash">
-              Shipped systems, a product in active development and the concepts I&apos;m designing next. Every project carries its real status. Concepts
-              are never presented as built.
+              Built work first: shipped AI workflows and a learning platform in active development. The concepts I&apos;m designing next are listed
+              separately below, clearly marked as not built.
             </p>
             <ul data-reveal className="mt-5 flex flex-wrap gap-x-6 gap-y-2" aria-label="Project status counts">
               {(Object.keys(statusMeta) as ProjectStatus[]).map((s) => (
@@ -155,26 +153,9 @@ export function SelectedWork() {
               </button>
             ))}
           </div>
-          <div role="group" aria-label="Filter by status" className="scrollbar-none -mx-[clamp(1.125rem,3.4vw,3rem)] flex gap-1.5 overflow-x-auto px-[clamp(1.125rem,3.4vw,3rem)] md:mx-0 md:flex-wrap md:px-0 [&>button]:shrink-0">
-            {(["all", "completed", "in-development", "concept"] as StatusFilter[]).map((s) => (
-              <button
-                key={s}
-                type="button"
-                aria-pressed={status === s}
-                onClick={() => {
-                  setStatus(s);
-                  blip();
-                  track.current?.scrollTo({ left: 0 });
-                }}
-                className="chip hover:text-bone"
-              >
-                {s === "all" ? "Any status" : statusMeta[s].label}
-              </button>
-            ))}
-          </div>
         </div>
         <p className="label mt-4" aria-live="polite">
-          Showing {String(list.length).padStart(2, "0")} of {String(projects.length).padStart(2, "0")}
+          {String(list.length).padStart(2, "0")} built · {String(concepts.length).padStart(2, "0")} in concept
         </p>
       </div>
 
@@ -235,7 +216,7 @@ export function SelectedWork() {
               </motion.li>
             ))}
           </AnimatePresence>
-          {list.length === 0 && <li className="label py-16">No project matches this combination of filters.</li>}
+          {list.length === 0 && <li className="label py-16">No built project in this category yet. See the concepts below.</li>}
           <li aria-hidden className="hidden w-px shrink-0 md:block" />
         </ul>
 
@@ -256,18 +237,52 @@ export function SelectedWork() {
         </div>
       </div>
 
-      {/* Archive */}
-      <div className="shell mt-24">
-        <p className="label">Archive · academic projects</p>
-        <ul className="mt-4 border-t border-line">
-          {academicProjects.map((a) => (
-            <li key={a.title} className="grid gap-2 border-b border-line py-5 md:grid-cols-12 md:gap-6">
-              <span className="font-display text-xl tracking-tight md:col-span-4">{a.title}</span>
-              <span className="text-sm leading-relaxed text-ash md:col-span-5">{a.description}</span>
-              <span className="label md:col-span-3 md:text-right">{a.stack.map(techName).join(" · ")}</span>
-            </li>
-          ))}
-        </ul>
+      {/* Concepts: compact rows, visibly separate from built work */}
+      {concepts.length > 0 && (
+        <div className="shell mt-20 md:mt-28">
+          <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+            <h3 className="font-display text-2xl tracking-tight md:text-3xl">Designing next</h3>
+            <p className="label">Concepts · scope and architecture only, not built yet</p>
+          </div>
+          <ul className="mt-6 border-t border-line">
+            {concepts.map((p) => (
+              <li key={p.slug}>
+                <Link
+                  href={`/work/${p.slug}`}
+                  className="group grid grid-cols-[auto_1fr_auto] items-start gap-x-4 gap-y-1 border-b border-line py-5 transition-colors hover:bg-coal/60 md:grid-cols-12 md:items-center md:gap-6 md:px-2"
+                  data-cursor="View"
+                >
+                  <span className="label pt-1 md:col-span-1 md:pt-0">{p.index}</span>
+                  <span className="font-display text-xl leading-tight tracking-tight group-hover:text-signal md:col-span-4">{p.shortTitle}</span>
+                  <ArrowUpRight size={18} aria-hidden className="mt-1 text-concrete transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal md:order-last md:col-span-1 md:mt-0 md:justify-self-end" />
+                  <span className="col-start-2 text-sm leading-relaxed text-ash md:col-span-4 md:col-start-auto">{p.kicker}</span>
+                  <span className="col-start-2 md:col-span-2 md:col-start-auto md:justify-self-end">
+                    <StatusBadge status={p.status} />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* Archive: collapsed by default so it doesn't lengthen the page */}
+      <div className="shell mt-16">
+        <details className="group border-y border-line">
+          <summary className="flex cursor-pointer list-none items-center justify-between py-5 [&::-webkit-details-marker]:hidden">
+            <span className="label">Archive · academic projects ({String(academicProjects.length).padStart(2, "0")})</span>
+            <span aria-hidden className="font-mono text-lg leading-none text-concrete transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <ul className="border-t border-line">
+            {academicProjects.map((a) => (
+              <li key={a.title} className="grid gap-2 border-b border-line py-5 last:border-b-0 md:grid-cols-12 md:gap-6">
+                <span className="font-display text-xl tracking-tight md:col-span-4">{a.title}</span>
+                <span className="text-sm leading-relaxed text-ash md:col-span-5">{a.description}</span>
+                <span className="label md:col-span-3 md:text-right">{a.stack.map(techName).join(" · ")}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
       </div>
     </section>
   );
