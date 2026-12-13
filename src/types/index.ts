@@ -89,6 +89,8 @@ export interface TimelineItem {
   lessons?: string[];
   tech?: string[]; // tech ids
   projects?: string[]; // project slugs
+  /** Still going on: shows a "Current" badge. */
+  current?: boolean;
   /** Proof: certificates, verification pages, repositories. Only real URLs or files. */
   links?: { label: string; href: string }[];
 }

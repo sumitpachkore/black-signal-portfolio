@@ -187,7 +187,10 @@ export function Hero() {
         {/* Lower row: the claim on the left, the system that proves it on the right */}
         <div className="mt-6 grid gap-8 md:grid-cols-12 md:gap-6">
           <div className="md:col-span-5">
-            <p data-hero-fade className="max-w-[34rem] text-pretty text-[1.05rem] leading-relaxed text-ash md:text-lg">
+            <p data-hero-fade className="font-display text-[clamp(1.5rem,2.4vw,2.25rem)] font-medium leading-[1.1] tracking-[-0.02em] text-bone">
+              AI engineer. I connect language models to real workflows.
+            </p>
+            <p data-hero-fade className="mt-4 max-w-[34rem] text-pretty text-[1.05rem] leading-relaxed text-ash md:text-lg">
               I build LLM workflows in n8n, trained a support-ticket classifier on Vertex AI during my IPABOTS internship, and I&apos;m
               building a learning platform for Maharashtra SSC students in FastAPI.
             </p>

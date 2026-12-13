@@ -117,7 +117,7 @@ export function SelectedWork() {
       <div className="shell">
         <SectionLabel code="01" label="Projects" />
         <div className="mt-12 grid gap-8 md:mt-20 md:grid-cols-12">
-          <MaskHeading id="work-title" lines={["PROJECTS."]} className="text-[length:var(--text-giant)] md:col-span-7" />
+          <MaskHeading id="work-title" lines={["PROJECTS."]} className="text-[length:var(--text-section)] md:col-span-7" />
           <Reveal className="self-end md:col-span-5">
             <p data-reveal className="text-pretty leading-relaxed text-ash">
               Three finished projects and one I&apos;m still building. Each opens a case study with what I built, how it works and what I&apos;d

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll } from "framer-motion";
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { useChrome } from "@/components/layout/SiteChrome";
@@ -32,6 +32,7 @@ export function Nav() {
   const { openPalette } = useChrome();
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { scrollYProgress } = useScroll();
 
   const current = isHome ? sections.find((s) => s.id === active) ?? sections[0] : null;
 
@@ -112,6 +113,13 @@ export function Nav() {
                   )}
                 >
                   {l.label}
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute inset-x-0 -bottom-0.5 h-px origin-left bg-signal transition-transform duration-300",
+                      isHome && active === l.id ? "scale-x-100" : "scale-x-0",
+                    )}
+                  />
                 </Link>
               </li>
             ))}
@@ -151,6 +159,10 @@ export function Nav() {
             </button>
           </div>
         </nav>
+        {/* Reading progress: how far down the page you are. */}
+        {isHome && (
+          <motion.span aria-hidden style={{ scaleX: scrollYProgress }} className="absolute inset-x-0 bottom-[-1px] h-px origin-left bg-signal/70" />
+        )}
       </header>
 
       {/* Mobile menu */}

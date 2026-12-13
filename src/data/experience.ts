@@ -14,6 +14,7 @@ export const timeline: TimelineItem[] = [
     id: "genipix",
     period: "Jul 2026 – Dec 2026",
     kind: "experience",
+    current: true,
     title: "Intern, prompt engineering & AI automation",
     org: "Genipix AI",
     summary: "Prompt engineering, AI workflow automation and digital marketing.",
@@ -28,6 +29,7 @@ export const timeline: TimelineItem[] = [
     id: "sahyadri",
     period: "2026 – now",
     kind: "project",
+    current: true,
     title: "Building Sahyadri Scholars",
     org: "Personal project · FastAPI",
     summary:
@@ -106,6 +108,7 @@ export const timeline: TimelineItem[] = [
     id: "btech",
     period: "2023 – 2027 (expected)",
     kind: "education",
+    current: true,
     title: "B.Tech, Computer Science & Engineering (AI & Analytics)",
     org: "MIT Art, Design and Technology University, Pune",
     summary: "CGPA 7.80. Coursework includes Machine Learning, Computational Thinking and Cybersecurity Fundamentals.",

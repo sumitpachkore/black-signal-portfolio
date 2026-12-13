@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { Nav } from "@/components/navigation/Nav";
 import { Cursor } from "@/components/cursor/Cursor";
@@ -68,12 +68,15 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <ChromeContext.Provider value={value}>
+      {/* framer-motion follows the OS "reduce motion" setting: transforms are skipped, fades stay. */}
+      <MotionConfig reducedMotion="user">
       <Nav />
       <main id="main" tabIndex={-1} className="outline-none">
         {children}
       </main>
       <Cursor />
       <AnimatePresence>{paletteOpen && <CommandPalette key="palette" onClose={closePalette} />}</AnimatePresence>
+      </MotionConfig>
     </ChromeContext.Provider>
   );
 }
