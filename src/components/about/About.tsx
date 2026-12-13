@@ -12,47 +12,47 @@ import { profile } from "@/data/profile";
 import { blip } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
-/* Copy here is written from the documented work (resume + project repos). Review the wording as your own voice. */
+/* Written from the documented work: resume, IPABOTS internship report and logbook, ssc-platform repository. */
 const MODES = [
   {
-    id: "think",
-    word: "THINK",
-    title: "Frame the problem as a system.",
-    body: "Before choosing a model I map what comes in, what must come out, where things fail and where a person has to decide. Most of the design work is deciding what the model should not do.",
+    id: "plan",
+    word: "PLAN",
+    title: "Draw the flow before writing code.",
+    body: "At IPABOTS the first real deliverable was a flow diagram in Draw.io: how a ticket comes in, what the model decides, and what happens when it isn't sure. I still start that way: inputs, outputs, and the cases a person has to handle.",
     points: [
-      "Inputs, outputs and failure modes first; model choice last.",
-      "Every automated decision gets a confidence threshold or an approval gate.",
-      "Proven tools where certainty matters, language models where judgement and language help.",
+      "Map inputs, outputs and the unhappy paths first.",
+      "Decide where a confidence threshold or an approval step belongs.",
+      "Use rules where the answer must be certain; use a model where language needs reading.",
     ],
     examples: [
-      { slug: "ticket-classification", note: "Predictions under 75% confidence go to people, not to a guess." },
-      { slug: "market-intelligence", note: "A human approves before any risk alert is acted on." },
+      { slug: "ticket-classification", note: "Low-confidence tickets were queued for people and for retraining." },
+      { slug: "market-intelligence", note: "A person approves by email before any risk alert goes out." },
     ],
   },
   {
-    id: "engineer",
-    word: "ENGINEER",
-    title: "Make model output dependable.",
-    body: "Role-based prompts, explicit rules and fixed JSON output formats turn a model's answer into data the next step can check. Detection stays with deterministic tools; the model explains.",
+    id: "build",
+    word: "BUILD",
+    title: "Make each step's output easy to check.",
+    body: "I ask models for fixed JSON fields instead of free text, so the next step can validate the answer before acting on it. In the security tool, the analysers find the issues and the model only explains them.",
     points: [
-      "Structured outputs via output parsers and extractors, validated before use.",
-      "Narrow agents with one job each, chained, rather than one giant prompt.",
-      "Static analysers decide what is a vulnerability; the LLM only explains and suggests.",
+      "Fixed JSON output formats, parsed before anything is routed.",
+      "Several small steps with one job each, rather than one long prompt.",
+      "Bandit and ESLint decide what is a finding; Gemini explains it.",
     ],
     examples: [
       { slug: "market-intelligence", note: "Risk labels are parsed into strict JSON before routing." },
-      { slug: "secure-code-review", note: "Bandit and ESLint detect; Gemini explains and suggests fixes." },
+      { slug: "secure-code-review", note: "Static analysers detect; the model explains and suggests a fix." },
     ],
   },
   {
-    id: "deploy",
-    word: "DEPLOY",
-    title: "Ship it, log it, make it improve.",
-    body: "A system is only finished when it runs without me: on a schedule, with a log, with tests in CI and a loop that learns from its own uncertain cases.",
+    id: "run",
+    word: "RUN",
+    title: "Keep it running and keep a record.",
+    body: "Scheduled runs write a log row every time. The learning platform has smoke tests that run on SQLite and Postgres on every push, then build a Docker image.",
     points: [
-      "Scheduled runs with an auditable log of every execution.",
-      "CI that tests against the real database engine, then builds a container.",
-      "Retraining loops fed by human-reviewed exceptions.",
+      "A log entry for every run, so results can be checked later.",
+      "Tests in CI against the real database engine.",
+      "Feed reviewed mistakes back into training.",
     ],
     examples: [
       { slug: "ticket-classification", note: "Retraining on flagged tickets improved accuracy 10–15% over time." },
@@ -82,14 +82,14 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="relative py-24 md:py-40">
       <div className="shell">
-        <SectionLabel code="02" label="The Mind" />
+        <SectionLabel code="02" label="About" />
 
         <MaskHeading
           id="about-title"
-          lines={["A MIND BUILT", "TO EXPLORE.", "A SYSTEM BUILT", "TO EXECUTE."]}
-          highlight={["EXECUTE."]}
+          lines={["ABOUT", "ME."]}
+          highlight={["ME."]}
           className="mt-12 text-[length:var(--text-giant)] uppercase md:mt-20"
-          lineClassName="md:[&:nth-child(n+3)]:pl-[16.66%]"
+          lineClassName="md:[&:nth-child(2)]:pl-[16.66%]"
         />
 
         {/* Editorial body: asymmetric 12-col */}
@@ -113,27 +113,28 @@ export function About() {
 
           <div className="md:col-span-8 md:col-start-5">
             <p data-reveal className="text-pretty font-display text-[clamp(1.45rem,2.6vw,2.4rem)] leading-[1.15] tracking-[-0.02em] text-bone">
-              I&apos;m Sumit Pachkore, a final-year Computer Science student specialising in AI and Analytics. I build{" "}
-              <span className="text-signal">LLM-powered multi-agent workflows</span>, ML pipelines on Google Cloud Vertex AI and AI-assisted security tools,
-              and I&apos;m building a learning platform for Maharashtra SSC students.
+              I&apos;m Sumit, a final-year Computer Science student at MIT ADT University in Pune, specialising in AI and Analytics. Most of what
+              I build sits between a language model and a real workflow: <span className="text-signal">n8n agents</span>, a ticket classifier on Vertex
+              AI, a code security checker, and a learning platform for SSC students.
             </p>
             <div className="mt-12 grid gap-10 sm:grid-cols-2 md:mt-16">
               <div data-reveal>
-                <p className="label">Philosophy</p>
+                <p className="label">How I got here</p>
                 <p className="mt-4 text-pretty leading-relaxed text-ash">
-                  Models are components, not oracles. I let deterministic tools handle what must be certain and use language models where judgement and
-                  language help. When a model is unsure, a person decides, and the system learns from that.
+                  I started with Python and data science notebooks in 2024, alongside my B.Tech. My first industry project was a one-month machine
+                  learning internship at IPABOTS in 2025, where I worked on classifying support tickets with Vertex AI. Since then I&apos;ve moved
+                  towards LLMs, prompting and workflow automation.
                 </p>
               </div>
               <div data-reveal>
-                <p className="label">How I build products</p>
+                <p className="label">What I&apos;m doing now</p>
                 <p className="mt-4 text-pretty leading-relaxed text-ash">
-                  Start from the workflow, not the model: what comes in, what has to come out, who approves it. Then make every step observable, with
-                  structured outputs, logs and tests, so the product can be trusted and improved.
+                  Interning at Genipix AI (prompt engineering and AI workflow automation), finishing my final year, and building Sahyadri Scholars, an
+                  SSC learning platform with bilingual video lessons and quizzes, in FastAPI.
                 </p>
               </div>
               <div data-reveal className="sm:col-span-2">
-                <p className="label">Currently exploring</p>
+                <p className="label">Topics I&apos;m reading about</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {["Agentic workflows", "Structured outputs", "Human-in-the-loop design", "ML in production", "AI for education", "Generative media pipelines"].map((t) => (
                     <li key={t} className="chip">

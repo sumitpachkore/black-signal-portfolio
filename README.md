@@ -1,4 +1,4 @@
-# BLACK / SIGNAL®: Sumit Pachkore, AI Engineer
+# Sumit Pachkore · AI Engineer portfolio
 
 An experimental, editorial portfolio built with Next.js (App Router), TypeScript, Tailwind CSS 4, GSAP and Framer Motion.
 Everything on the site comes from the resume and real project repositories. Concepts are labelled as concepts, and project visuals are labelled as illustrations.
@@ -41,7 +41,7 @@ If `node` isn't found in a new terminal after installing it with winget, open a 
 
 ## Environment variables
 
-All variables are optional. Without them, the site runs fully: the Signal Lab is clearly labelled **SIMULATED**, and the contact form falls back to a pre-filled email.
+All variables are optional. Without them, the site runs fully: the "Try it" demos are clearly labelled **SIMULATED**, and the contact form falls back to a pre-filled email.
 
 | Variable | Purpose |
 | --- | --- |
@@ -88,7 +88,7 @@ All copy lives in typed data files. The components only render it.
 | `src/data/skills.ts` | Technologies and how each was actually used (drives the Capabilities map) |
 | `src/data/architectures.ts` | Architecture diagrams: nodes, edges, and `implemented` / `proposed` |
 | `src/data/experience.ts` | Journey timeline. **The "lessons" text is a draft to rewrite in your own voice.** |
-| `src/data/lab.ts` | Sample documents and the deterministic dataset for the Signal Lab |
+| `src/data/lab.ts` | Sample documents and the deterministic dataset for the "Try it" demos |
 | `public/resume/Sumit-Pachkore-Resume.pdf` | The resume served by "View resume" |
 
 Rules the site follows, so please keep them:

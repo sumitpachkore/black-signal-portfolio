@@ -1,4 +1,4 @@
-/* Step-by-step simulations for the Under the Hood diagrams.
+/* Step-by-step simulations for the "How they work" diagrams.
    Sample data only: fictional competitors, made-up signals, no real API calls.
    Failure notes are design notes for each step (simplified), not a log of the real workflow. */
 

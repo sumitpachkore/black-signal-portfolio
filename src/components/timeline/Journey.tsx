@@ -19,6 +19,7 @@ const KIND: Record<string, string> = {
   certification: "Certification",
   project: "Project",
   achievement: "Achievement",
+  learning: "Learning",
 };
 
 function Detail({ title, items }: { title: string; items?: string[] }) {
@@ -78,13 +79,14 @@ export function Journey() {
   return (
     <section id="journey" aria-labelledby="journey-title" className="relative py-24 md:py-40">
       <div className="shell">
-        <SectionLabel code="06" label="Journey" />
+        <SectionLabel code="06" label="Experience" />
         <div className="mt-12 grid gap-12 md:mt-20 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
-              <MaskHeading id="journey-title" lines={["THE", "JOURNEY", "SO FAR."]} className="text-[length:var(--text-huge)]" />
+              <MaskHeading id="journey-title" lines={["EXPERIENCE", "& STUDY."]} className="text-[length:var(--text-huge)]" />
               <p className="mt-6 max-w-xs text-pretty text-sm leading-relaxed text-ash">
-                Education, internships and certifications, newest first. Open any entry for responsibilities, tools and the work it led to.
+                Internships, study and certificates, newest first. Open an entry for what I did, the tools I used and links to proof where I have
+                them.
               </p>
             </div>
           </div>
@@ -138,8 +140,22 @@ export function Journey() {
                           <p className="text-pretty leading-relaxed text-bone lg:col-span-2">{item.summary}</p>
                           <Detail title={item.kind === "certification" ? "Covers" : "Responsibilities"} items={item.responsibilities} />
                           <Detail title="Contributions" items={item.contributions} />
-                          <Detail title="Lessons learned" items={item.lessons} />
-                          {!!(item.tech?.length || item.projects?.length) && (
+                          <Detail title="What I took from it" items={item.lessons} />
+                                          {!!item.links?.length && (
+                            <div className="lg:col-span-2">
+                              <p className="label">Proof</p>
+                              <ul className="mt-3 flex flex-wrap gap-2">
+                                {item.links.map((l) => (
+                                  <li key={l.href}>
+                                    <a href={l.href} target="_blank" rel="noopener" className="chip hover:border-signal hover:text-signal">
+                                      {l.label} <ArrowUpRight size={12} aria-hidden />
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+          {!!(item.tech?.length || item.projects?.length) && (
                             <div className="space-y-6">
                               {item.tech?.length ? (
                                 <div>

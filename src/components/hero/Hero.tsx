@@ -9,13 +9,12 @@ import { scrollToId } from "@/lib/utils";
 import { useFinePointer } from "@/hooks/useMediaQuery";
 import { SystemTrace } from "@/components/hero/SystemTrace";
 
-/* Headline layouts: desktop has 3 lines, mobile 4. Both are aria-hidden; the h1 carries the sentence once. */
+/* The name is the headline. Both layouts are aria-hidden; the h1 carries the text once. */
 const DESKTOP = [
-  { text: "I DON'T JUST USE", indent: "" },
-  { text: "INTELLIGENCE.", indent: "" },
-  { text: "I BUILD IT.", indent: "md:pl-[34%]" },
+  { text: "SUMIT", indent: "" },
+  { text: "PACHKORE.", indent: "md:pl-[12%]" },
 ];
-const MOBILE = ["I DON'T", "JUST USE", "INTELLIGENCE.", "I BUILD IT."];
+const MOBILE = ["SUMIT", "PACHKORE."];
 
 function Line({ text, reactive }: { text: string; reactive?: boolean }) {
   // Split into characters so the desktop headline can react to the cursor.
@@ -24,18 +23,18 @@ function Line({ text, reactive }: { text: string; reactive?: boolean }) {
       <span className="mask-inner whitespace-nowrap">
         {reactive
           ? text.split("").map((ch, i) => {
-              const lime = text.endsWith("IT.") && i >= text.length - 3;
+              const lime = ch === "." && i === text.length - 1;
               return (
                 <span key={i} data-ch className={lime ? "text-signal" : undefined} style={{ fontVariationSettings: "'wght' 500" }}>
                   {ch === " " ? " " : ch}
                 </span>
               );
             })
-          : text.endsWith("IT.")
+          : text.endsWith(".")
             ? (
               <>
-                {text.slice(0, -3)}
-                <span className="text-signal">IT.</span>
+                {text.slice(0, -1)}
+                <span className="text-signal">.</span>
               </>
             )
             : text}
@@ -48,7 +47,6 @@ export function Hero() {
   const root = useRef<HTMLElement>(null);
   const desk = useRef<HTMLDivElement>(null);
   const fine = useFinePointer();
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
   const [time, setTime] = useState("");
 
   /* Intro timeline: plays once the loader hands over. */
@@ -118,8 +116,6 @@ export function Hero() {
       px = e.clientX;
       py = e.clientY;
       active = true;
-      const r = el.getBoundingClientRect();
-      setCoords({ x: Math.round(((e.clientX - r.left) / r.width) * 1000) / 10, y: Math.round(((e.clientY - r.top) / r.height) * 1000) / 10 });
       if (!centers.length) measure();
       kick();
     };
@@ -152,46 +148,34 @@ export function Hero() {
 
   return (
     <section ref={root} id="top" aria-labelledby="hero-title" className="relative flex min-h-[100svh] flex-col overflow-hidden pb-6 pt-20 md:pt-24">
-      {/* Background: faint 12-col grid + one slow scan line. Nothing else competes with the type. */}
       <div aria-hidden className="grid-bg pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_30%,transparent)]" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-full motion-safe:animate-[bs-scan_9s_linear_infinite]">
-        <div className="h-px w-full bg-gradient-to-r from-transparent via-signal/40 to-transparent" />
-      </div>
 
       <div className="shell relative flex flex-1 flex-col">
         {/* Top technical row */}
         <div className="grid grid-cols-2 gap-4 md:grid-cols-12">
           <p data-hero-fade className="label col-span-1 md:col-span-4">
-            <span className="label-strong">{profile.name}</span>
+            <span className="label-strong">AI Engineer</span>
             <br />
-            AI Engineer — Pune, IN
+            Pune, India
           </p>
           <p data-hero-fade className="label col-span-1 text-right md:col-span-4 md:col-start-9">
-            <span className="inline-flex items-center gap-2">
-              <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-signal" aria-hidden />
-              <span className="label-strong">Final-year B.Tech · AI &amp; Analytics</span>
-            </span>
+            <span className="label-strong">B.Tech, final year</span>
             <br />
-            <span suppressHydrationWarning>{time ? `IST ${time}` : "IST · UTC+5:30"}</span>
-            {fine && (
-              <span className="hidden md:inline" aria-hidden>
-                {" "}· X {coords.x.toFixed(1).padStart(5, "0")} Y {coords.y.toFixed(1).padStart(5, "0")}
-              </span>
-            )}
+            <span suppressHydrationWarning>{time ? `${time} IST` : "IST, UTC+5:30"}</span>
           </p>
         </div>
 
         {/* Headline */}
         <h1 id="hero-title" className="mt-[clamp(1.75rem,5vh,4.5rem)] font-display font-medium uppercase leading-[0.86] tracking-[-0.045em]">
-          <span className="sr-only">I don&apos;t just use intelligence. I build it.</span>
-          <div ref={desk} aria-hidden className="hidden text-[clamp(3rem,9.4vw,13.5rem)] md:block">
+          <span className="sr-only">Sumit Pachkore, AI engineer</span>
+          <div ref={desk} aria-hidden className="hidden text-[clamp(3rem,12.5vw,16rem)] md:block">
             {DESKTOP.map((l) => (
               <div key={l.text} className={l.indent}>
                 <Line text={l.text} reactive />
               </div>
             ))}
           </div>
-          <div aria-hidden className="text-[clamp(2.35rem,11.4vw,4.6rem)] md:hidden">
+          <div aria-hidden className="text-[clamp(2.6rem,16vw,6rem)] md:hidden">
             {MOBILE.map((t) => (
               <Line key={t} text={t} />
             ))}
@@ -204,7 +188,8 @@ export function Hero() {
         <div className="mt-6 grid gap-8 md:grid-cols-12 md:gap-6">
           <div className="md:col-span-5">
             <p data-hero-fade className="max-w-[34rem] text-pretty text-[1.05rem] leading-relaxed text-ash md:text-lg">
-              I design and engineer intelligent systems, AI-powered products and automated workflows that solve real-world problems.
+              I build LLM workflows in n8n, trained a support-ticket classifier on Vertex AI during my IPABOTS internship, and I&apos;m
+              building a learning platform for Maharashtra SSC students in FastAPI.
             </p>
             <div data-hero-fade className="mt-6 flex flex-wrap gap-3">
               <a
@@ -222,14 +207,7 @@ export function Hero() {
                 View resume <ArrowUpRight size={15} aria-hidden />
               </a>
             </div>
-            <p data-hero-fade className="label mt-6" aria-label="Disciplines">
-              {profile.roles.map((r, i) => (
-                <span key={r}>
-                  {i > 0 && " · "}
-                  <span className="text-signal">0{i + 1}</span> {r}
-                </span>
-              ))}
-            </p>
+            <p data-hero-fade className="label mt-6">B.Tech CSE (AI &amp; Analytics), MIT ADT University, graduating 2027.</p>
           </div>
           <div data-hero-fade className="min-w-0 md:col-span-7">
             <SystemTrace />
@@ -238,7 +216,7 @@ export function Hero() {
 
         {/* Scroll indicator */}
         <div data-hero-fade className="mt-auto flex items-center justify-between pt-8 md:pt-10">
-          <span className="label">{profile.tagline}</span>
+          <span className="label">Now: intern at Genipix AI, Jul – Dec 2026</span>
           <a
             href="#work"
             onClick={(e) => {

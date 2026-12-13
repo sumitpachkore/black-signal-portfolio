@@ -35,15 +35,15 @@ export function UnderTheHood() {
   return (
     <section id="under-the-hood" aria-labelledby="hood-title" className="relative border-y border-line py-24 md:py-40">
       <div className="shell">
-        <SectionLabel code="04" label="Under the Hood" />
+        <SectionLabel code="04" label="How they work" />
         {/* Blueprint title block: a different rhythm from the giant headlines elsewhere. */}
         <div className="grid-bg mt-12 grid gap-8 border border-line px-5 py-10 md:mt-16 md:grid-cols-12 md:px-10 md:py-14">
-          <MaskHeading id="hood-title" lines={["UNDER", "THE HOOD."]} className="text-[clamp(2.6rem,6.5vw,6.5rem)] leading-[0.9] md:col-span-6" />
+          <MaskHeading id="hood-title" lines={["HOW THEY", "WORK."]} className="text-[clamp(2.6rem,6.5vw,6.5rem)] leading-[0.9] md:col-span-6" />
           <Reveal className="self-end md:col-span-6">
             <p data-reveal className="text-pretty leading-relaxed text-ash">
-              How the systems are actually wired. Select any component to see its responsibility, its input and output contract and the tools
-              behind it. Built systems are marked <span className="text-signal">implemented</span>; concept designs are marked{" "}
-              <span className="text-bone">proposed</span>. Market Intelligence can be run step by step on sample data, with you as the human approver.
+              Simplified diagrams of my projects. Click a box to see what it does, what goes in and out, and the tools behind it. Diagrams of
+              things I built are marked <span className="text-signal">implemented</span>; ideas are marked <span className="text-bone">proposed</span>.
+              You can also step through a Market Intelligence run on sample data and approve or reject it yourself.
             </p>
           </Reveal>
         </div>

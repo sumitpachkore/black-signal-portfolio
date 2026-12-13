@@ -51,25 +51,23 @@ export function SignalLab() {
   return (
     <section id="lab" aria-labelledby="lab-title" className="relative py-24 md:py-40">
       <div className="shell">
-        <SectionLabel code="05" label="Signal Lab" />
+        <SectionLabel code="05" label="Try it" />
         {/* Different rhythm from the other sections: a compact console panel instead of a giant headline. */}
         <Reveal className="mt-12 border border-line bg-coal/60 md:mt-16">
           <div data-reveal className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 md:px-6">
-            <span className="font-mono text-[0.8125rem] text-ash">
-              <span className="text-signal">~/signal-lab</span> $ ls modules <span className="text-concrete">→ {MODULES.length}</span>
-            </span>
+            <span className="label">{MODULES.length} small demos, all run in your browser</span>
             <span className="label">
               {status === null ? "Rule-based and simulated modules ready" : live ? <span className="text-signal">Live AI on · {status.provider}</span> : "Live AI off on this deployment · rule-based and simulated modules active"}
             </span>
           </div>
           <div data-reveal className="grid gap-6 px-4 py-8 md:grid-cols-12 md:px-6 md:py-10">
             <h2 id="lab-title" className="font-display text-[clamp(2.6rem,6vw,5.5rem)] font-medium uppercase leading-[0.9] tracking-[-0.04em] md:col-span-5">
-              Signal <span className="text-signal">Lab.</span>
+              Try <span className="text-signal">it.</span>
             </h2>
             <p className="text-pretty leading-relaxed text-ash md:col-span-7 md:self-end">
-              Working versions of my own projects, plus experiments. Every result says what produced it: <span className="text-signal">live AI</span> when
-              a real model answered, <span className="text-bone">rule-based</span> for deterministic engines, <span className="text-bone">simulated</span>{" "}
-              for scripted walkthroughs. Nothing simulated is presented as a model&apos;s answer.
+              Small versions of two of my projects, plus four experiments. Each result is labelled with what produced it:{" "}
+              <span className="text-signal">live AI</span> when a real model answered, <span className="text-bone">rule-based</span> when plain code did,
+              and <span className="text-bone">simulated</span> for scripted examples.
             </p>
           </div>
         </Reveal>

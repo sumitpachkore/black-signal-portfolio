@@ -75,19 +75,19 @@ export function Capabilities() {
   return (
     <section id="capabilities" aria-labelledby="cap-title" className="relative py-24 md:py-40">
       <div className="shell">
-        <SectionLabel code="03" label="Capabilities" />
+        <SectionLabel code="03" label="Skills" />
         <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-12 lg:gap-6">
           {/* Category explorer: the accessible, keyboard-first control for the whole section */}
           <div className="lg:col-span-4">
             {/* Split layout: the title lives beside the map rather than above it. */}
-            <MaskHeading id="cap-title" lines={["A TECHNICAL", "UNIVERSE."]} className="text-[clamp(2.6rem,4.4vw,4.75rem)] leading-[0.9]" />
+            <MaskHeading id="cap-title" lines={["SKILLS &", "TOOLS."]} className="text-[clamp(2.6rem,4.4vw,4.75rem)] leading-[0.9]" />
             <Reveal>
               <p data-reveal className="mt-5 text-pretty leading-relaxed text-ash">
-                No percentage bars. Every tool is connected to the work it was used in. Select one to see where it was used and what it shipped
-                alongside.
+                Grouped by area. Pick a tool to see what I used it for and which project it was in. I&apos;ve left out anything I
+                haven&apos;t actually used.
               </p>
               <p data-reveal className="label mt-4">
-                {techs.length} tools · {skillCategories.length} domains · links = used together in a built project
+                {techs.length} tools · {skillCategories.length} areas · lines join tools used in the same project
               </p>
             </Reveal>
             <ul className="mt-10 border-t border-line">

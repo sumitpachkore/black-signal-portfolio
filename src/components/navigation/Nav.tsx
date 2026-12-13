@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { Volume2, VolumeX } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useChrome } from "@/components/layout/SiteChrome";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { profile, sections } from "@/data/profile";
@@ -14,14 +14,14 @@ import { blip } from "@/lib/sound";
 export function Brand({ className }: { className?: string }) {
   return (
     <span className={cn("font-display text-[0.95rem] font-semibold tracking-[-0.01em]", className)}>
-      BLACK <span className="text-signal">/</span> SIGNAL<sup className="ml-0.5 text-[0.55em] font-normal">®</sup>
+      Sumit Pachkore<span className="text-signal">.</span>
     </span>
   );
 }
 
 const quickLinks = [
   { id: "work", label: "Projects" },
-  { id: "lab", label: "Playground" },
+  { id: "journey", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -29,7 +29,7 @@ export function Nav() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const active = useActiveSection();
-  const { openPalette, sound, toggleSound } = useChrome();
+  const { openPalette } = useChrome();
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -70,7 +70,7 @@ export function Nav() {
         )}
       >
         <nav aria-label="Primary" className="shell flex h-14 items-center gap-6 md:h-16">
-          <Link href="/" onClick={go("top")} className="shrink-0" data-cursor="home" aria-label="BLACK / SIGNAL, home">
+          <Link href="/" onClick={go("top")} className="shrink-0" data-cursor="home" aria-label="Sumit Pachkore, home">
             <Brand />
           </Link>
 
@@ -88,11 +88,11 @@ export function Nav() {
               >
                 {current ? (
                   <>
-                    <span className="text-signal">[{current.code}]</span> <span className="label-strong">{current.label}</span>
+                    <span className="text-signal">{current.code}</span> <span className="label-strong">{current.label}</span>
                   </>
                 ) : (
                   <>
-                    <span className="text-signal">[CS]</span> <span className="label-strong">Case study</span>
+                    <span className="label-strong">Case study</span>
                   </>
                 )}
               </motion.span>
@@ -118,15 +118,14 @@ export function Nav() {
           </ul>
 
           <div className="ml-auto flex items-center gap-1 md:ml-2">
-            <button
-              type="button"
-              onClick={toggleSound}
-              aria-pressed={sound}
-              aria-label={sound ? "Mute interface sound" : "Turn on interface sound"}
-              className="grid h-10 w-10 place-items-center text-concrete transition-colors hover:text-bone"
+            <a
+              href={profile.resume}
+              target="_blank"
+              rel="noopener"
+              className="label label-strong inline-flex h-9 items-center gap-1.5 border border-line-strong px-3 transition-colors hover:border-signal hover:text-signal"
             >
-              {sound ? <Volume2 size={16} aria-hidden /> : <VolumeX size={16} aria-hidden />}
-            </button>
+              Resume <ArrowUpRight size={13} aria-hidden />
+            </a>
             <button
               type="button"
               onClick={openPalette}

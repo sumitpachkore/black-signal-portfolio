@@ -1,5 +1,5 @@
 /* ──────────────────────────────────────────────────────────────
-   BLACK / SIGNAL® — shared types
+   Shared types
    ────────────────────────────────────────────────────────────── */
 
 export type ProjectStatus = "completed" | "in-development" | "concept";
@@ -80,7 +80,7 @@ export interface SkillCategory {
 export interface TimelineItem {
   id: string;
   period: string;
-  kind: "education" | "experience" | "certification" | "project" | "achievement";
+  kind: "education" | "experience" | "certification" | "project" | "achievement" | "learning";
   title: string;
   org: string;
   summary: string;
@@ -89,6 +89,8 @@ export interface TimelineItem {
   lessons?: string[];
   tech?: string[]; // tech ids
   projects?: string[]; // project slugs
+  /** Proof: certificates, verification pages, repositories. Only real URLs or files. */
+  links?: { label: string; href: string }[];
 }
 
 export interface ArchNode {

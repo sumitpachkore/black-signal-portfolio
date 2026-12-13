@@ -1,7 +1,7 @@
 import type { Project, ProjectCategory, ProjectStatus } from "@/types";
 
 /* ──────────────────────────────────────────────────────────────
-   PROJECT DATA — source of truth for the gallery and case studies.
+   PROJECT DATA: source of truth for the gallery and case studies.
 
    Rules:
    • "completed" ......... only what the resume documents as built.
@@ -39,7 +39,7 @@ export const projects: Project[] = [
     status: "in-development",
     statusNote: "Working prototype with Std 10 demo content. Not yet used by real students.",
     categories: ["product", "generative"],
-    stack: ["python", "fastapi", "postgresql", "sql", "docker", "github", "prompt-engineering", "llms"],
+    stack: ["python", "fastapi", "postgresql", "sql", "docker", "github", "github-actions", "pwa", "html-css", "claude-api", "prompt-engineering", "llms"],
     problem:
       "SSC students learn mostly from dense textbook pages. Visual, bilingual explanations that follow the board syllabus chapter by chapter are hard to find, and teachers have no easy way to publish them.",
     goals: [
@@ -54,7 +54,9 @@ export const projects: Project[] = [
       "One video per topic with English and Marathi voice tracks; the voice follows the app language.",
       "Topic quizzes with retry, plus community doubts answered by verified teachers.",
       "Admin dashboard: student database (search, edit, CSV export, password reset), per-class content studio, drag-to-reorder chapters and topics.",
-      "Lesson videos served only through short-lived signed links; passwords stored as salted PBKDF2 hashes.",
+      "Lesson videos served only through short-lived signed links, with optional DRM through VdoCipher.",
+      "Passwords stored as salted PBKDF2 hashes; per-address login lockout; reset and parent-approval links that expire after five minutes.",
+      "Parental consent and account deletion, because the students are minors.",
       "Optional AI tutor that switches on when an API key is configured.",
       "Plans and purchase flow in demo mode (no money moves without payment keys).",
       "CI on every push: smoke tests on SQLite and Postgres 16, then a Docker image.",
@@ -163,11 +165,11 @@ export const projects: Project[] = [
     summary:
       "An end-to-end ML pipeline on Google Cloud Vertex AI that classifies support tickets and auto-routes them by keywords and intent, with confidence filtering and a retraining loop.",
     status: "completed",
-    statusNote: "Internship project at IPABOTS, Jun – Jul 2025.",
+    statusNote: "Internship project at IPABOTS, 10 Jun – 10 Jul 2025 (60 hours).",
     categories: ["ml-vision"],
-    period: "Jun 2025 – Jul 2025",
+    period: "10 Jun – 10 Jul 2025",
     context: "Internship project · IPABOTS",
-    stack: ["python", "vertex-ai", "gcp", "scikit-learn", "pandas", "nlp", "numpy"],
+    stack: ["python", "vertex-ai", "gcp", "bigquery", "colab", "fastapi", "postman", "sql", "scikit-learn", "pandas", "nlp", "numpy", "git", "drawio"],
     problem:
       "Support tickets arrive as free text and have to reach the right team. Manual triage is slow, and a model that routes confidently-wrong tickets is worse than no model.",
     goals: [
@@ -181,6 +183,20 @@ export const projects: Project[] = [
       "Preprocessing, feature engineering and validation.",
       "Keyword overrides for special cases and confidence-score filtering.",
       "Retraining workflow that flags predictions below 75% confidence as business-exception tickets.",
+      "FastAPI endpoint that passes incoming tickets to the model on Vertex AI, tested with Postman.",
+      "Logs of unclassified and low-confidence (“BE”) tickets in BigQuery, queued for retraining.",
+    ],
+    implementation: [
+      { heading: "Week by week", body: "Week 1 was training on ML basics and Google Cloud. In week 2 I mapped the ticket flow and drew the classification logic. Week 3 was the API and integration work with the team, and week 4 was testing the full ticket lifecycle and the final demo to the mentors." },
+      { heading: "Where the model stops", body: "A ticket is routed automatically only when the model is confident. Below the threshold it is flagged, logged and kept for retraining instead of being guessed." },
+      { heading: "Tools", body: "Python and Pandas in Google Colab for the model, BigQuery for data and logs, FastAPI and the GCP SDK for the endpoint, Postman for testing, Git and GitHub for submission." },
+    ],
+    challenges: [
+      "The confidence check and the API's input validation needed debugging before the end-to-end tests passed.",
+      "Deciding what counts as “unclassified” and making sure those tickets reached the retraining queue.",
+    ],
+    planned: [
+      "Ideas from my internship report: try Gemini 2.5 Flash, add multi-language support, retrain automatically from flagged tickets, and connect to a chatbot or support dashboard.",
     ],
     results: ["The retraining workflow improved accuracy by 10–15% over time (as recorded on the resume)."],
     architectureId: "tickets",
@@ -247,7 +263,7 @@ export const projects: Project[] = [
     summary:
       "A proposed analytics product where users ask questions about business data in plain language and get validated SQL, charts, trends and automated reports.",
     status: "concept",
-    statusNote: "Concept. A rule-based slice of it runs in the Signal Lab.",
+    statusNote: "Concept. A rule-based slice of it runs in the “Try it” section.",
     categories: ["generative", "agentic"],
     stack: ["llms", "sql", "structured-outputs", "python", "pandas", "power-bi"],
     problem: "Business questions wait in an analyst's queue because answering them needs SQL.",
@@ -270,7 +286,7 @@ export const projects: Project[] = [
     summary:
       "A proposed system that classifies documents, reads them with OCR, extracts structured fields, validates them, summarises them and flags inconsistencies for review.",
     status: "concept",
-    statusNote: "Concept. An extraction demo runs in the Signal Lab.",
+    statusNote: "Concept. An extraction demo runs in the “Try it” section.",
     categories: ["generative", "ml-vision"],
     stack: ["llms", "structured-outputs", "python", "nlp", "prompt-engineering"],
     problem: "Invoices, forms and letters arrive as images and PDFs. Re-typing fields is slow and error-prone.",
@@ -305,9 +321,9 @@ export const projects: Project[] = [
 
 /** Smaller academic work from the resume: listed, not given case-study routes. */
 export const academicProjects = [
-  { title: "Meal Suggestion System", stack: ["python", "flask"], description: "Suggests personalised diet plans from health reports (blood sugar, cholesterol, BMI)." },
-  { title: "Image Classification System", stack: ["tensorflow", "cnn", "python"], description: "TensorFlow CNN for image classification, evaluated on accuracy and validation metrics." },
-  { title: "User Authentication System", stack: ["flask", "mysql", "python"], description: "Secure registration, login and OTP verification with Flask and MySQL backend APIs." },
+  { title: "Meal Suggestion System", stack: ["python", "flask", "pandas", "numpy", "scikit-learn", "jupyter"], description: "Reads values from a health report (blood sugar, cholesterol, BMI, nutritional needs) and suggests a suitable diet plan. Built with Pandas, NumPy and scikit-learn in Jupyter, served with Flask." },
+  { title: "Image Classification System", stack: ["tensorflow", "cnn", "python", "numpy"], description: "A convolutional neural network in TensorFlow. I preprocessed the image dataset, trained the model and evaluated it on accuracy and validation metrics." },
+  { title: "User Authentication System", stack: ["flask", "mysql", "python", "html-css"], description: "Registration, login and OTP verification with Flask and MySQL, with backend APIs for storing and checking credentials." },
 ];
 
 export const projectBySlug = Object.fromEntries(projects.map((p) => [p.slug, p])) as Record<string, Project>;
