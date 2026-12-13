@@ -7,7 +7,7 @@ import { INTRO_DONE, introAlreadyDone } from "@/components/loader/Loader";
 import { profile } from "@/data/profile";
 import { scrollToId } from "@/lib/utils";
 import { useFinePointer } from "@/hooks/useMediaQuery";
-import { SystemTrace } from "@/components/hero/SystemTrace";
+import { Terminal } from "@/components/hero/Terminal";
 
 /* Headline layouts: desktop has 3 lines, mobile 4. Both are aria-hidden; the h1 carries the sentence once. */
 const DESKTOP = [
@@ -41,6 +41,35 @@ function Line({ text, reactive }: { text: string; reactive?: boolean }) {
             : text}
       </span>
     </span>
+  );
+}
+
+const ROLES = ["AI Engineer", "ML Engineer", "Prompt Engineer"];
+
+/** Cycles through the roles in place. Screen readers and reduced motion get all three at once. */
+function RoleCycle() {
+  const [i, setI] = useState(0);
+  const [still, setStill] = useState(false);
+  useEffect(() => {
+    if (prefersReducedMotion()) {
+      setStill(true);
+      return;
+    }
+    const id = window.setInterval(() => setI((n) => (n + 1) % ROLES.length), 2400);
+    return () => window.clearInterval(id);
+  }, []);
+  if (still) return <>AI · ML · Prompt Engineer</>;
+  return (
+    <>
+      <span className="sr-only">AI, ML and prompt engineer</span>
+      <span aria-hidden className="relative inline-grid overflow-hidden align-bottom">
+        {/* Widest label reserves the space so nothing shifts. */}
+        <span className="invisible col-start-1 row-start-1">Prompt Engineer</span>
+        <span key={i} className="col-start-1 row-start-1 text-bone motion-safe:animate-[bs-role_2.4s_cubic-bezier(.16,1,.3,1)]">
+          {ROLES[i]}
+        </span>
+      </span>
+    </>
   );
 }
 
@@ -157,7 +186,7 @@ export function Hero() {
           <p data-hero-fade className="label col-span-1 md:col-span-4">
             <span className="label-strong">{profile.name}</span>
             <br />
-            AI Engineer · Pune, India
+            <RoleCycle /> · Pune, India
           </p>
           <p data-hero-fade className="label col-span-1 text-right md:col-span-4 md:col-start-9">
             <span className="label-strong">B.Tech, final year</span>
@@ -189,11 +218,11 @@ export function Hero() {
         <div className="mt-6 grid gap-8 md:grid-cols-12 md:gap-6">
           <div className="md:col-span-5">
             <p data-hero-fade className="font-display text-[clamp(1.5rem,2.4vw,2.25rem)] font-medium leading-[1.1] tracking-[-0.02em] text-bone">
-              AI engineer. I connect language models to real workflows.
+              AI &amp; ML engineer. I connect language models to real workflows.
             </p>
             <p data-hero-fade className="mt-4 max-w-[34rem] text-pretty text-[1.05rem] leading-relaxed text-ash md:text-lg">
-              I build LLM workflows in n8n, trained a support-ticket classifier on Vertex AI during my IPABOTS internship, and I&apos;m
-              building a learning platform for Maharashtra SSC students in FastAPI.
+              I build LLM workflows in n8n, write prompts that return clean, checkable JSON, trained a support-ticket classifier on Vertex
+              AI at IPABOTS, and built a security checker that explains vulnerabilities with Gemini.
             </p>
             <div data-hero-fade className="mt-6 flex flex-wrap gap-3">
               <a
@@ -214,7 +243,7 @@ export function Hero() {
             <p data-hero-fade className="label mt-6">B.Tech CSE (AI &amp; Analytics), MIT ADT University, graduating 2027.</p>
           </div>
           <div data-hero-fade className="min-w-0 md:col-span-7">
-            <SystemTrace />
+            <Terminal />
           </div>
         </div>
 

@@ -95,16 +95,14 @@ export interface TimelineItem {
   links?: { label: string; href: string }[];
 }
 
-export interface JourneyStage {
+export interface JourneyPhase {
   id: string;
   code: string;
+  label: string;
   years: string;
-  title: string;
-  summary: string;
-  /** Tech ids picked up in this stage. */
-  gained: string[];
-  /** Timeline item ids, oldest first. */
-  items: string[];
+  note: string;
+  /** Id of the first timeline item in this phase. */
+  first: string;
 }
 
 export interface ArchNode {

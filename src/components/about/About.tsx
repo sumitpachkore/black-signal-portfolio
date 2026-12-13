@@ -7,7 +7,9 @@ import { ArrowUpRight } from "lucide-react";
 import { MaskHeading, Reveal } from "@/components/animations/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { projectBySlug } from "@/data/projects";
+import { projectBySlug, projects } from "@/data/projects";
+import { timeline } from "@/data/experience";
+import { techName } from "@/data/skills";
 import { profile } from "@/data/profile";
 import { blip } from "@/lib/sound";
 import { cn } from "@/lib/utils";
@@ -48,18 +50,55 @@ const MODES = [
     id: "run",
     word: "RUN",
     title: "Keep it running and keep a record.",
-    body: "Scheduled runs write a log row every time. The learning platform has smoke tests that run on SQLite and Postgres on every push, then build a Docker image.",
+    body: "Scheduled runs write a log row every time, so any result can be checked later. Mistakes a person corrects go back into training instead of being lost.",
     points: [
       "A log entry for every run, so results can be checked later.",
-      "Tests in CI against the real database engine.",
+      "Logs that show what ran, when, and what it decided.",
       "Feed reviewed mistakes back into training.",
     ],
     examples: [
       { slug: "ticket-classification", note: "Retraining on flagged tickets improved accuracy 10–15% over time." },
-      { slug: "sahyadri-scholars", note: "Smoke tests on SQLite and Postgres 16, then a Docker image, on every push." },
+      { slug: "market-intelligence", note: "Runs on a schedule and logs every run to Google Sheets." },
     ],
   },
 ] as const;
+
+const FACTS = [
+  { value: String(projects.filter((p) => p.status === "completed").length).padStart(2, "0"), label: "Projects built" },
+  { value: String(timeline.filter((t) => t.kind === "experience").length).padStart(2, "0"), label: "Internships" },
+  { value: String(timeline.filter((t) => t.kind === "certification").length).padStart(2, "0"), label: "Certificates" },
+  { value: String(profile.languages.length).padStart(2, "0"), label: "Languages spoken" },
+];
+
+const DISCIPLINES = [
+  {
+    title: "AI engineering",
+    body: "Connecting language models to real systems: n8n agents that fetch data from APIs, run on a schedule, and wait for a person to approve before anything goes out.",
+    tools: ["n8n", "openai", "gemini", "ai-agents", "rest-apis"],
+    proof: [
+      { label: "Market Intelligence", href: "/work/market-intelligence" },
+      { label: "Secure Code Review", href: "/work/secure-code-review" },
+    ],
+  },
+  {
+    title: "Machine learning",
+    body: "Training and testing models, and deciding what happens when they aren't sure: a confidence threshold, a person in the loop, and retraining on the corrections.",
+    tools: ["vertex-ai", "scikit-learn", "tensorflow", "pandas", "bigquery"],
+    proof: [
+      { label: "Ticket Classification at IPABOTS", href: "/work/ticket-classification" },
+      { label: "Internship certificate", href: "/certificates/ipabots-internship-certificate.pdf" },
+    ],
+  },
+  {
+    title: "Prompt engineering",
+    body: "Prompts with a clear role, explicit rules and a fixed JSON output, so the next step can check the answer instead of trusting it.",
+    tools: ["prompt-engineering", "structured-outputs", "llms"],
+    proof: [
+      { label: "Genipix AI internship", href: "/#journey" },
+      { label: "IBM Generative AI certificate", href: "/#journey" },
+    ],
+  },
+];
 
 export function About() {
   const [active, setActive] = useState(0);
@@ -80,7 +119,7 @@ export function About() {
   };
 
   return (
-    <section id="about" aria-labelledby="about-title" className="relative py-24 md:py-40">
+    <section id="about" aria-labelledby="about-title" className="relative py-16 md:py-20">
       <div className="shell">
         <SectionLabel code="02" label="About" />
 
@@ -88,67 +127,77 @@ export function About() {
           id="about-title"
           lines={["ABOUT", "ME."]}
           highlight={["ME."]}
-          className="mt-12 text-[length:var(--text-section)] uppercase md:mt-20"
+          className="mt-8 text-[length:var(--text-section)] uppercase md:mt-10"
           lineClassName="md:[&:nth-child(2)]:pl-[16.66%]"
         />
 
-        {/* Editorial body: asymmetric 12-col */}
-        <Reveal className="mt-16 grid gap-12 md:mt-28 md:grid-cols-12 md:gap-6">
-          <div data-reveal className="md:col-span-3">
-            <p className="label">Profile</p>
-            <dl className="mt-5 space-y-4 text-sm">
-              {[
-                ["Based in", profile.location],
-                ["Studying", "B.Tech CSE (AI & Analytics), MIT ADT University · 2023–2027"],
-                ["Now", "Intern at Genipix AI (Jul – Dec 2026)"],
-                ["Languages", profile.languages.join(" · ")],
-              ].map(([k, v]) => (
-                <div key={k} className="border-t border-line pt-3">
-                  <dt className="label text-[0.6875rem]">{k}</dt>
-                  <dd className="mt-1 text-ash">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+        {/* Intro + profile */}
+        <Reveal className="mt-10 grid gap-10 md:mt-14 md:grid-cols-12 md:gap-6">
+          <p data-reveal className="text-pretty font-display text-[clamp(1.45rem,2.6vw,2.4rem)] leading-[1.15] tracking-[-0.02em] text-bone md:col-span-8">
+            I&apos;m Sumit, a final-year Computer Science student in Pune, specialising in AI and Analytics. I work where{" "}
+            <span className="text-signal">language models meet real workflows</span>: agents that call APIs, models that know when they&apos;re
+            unsure, and tools that explain their own results.
+          </p>
+          <dl data-reveal className="space-y-3 text-sm md:col-span-3 md:col-start-10">
+            {[
+              ["Based in", profile.location],
+              ["Studying", "B.Tech CSE (AI & Analytics), MIT ADT University, 2023–2027"],
+              ["Languages", profile.languages.join(" · ")],
+            ].map(([k, v]) => (
+              <div key={k} className="border-t border-line pt-3">
+                <dt className="label text-[0.6875rem]">{k}</dt>
+                <dd className="mt-1 text-ash">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
 
-          <div className="md:col-span-8 md:col-start-5">
-            <p data-reveal className="text-pretty font-display text-[clamp(1.45rem,2.6vw,2.4rem)] leading-[1.15] tracking-[-0.02em] text-bone">
-              I&apos;m Sumit, a final-year Computer Science student at MIT ADT University in Pune, specialising in AI and Analytics. Most of what
-              I build sits between a language model and a real workflow: <span className="text-signal">n8n agents</span>, a ticket classifier on Vertex
-              AI, a code security checker, and a learning platform for SSC students.
-            </p>
-            <div className="mt-12 grid gap-10 sm:grid-cols-2 md:mt-16">
-              <div data-reveal>
-                <p className="label">How I got here</p>
-                <p className="mt-4 text-pretty leading-relaxed text-ash">
-                  I started with Python and data science notebooks in 2024, alongside my B.Tech. My first industry project was a one-month machine
-                  learning internship at IPABOTS in 2025, where I worked on classifying support tickets with Vertex AI. Since then I&apos;ve moved
-                  towards LLMs, prompting and workflow automation.
-                </p>
-              </div>
-              <div data-reveal>
-                <p className="label">What I&apos;m doing now</p>
-                <p className="mt-4 text-pretty leading-relaxed text-ash">
-                  Interning at Genipix AI (prompt engineering and AI workflow automation), finishing my final year, and building Sahyadri Scholars, an
-                  SSC learning platform with bilingual video lessons and quizzes, in FastAPI.
-                </p>
-              </div>
-              <div data-reveal className="sm:col-span-2">
-                <p className="label">Topics I&apos;m reading about</p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {["Agentic workflows", "Structured outputs", "Human-in-the-loop design", "ML in production", "AI for education", "Generative media pipelines"].map((t) => (
+        {/* Counts, all computed from the site's own data */}
+        <ul className="mt-12 grid grid-cols-2 gap-px border border-line bg-line md:mt-16 md:grid-cols-4" aria-label="At a glance">
+          {FACTS.map((f) => (
+            <li key={f.label} className="bg-obsidian px-5 py-6">
+              <span className="block font-display text-[clamp(2.2rem,4vw,3.5rem)] leading-none tracking-tight text-bone tabular-nums">{f.value}</span>
+              <span className="label mt-2 block">{f.label}</span>
+            </li>
+          ))}
+        </ul>
+
+        {/* What I do: three disciplines, each with proof */}
+        <div className="mt-16 md:mt-20">
+          <p className="label">What I do</p>
+          <ol className="mt-5 grid gap-px border border-line bg-line lg:grid-cols-3">
+            {DISCIPLINES.map((d, i) => (
+              <li key={d.title} className="flex flex-col bg-obsidian p-6 md:p-8">
+                <span className="font-mono text-sm text-signal">0{i + 1}</span>
+                <h3 className="mt-3 font-display text-[clamp(1.5rem,2.2vw,2rem)] leading-[1.05] tracking-tight">{d.title}</h3>
+                <p className="mt-3 text-pretty text-[0.9375rem] leading-relaxed text-ash">{d.body}</p>
+                <ul className="mt-5 flex flex-wrap gap-1.5">
+                  {d.tools.map((t) => (
                     <li key={t} className="chip">
-                      {t}
+                      {techName(t)}
                     </li>
                   ))}
                 </ul>
-              </div>
-            </div>
-          </div>
-        </Reveal>
+                <div className="mt-auto pt-6">
+                  <p className="label">Proof</p>
+                  <ul className="mt-2 space-y-1.5">
+                    {d.proof.map((pr) => (
+                      <li key={pr.label}>
+                        <Link href={pr.href} className="group inline-flex items-center gap-1.5 text-sm text-bone hover:text-signal" data-cursor="View">
+                          {pr.label}
+                          <ArrowUpRight size={13} aria-hidden className="text-concrete group-hover:text-signal" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
 
         {/* THINK / ENGINEER / DEPLOY */}
-        <div className="mt-24 border-t border-line md:mt-36">
+        <div className="mt-16 border-t border-line md:mt-20">
           <div role="tablist" aria-label="How I work" className="grid grid-cols-3">
             {MODES.map((m, i) => (
               <button

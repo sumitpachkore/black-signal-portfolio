@@ -76,7 +76,7 @@ export function Capabilities() {
   };
 
   return (
-    <section id="capabilities" aria-labelledby="cap-title" className="relative py-24 md:py-40">
+    <section id="capabilities" aria-labelledby="cap-title" className="relative py-16 md:py-20">
       <div className="shell">
         <SectionLabel code="03" label="Skills" />
         <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-12 lg:gap-6">

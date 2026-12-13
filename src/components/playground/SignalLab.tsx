@@ -109,10 +109,10 @@ export function SignalLab() {
   };
 
   return (
-    <section id="lab" aria-labelledby="lab-title" className="relative py-24 md:py-40">
+    <section id="lab" aria-labelledby="lab-title" className="relative py-16 md:py-20">
       <div className="shell">
         <SectionLabel code="05" label="Try it" />
-        <div className="mt-12 grid gap-8 md:mt-20 md:grid-cols-12">
+        <div className="mt-8 grid gap-8 md:mt-10 md:grid-cols-12">
           <h2 id="lab-title" className="font-display text-[length:var(--text-section)] font-medium uppercase leading-[0.9] tracking-[-0.04em] md:col-span-6">
             Try <span className="text-signal">it.</span>
           </h2>

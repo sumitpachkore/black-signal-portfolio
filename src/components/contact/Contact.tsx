@@ -90,18 +90,18 @@ export function Contact() {
   });
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden pb-10 pt-24 md:pt-40">
+    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden pb-10 pt-16 md:pt-20">
       <div className="shell">
         <SectionLabel code="07" label="Contact" />
         <MaskHeading
           id="contact-title"
           lines={["GET IN", "TOUCH."]}
           highlight={["TOUCH."]}
-          className="mt-12 text-[length:var(--text-section)] md:mt-20"
-          lineClassName="md:[&:nth-child(2)]:pl-[25%]"
+          className="mt-8 text-[length:var(--text-section)] md:mt-10"
+          lineClassName="md:[&:nth-child(2)]:pl-[16.66%]"
         />
 
-        <div className="mt-20 grid gap-16 md:mt-28 lg:grid-cols-12 lg:gap-6">
+        <div className="mt-12 grid gap-16 md:mt-16 lg:grid-cols-12 lg:gap-6">
           {/* Channels */}
           <Reveal className="lg:col-span-5">
             <p data-reveal className="label">Direct line</p>
