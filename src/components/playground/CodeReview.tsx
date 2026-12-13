@@ -91,7 +91,7 @@ export function CodeReview() {
     <div className="grid gap-6 xl:grid-cols-2">
       <div className="space-y-5">
         <div className="flex flex-wrap items-center gap-3">
-          <ModeBadge mode="rule-based" detail="13 Bandit-style checks" />
+          <ModeBadge mode="rule-based" detail="13 common security checks" />
           {live && <ModeBadge mode="live" detail="explanations" />}
         </div>
 

@@ -8,7 +8,7 @@ export const profile = {
   roles: ["AI Engineer", "Generative AI Developer", "Agentic AI & Workflow Automation Developer"],
   location: "Pune, Maharashtra, India",
   email: "sumitpachkore@gmail.com",
-  linkedin: "https://www.linkedin.com/in/sumit-pachkore",
+  linkedin: "https://www.linkedin.com/in/sumit-pachkore-685b9228a",
   // From the git remote of the user's own ssc-platform repository.
   github: "https://github.com/sumitpachkore",
   resume: "/resume/Sumit-Pachkore-Resume.pdf",
