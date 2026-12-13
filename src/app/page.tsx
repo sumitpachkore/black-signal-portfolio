@@ -1,4 +1,3 @@
-import { Loader } from "@/components/loader/Loader";
 import { Hero } from "@/components/hero/Hero";
 import { About } from "@/components/about/About";
 import { Capabilities } from "@/components/skills/Capabilities";
@@ -16,11 +15,10 @@ import { Suspense } from "react";
 export default function Home() {
   return (
     <>
-      <Loader />
       <HashScroll />
       <Hero />
       <Suspense>
-        <ErrorBoundary label="Selected work">
+        <ErrorBoundary label="Projects">
           <SelectedWork />
         </ErrorBoundary>
       </Suspense>
@@ -28,7 +26,7 @@ export default function Home() {
         <About />
       </Suspense>
       <Suspense>
-        <ErrorBoundary label="Capabilities">
+        <ErrorBoundary label="Skills">
           <Capabilities />
         </ErrorBoundary>
       </Suspense>

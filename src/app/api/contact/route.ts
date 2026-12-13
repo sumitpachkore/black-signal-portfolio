@@ -52,7 +52,7 @@ export async function POST(req: Request) {
         from,
         to: [to],
         reply_to: email,
-        subject: `BLACK / SIGNAL · message from ${name}`.slice(0, 120),
+        subject: `Portfolio · message from ${name}`.slice(0, 120),
         text: `From: ${name} <${email}>\n\n${message}`,
         html: `<p><strong>From:</strong> ${esc(name)} &lt;${esc(email)}&gt;</p><p style="white-space:pre-wrap">${esc(message)}</p>`,
       }),

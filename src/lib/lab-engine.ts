@@ -1,4 +1,4 @@
-/* SIGNAL LAB engines shared by client and server.
+/* Lab engines shared by client and server.
    • Prompt templates (shown verbatim in the UI, so visitors see exactly what the model gets)
    • Output sanitisers (server never trusts the model's JSON blindly)
    • Offline engines: a deterministic prompt "dry run" and a rule-based document extractor.

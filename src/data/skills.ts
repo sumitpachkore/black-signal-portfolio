@@ -1,26 +1,27 @@
 import type { SkillCategory, Tech } from "@/types";
 
-/* Descriptions describe how each tool is actually used in Sumit's work,
-   not generic marketing copy. No proficiency percentages, by design. */
+/* Each description says where the tool was actually used (resume, internship logbook, project repos).
+   No proficiency percentages. */
 
 export const skillCategories: SkillCategory[] = [
-  { id: "generative", code: "GA", label: "Generative AI", blurb: "Language models as dependable components, not chat toys." },
-  { id: "agentic", code: "AG", label: "Agentic AI", blurb: "Models that plan, call tools and hand off to humans." },
-  { id: "automation", code: "AU", label: "Automation", blurb: "Workflows that run on schedule and report back." },
-  { id: "programming", code: "PR", label: "Programming", blurb: "The languages underneath everything else." },
-  { id: "ml", code: "ML", label: "Machine Learning", blurb: "Training, validating and routing on confidence." },
-  { id: "backend", code: "BE", label: "Backend", blurb: "APIs, auth and data that products stand on." },
-  { id: "cloud", code: "CD", label: "Cloud & Development", blurb: "Where models train and code ships from." },
-  { id: "analytics", code: "AN", label: "Analytics", blurb: "Turning tables into decisions." },
+  { id: "generative", code: "GA", label: "Generative AI", blurb: "Prompting LLMs and getting structured answers back." },
+  { id: "agentic", code: "AG", label: "Agentic AI", blurb: "Agents that call APIs and hand off to a person." },
+  { id: "automation", code: "AU", label: "Automation", blurb: "Scheduled workflows and the services they connect." },
+  { id: "programming", code: "PR", label: "Programming", blurb: "Languages I write code in." },
+  { id: "ml", code: "ML", label: "Machine Learning", blurb: "Training and testing models." },
+  { id: "backend", code: "BE", label: "Backend", blurb: "APIs, auth, databases and web front ends." },
+  { id: "cloud", code: "CD", label: "Cloud & Development", blurb: "Cloud platforms and everyday dev tools." },
+  { id: "analytics", code: "AN", label: "Analytics", blurb: "Spreadsheets and dashboards." },
 ];
 
 export const techs: Tech[] = [
   // Generative AI
   { id: "openai", name: "OpenAI", category: "generative", description: "LLM provider behind the summarisation and risk-classification chains in the Market Intelligence workflow." },
   { id: "gemini", name: "Gemini", category: "generative", description: "Explains security findings in plain language and suggests fixes in the Secure Code Review Assistant; also used in n8n chains." },
-  { id: "prompt-engineering", name: "Prompt Engineering", category: "generative", description: "Role-based prompts, explicit rules and fixed JSON output formats, practised daily during the Genipix AI internship." },
+  { id: "prompt-engineering", name: "Prompt Engineering", category: "generative", description: "Role-based prompts, explicit rules and fixed JSON output formats: the main part of my Genipix AI internship, and the IBM Generative AI course." },
   { id: "llms", name: "LLMs", category: "generative", description: "Large language models used as reasoning, summarising and classifying steps inside larger systems." },
-  { id: "structured-outputs", name: "Structured Outputs", category: "generative", description: "Output parsers and n8n's Information Extractor force model answers into validated JSON that downstream steps can trust." },
+  { id: "structured-outputs", name: "Structured Outputs", category: "generative", description: "Output parsers and n8n's Information Extractor turn model answers into JSON fields that the next step validates." },
+  { id: "claude-api", name: "Claude API", category: "generative", description: "Powers the optional AI tutor in Sahyadri Scholars; it switches on only when an API key is set." },
 
   // Agentic AI
   { id: "ai-agents", name: "AI Agents", category: "agentic", description: "LLM agents connected to external APIs and tools so they can gather data and act on it." },
@@ -35,7 +36,8 @@ export const techs: Tech[] = [
 
   // Programming
   { id: "python", name: "Python", category: "programming", description: "Primary language: ML pipelines, Flask and FastAPI backends, data preparation." },
-  { id: "c", name: "C", category: "programming", description: "Systems fundamentals from coursework: memory, pointers, data structures." },
+  { id: "c", name: "C", category: "programming", description: "Coursework: memory, pointers and data structures." },
+  { id: "html-css", name: "HTML & CSS", category: "programming", description: "Front ends for the Flask projects and the Sahyadri Scholars student and admin pages." },
   { id: "sql", name: "SQL", category: "programming", description: "Relational queries for application data in MySQL-, PostgreSQL- and SQLite-backed apps." },
 
   // Machine learning
@@ -52,14 +54,20 @@ export const techs: Tech[] = [
   { id: "mysql", name: "MySQL", category: "backend", description: "Database behind the Flask authentication system's user records." },
   { id: "fastapi", name: "FastAPI", category: "backend", description: "Single-service backend of Sahyadri Scholars: accounts, progress, content admin and signed media links." },
   { id: "postgresql", name: "PostgreSQL", category: "backend", description: "Production database option for Sahyadri Scholars (SQLite locally), covered by CI on Postgres 16." },
+  { id: "postman", name: "Postman", category: "backend", description: "Tested the ticket-classification FastAPI endpoint and its input validation during the IPABOTS internship." },
+  { id: "pwa", name: "PWA / Service worker", category: "backend", description: "Sahyadri Scholars installs as an app; the service worker caches pages but never the API or lesson media." },
 
   // Cloud & development
-  { id: "gcp", name: "GCP", category: "cloud", description: "Google Cloud Storage and Vertex AI host the ticket-classification data and model." },
+  { id: "gcp", name: "GCP", category: "cloud", description: "Cloud Storage, Vertex AI and the GCP SDK for the ticket classifier at IPABOTS." },
+  { id: "bigquery", name: "BigQuery", category: "cloud", description: "Held the ticket dataset and the logs of low-confidence tickets queued for retraining." },
+  { id: "colab", name: "Google Colab", category: "cloud", description: "Where I trained and tested the ticket-classification model during the internship." },
   { id: "aws", name: "AWS", category: "cloud", description: "AWS Foundations certification: core services, IAM and the shared-responsibility model." },
   { id: "docker", name: "Docker", category: "cloud", description: "Sahyadri Scholars ships as a container image built by CI on every push." },
-  { id: "git", name: "Git", category: "cloud", description: "Version control on every project, with small, descriptive commits." },
-  { id: "github", name: "GitHub", category: "cloud", description: "Hosting plus GitHub Actions CI (smoke tests on SQLite and Postgres)." },
-  { id: "vscode", name: "VS Code", category: "cloud", description: "Day-to-day editor." },
+  { id: "git", name: "Git", category: "cloud", description: "Version control on every project, starting with the Git training at IPABOTS." },
+  { id: "github", name: "GitHub", category: "cloud", description: "Code hosting for my projects and the internship code submission." },
+  { id: "github-actions", name: "GitHub Actions", category: "cloud", description: "Sahyadri Scholars CI: smoke tests on SQLite and Postgres 16, then a Docker image, on every push." },
+  { id: "drawio", name: "Draw.io", category: "cloud", description: "Flow diagram of the ticket-classification logic in the second week at IPABOTS." },
+  { id: "vscode", name: "VS Code", category: "cloud", description: "My everyday editor." },
   { id: "jupyter", name: "Jupyter", category: "cloud", description: "Exploration, model experiments and evaluation notebooks." },
   { id: "bandit", name: "Bandit", category: "cloud", description: "Static analyser for Python security issues inside the Secure Code Review Assistant." },
   { id: "eslint", name: "ESLint", category: "cloud", description: "JavaScript static analysis feeding the same security review pipeline." },

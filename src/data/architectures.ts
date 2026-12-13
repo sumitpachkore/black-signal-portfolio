@@ -158,7 +158,7 @@ export const architectures: Architecture[] = [
     title: "Document Intelligence · extraction with validation",
     project: "document-intelligence",
     status: "proposed",
-    note: "Proposed architecture. The Signal Lab demo implements the extract → validate steps on sample text.",
+    note: "Proposed architecture. The “Try it” section implements the extract → validate steps on sample text.",
     nodes: [
       { id: "upload", label: "Document in", col: 0, row: 1, kind: "io", responsibility: "Receives scans, PDFs or photos.", input: "File", output: "Pages", tech: [] },
       { id: "classify", label: "Classifier", col: 1, row: 1, kind: "process", responsibility: "Decides the document type so the right schema is used.", input: "Pages", output: "Type (invoice, PO, letter…)", tech: ["nlp"] },
@@ -183,7 +183,7 @@ export const architectures: Architecture[] = [
     title: "BI Analyst · retrieval-augmented text-to-SQL",
     project: "business-intelligence",
     status: "proposed",
-    note: "Proposed architecture. The Signal Lab explorer runs a rule-based version on sample data.",
+    note: "Proposed architecture. The “Try it” section runs a rule-based version on sample data.",
     nodes: [
       { id: "question", label: "Question", col: 0, row: 1, kind: "io", responsibility: "A business question in plain language.", input: "Text", output: "Question", tech: [] },
       { id: "catalogue", label: "Schema catalogue", col: 1, row: 0, kind: "store", responsibility: "Table, column and metric definitions, retrieved by relevance (RAG).", input: "Question embedding", output: "Relevant schema snippets", tech: [] },

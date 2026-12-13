@@ -95,10 +95,10 @@ export function Contact() {
         <SectionLabel code="07" label="Contact" />
         <MaskHeading
           id="contact-title"
-          lines={["HAVE AN", "INTERESTING", "PROBLEM?", "LET'S BUILD", "SOMETHING."]}
-          highlight={["SOMETHING."]}
+          lines={["GET IN", "TOUCH."]}
+          highlight={["TOUCH."]}
           className="mt-12 text-[length:var(--text-giant)] md:mt-20"
-          lineClassName="md:[&:nth-child(n+4)]:pl-[25%]"
+          lineClassName="md:[&:nth-child(2)]:pl-[25%]"
         />
 
         <div className="mt-20 grid gap-16 md:mt-28 lg:grid-cols-12 lg:gap-6">
@@ -200,14 +200,14 @@ function Footer() {
     <footer className="shell mt-32 md:mt-48">
       <svg aria-hidden viewBox="0 0 1000 132" className="block h-auto w-full select-none">
         <text x="0" y="118" textLength="1000" lengthAdjust="spacingAndGlyphs" className="font-display" fontSize="150" fontWeight="500" letterSpacing="-6" fill="rgb(245 245 240 / 0.06)">
-          BLACK<tspan fill="rgb(197 255 67 / 0.4)">/</tspan>SIGNAL
+          SUMIT PACHKORE<tspan fill="rgb(197 255 67 / 0.4)">.</tspan>
         </text>
       </svg>
       <div className="label mt-6 flex flex-col gap-3 border-t border-line pt-6 md:flex-row md:items-center md:justify-between">
         <span>
-          BLACK <span className="text-signal">/</span> SIGNAL® · {profile.name} · {new Date().getFullYear()}
+          {profile.name} · Pune · {new Date().getFullYear()}
         </span>
-        <span>{profile.tagline}</span>
+        <span>Built by me with Next.js, TypeScript and Tailwind</span>
         <span>
           Press <kbd className="text-bone">/</kbd> for commands
         </span>

@@ -1,4 +1,4 @@
-/* SIGNAL LAB sample data. Everything here is FICTIONAL sample data, labelled as such in the UI. */
+/* Lab sample data. Everything here is FICTIONAL sample data, labelled as such in the UI. */
 
 export interface SampleDoc {
   id: string;

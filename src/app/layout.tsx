@@ -9,13 +9,13 @@ const body = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swa
 const mono = IBM_Plex_Mono({ subsets: ["latin"], variable: "--font-plex-mono", display: "swap", weight: ["400", "500"] });
 
 const description =
-  "BLACK / SIGNAL® — Sumit Pachkore, AI Engineer. Generative AI, agentic workflows and automation: intelligent systems designed and engineered end to end.";
+  "Sumit Pachkore, AI engineer and final-year B.Tech student in Pune. LLM workflows in n8n, an ML ticket classifier on Vertex AI, a security review tool and an SSC learning platform.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "BLACK / SIGNAL® — Sumit Pachkore, AI Engineer", template: "%s — BLACK / SIGNAL®" },
+  title: { default: "Sumit Pachkore · AI Engineer", template: "%s · Sumit Pachkore" },
   description,
-  applicationName: "BLACK / SIGNAL",
+  applicationName: "Sumit Pachkore",
   authors: [{ name: profile.name, url: profile.linkedin }],
   creator: profile.name,
   keywords: ["AI Engineer", "Generative AI", "Agentic AI", "Workflow Automation", "n8n", "LLM", "Machine Learning", "Sumit Pachkore", "Pune"],
@@ -23,12 +23,12 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "BLACK / SIGNAL®",
-    title: "BLACK / SIGNAL® — Sumit Pachkore, AI Engineer",
+    siteName: "Sumit Pachkore",
+    title: "Sumit Pachkore · AI Engineer",
     description,
     locale: "en_IN",
   },
-  twitter: { card: "summary_large_image", title: "BLACK / SIGNAL® — Sumit Pachkore", description },
+  twitter: { card: "summary_large_image", title: "Sumit Pachkore · AI Engineer", description },
   robots: { index: true, follow: true },
 };
 
@@ -40,7 +40,7 @@ export const viewport: Viewport = {
 };
 
 /* Runs before paint: decides how the intro plays, and guarantees nothing stays hidden if JS fails later. */
-const boot = `(function(){var d=document.documentElement;d.classList.add('js');var m='play';try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)m='skip';else if(sessionStorage.getItem('bs-intro')||location.hash)m='seen';else if(localStorage.getItem('bs-intro'))m='short';}catch(e){m='skip'}d.setAttribute('data-intro',m);d.setAttribute('data-hero-pending','');setTimeout(function(){d.removeAttribute('data-hero-pending')},3200)})();`;
+const boot = `(function(){var d=document.documentElement;d.classList.add('js');window.__bsIntroDone=true;var m='play';try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)m='skip';else if(sessionStorage.getItem('bs-intro')||location.hash)m='seen';else if(localStorage.getItem('bs-intro'))m='short';}catch(e){m='skip'}d.setAttribute('data-intro',m);d.setAttribute('data-hero-pending','');setTimeout(function(){d.removeAttribute('data-hero-pending')},3200)})();`;
 
 const jsonLd = {
   "@context": "https://schema.org",

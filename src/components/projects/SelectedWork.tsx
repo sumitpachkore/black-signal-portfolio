@@ -115,13 +115,13 @@ export function SelectedWork() {
   return (
     <section id="work" aria-labelledby="work-title" className="relative py-24 md:py-40">
       <div className="shell">
-        <SectionLabel code="01" label="Selected Work" />
+        <SectionLabel code="01" label="Projects" />
         <div className="mt-12 grid gap-8 md:mt-20 md:grid-cols-12">
-          <MaskHeading id="work-title" lines={["SELECTED", "WORK."]} className="text-[length:var(--text-giant)] md:col-span-7" />
+          <MaskHeading id="work-title" lines={["PROJECTS."]} className="text-[length:var(--text-giant)] md:col-span-7" />
           <Reveal className="self-end md:col-span-5">
             <p data-reveal className="text-pretty leading-relaxed text-ash">
-              Built work first: shipped AI workflows and a learning platform in active development. The concepts I&apos;m designing next are listed
-              separately below, clearly marked as not built.
+              Three finished projects and one I&apos;m still building. Each opens a case study with what I built, how it works and what I&apos;d
+              change. Ideas I haven&apos;t built yet are listed separately below.
             </p>
             <ul data-reveal className="mt-5 flex flex-wrap gap-x-6 gap-y-2" aria-label="Project status counts">
               {(Object.keys(statusMeta) as ProjectStatus[]).map((s) => (

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description: p.summary,
     alternates: { canonical: `/work/${p.slug}` },
-    openGraph: { title: `${title} — BLACK / SIGNAL®`, description: p.summary, url: `/work/${p.slug}`, type: "article" },
+    openGraph: { title: `${title} · Sumit Pachkore`, description: p.summary, url: `/work/${p.slug}`, type: "article" },
   };
 }
 
@@ -147,7 +147,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         ) : null}
 
         {p.planned?.length ? (
-          <CaseSection num={num()} title={p.status === "concept" ? "Proposed scope (not built)" : "Planned next"}>
+          <CaseSection num={num()} title={p.status === "concept" ? "Proposed scope (not built)" : p.status === "completed" ? "What I'd do next" : "Planned next"}>
             {p.status === "concept" && <p className="label mb-5">Concept: everything below is planned and not yet implemented.</p>}
             <ul className="space-y-3">
               {p.planned.map((b) => (
