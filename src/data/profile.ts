@@ -4,6 +4,7 @@
 export const profile = {
   name: "Sumit Pachkore",
   brand: "Sumit Pachkore",
+  tagline: "THINK IN SYSTEMS. BUILD WHAT'S NEXT.",
   roles: ["AI Engineer", "Generative AI Developer", "Agentic AI & Workflow Automation Developer"],
   location: "Pune, Maharashtra, India",
   email: "sumitpachkore@gmail.com",

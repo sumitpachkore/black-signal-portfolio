@@ -207,7 +207,7 @@ function Footer() {
         <span>
           {profile.name} · Pune · {new Date().getFullYear()}
         </span>
-        <span>Built by me with Next.js, TypeScript and Tailwind</span>
+        <span>{profile.tagline}</span>
         <span>
           Press <kbd className="text-bone">/</kbd> for commands
         </span>
