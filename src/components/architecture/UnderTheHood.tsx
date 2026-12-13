@@ -33,7 +33,7 @@ export function UnderTheHood() {
   };
 
   return (
-    <section id="under-the-hood" aria-labelledby="hood-title" className="relative border-y border-line py-24 md:py-40">
+    <section id="under-the-hood" aria-labelledby="hood-title" className="relative border-y border-line py-16 md:py-20">
       <div className="shell">
         <SectionLabel code="04" label="How they work" />
         {/* Blueprint title block: a different rhythm from the giant headlines elsewhere. */}

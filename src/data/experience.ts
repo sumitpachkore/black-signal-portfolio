@@ -1,4 +1,4 @@
-import type { JourneyStage, TimelineItem } from "@/types";
+import type { JourneyPhase, TimelineItem } from "@/types";
 
 /* Sources, all Sumit's own documents:
    - SumitPachkore_RESUME.pdf (Nov 2026) and earlier CV versions
@@ -44,6 +44,15 @@ export const timeline: TimelineItem[] = [
     tech: ["python", "pandas", "numpy", "scikit-learn", "tensorflow", "cnn", "flask", "mysql", "jupyter", "html-css"],
   },
   {
+    id: "data-tools",
+    period: "During B.Tech",
+    kind: "learning",
+    title: "Data analysis and dashboards",
+    org: "Excel · Power BI · Tableau",
+    summary: "Learned to clean and summarise data in spreadsheets and to build interactive dashboards, alongside the analytics side of my degree.",
+    tech: ["excel", "power-bi", "tableau"],
+  },
+  {
     id: "certs",
     period: "During B.Tech",
     kind: "certification",
@@ -84,7 +93,7 @@ export const timeline: TimelineItem[] = [
       "From my mentor's feedback: connect classroom theory to real problems, and don't let AI tools replace your own reasoning.",
       "The certificate notes I was “consistent and hardworking” during the internship.",
     ],
-    tech: ["python", "sql", "vertex-ai", "gcp", "bigquery", "colab", "fastapi", "postman", "pandas", "scikit-learn", "git", "github", "drawio"],
+    tech: ["python", "sql", "nlp", "vertex-ai", "gcp", "bigquery", "colab", "fastapi", "postman", "pandas", "scikit-learn", "git", "github", "vscode", "drawio"],
     projects: ["ticket-classification"],
     links: [{ label: "Internship certificate (PDF)", href: "/certificates/ipabots-internship-certificate.pdf" }],
   },
@@ -143,7 +152,7 @@ export const timeline: TimelineItem[] = [
     org: "Project · n8n",
     summary:
       "A scheduled multi-agent n8n workflow that gathers the last 24 hours of competitor news, summarises it with LLM chains, classifies risk and asks a person to approve by email before any alert goes out.",
-    tech: ["n8n", "openai", "gemini", "structured-outputs", "ai-agents", "rest-apis", "gmail", "sheets"],
+    tech: ["n8n", "openai", "gemini", "structured-outputs", "ai-agents", "agentic-workflows", "tool-calling", "rest-apis", "gmail", "sheets"],
     projects: ["market-intelligence"],
   },
   {
@@ -187,44 +196,11 @@ export const timeline: TimelineItem[] = [
   },
 ];
 
-/* The journey in four stages. Each says what changed and what I could do by the end of it. */
-export const stages: JourneyStage[] = [
-  {
-    id: "foundations",
-    code: "01",
-    years: "2023 – 2024",
-    title: "Foundations",
-    summary: "Started my B.Tech and learned to program: Python, SQL and databases, then my first machine learning models and Flask apps.",
-    gained: ["python", "sql", "flask", "scikit-learn", "tensorflow"],
-    items: ["btech-start", "self-study", "college-projects", "certs", "hackathons"],
-  },
-  {
-    id: "industry",
-    code: "02",
-    years: "2025",
-    title: "First industry work",
-    summary: "A machine learning internship at IPABOTS: a real dataset, a mentor, a team, and a model running on Google Cloud.",
-    gained: ["vertex-ai", "bigquery", "fastapi", "postman", "git"],
-    items: ["ipabots", "ai-infinity"],
-  },
-  {
-    id: "genai",
-    code: "03",
-    years: "2026",
-    title: "Generative AI & automation",
-    summary: "Moved from classic ML to language models: prompting with fixed JSON outputs, n8n agents, and two tools I built end to end.",
-    gained: ["prompt-engineering", "n8n", "ai-agents", "structured-outputs", "gemini"],
-    items: ["genipix", "ibm-genai", "market-intelligence", "secure-code-review"],
-  },
-  {
-    id: "building",
-    code: "04",
-    years: "Dec 2026 – now",
-    title: "Building my own product",
-    summary: "Building Sahyadri Scholars on my own: accounts, security for young users, video lessons, tests and deployment.",
-    gained: ["postgresql", "docker", "github-actions", "pwa"],
-    items: ["sahyadri", "final-year"],
-  },
+/* One continuous timeline, marked at three points: where it started, how it moved forward, and where it is now. */
+export const phases: JourneyPhase[] = [
+  { id: "start", code: "01", label: "Where I started", years: "2023 – 2024", note: "Learning to code, first ML models and web apps.", first: "btech-start" },
+  { id: "forward", code: "02", label: "How I moved forward", years: "2025", note: "First industry work: an ML internship on Google Cloud.", first: "ipabots" },
+  { id: "now", code: "03", label: "Where I am now", years: "2026 – now", note: "Language models, agents and my own products.", first: "genipix" },
 ];
 
 /* Where the journey goes next. */

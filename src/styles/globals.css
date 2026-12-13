@@ -215,6 +215,13 @@
   from { transform: translateY(0); }
   to { transform: translateY(100%); }
 }
+/* Hero role label: slides in, holds, slides out. */
+@keyframes bs-role {
+  0% { transform: translateY(100%); opacity: 0; }
+  12%, 85% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100%); opacity: 0; }
+}
+
 @keyframes bs-drip {
   from { transform: translateY(-100%); }
   to { transform: translateY(200%); }

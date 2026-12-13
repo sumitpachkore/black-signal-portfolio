@@ -113,10 +113,10 @@ export function SelectedWork() {
   };
 
   return (
-    <section id="work" aria-labelledby="work-title" className="relative py-24 md:py-40">
+    <section id="work" aria-labelledby="work-title" className="relative py-16 md:py-20">
       <div className="shell">
         <SectionLabel code="01" label="Projects" />
-        <div className="mt-12 grid gap-8 md:mt-20 md:grid-cols-12">
+        <div className="mt-8 grid gap-8 md:mt-10 md:grid-cols-12">
           <MaskHeading id="work-title" lines={["PROJECTS."]} className="text-[length:var(--text-section)] md:col-span-7" />
           <Reveal className="self-end md:col-span-5">
             <p data-reveal className="text-pretty leading-relaxed text-ash">
@@ -239,7 +239,7 @@ export function SelectedWork() {
 
       {/* Concepts: compact rows, visibly separate from built work */}
       {concepts.length > 0 && (
-        <div className="shell mt-20 md:mt-28">
+        <div className="shell mt-14 md:mt-16">
           <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
             <h3 className="font-display text-2xl tracking-tight md:text-3xl">Experiments &amp; future systems</h3>
             <p className="label">Concepts · scope and architecture only, not built yet</p>
