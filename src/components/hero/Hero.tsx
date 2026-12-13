@@ -9,12 +9,13 @@ import { scrollToId } from "@/lib/utils";
 import { useFinePointer } from "@/hooks/useMediaQuery";
 import { SystemTrace } from "@/components/hero/SystemTrace";
 
-/* The name is the headline. Both layouts are aria-hidden; the h1 carries the text once. */
+/* Headline layouts: desktop has 3 lines, mobile 4. Both are aria-hidden; the h1 carries the sentence once. */
 const DESKTOP = [
-  { text: "SUMIT", indent: "" },
-  { text: "PACHKORE.", indent: "md:pl-[12%]" },
+  { text: "I DON'T JUST USE", indent: "" },
+  { text: "INTELLIGENCE.", indent: "" },
+  { text: "I BUILD IT.", indent: "md:pl-[34%]" },
 ];
-const MOBILE = ["SUMIT", "PACHKORE."];
+const MOBILE = ["I DON'T", "JUST USE", "INTELLIGENCE.", "I BUILD IT."];
 
 function Line({ text, reactive }: { text: string; reactive?: boolean }) {
   // Split into characters so the desktop headline can react to the cursor.
@@ -23,18 +24,18 @@ function Line({ text, reactive }: { text: string; reactive?: boolean }) {
       <span className="mask-inner whitespace-nowrap">
         {reactive
           ? text.split("").map((ch, i) => {
-              const lime = ch === "." && i === text.length - 1;
+              const lime = text.endsWith("IT.") && i >= text.length - 3;
               return (
                 <span key={i} data-ch className={lime ? "text-signal" : undefined} style={{ fontVariationSettings: "'wght' 500" }}>
                   {ch === " " ? " " : ch}
                 </span>
               );
             })
-          : text.endsWith(".")
+          : text.endsWith("IT.")
             ? (
               <>
-                {text.slice(0, -1)}
-                <span className="text-signal">.</span>
+                {text.slice(0, -3)}
+                <span className="text-signal">IT.</span>
               </>
             )
             : text}
@@ -154,9 +155,9 @@ export function Hero() {
         {/* Top technical row */}
         <div className="grid grid-cols-2 gap-4 md:grid-cols-12">
           <p data-hero-fade className="label col-span-1 md:col-span-4">
-            <span className="label-strong">AI Engineer</span>
+            <span className="label-strong">{profile.name}</span>
             <br />
-            Pune, India
+            AI Engineer · Pune, India
           </p>
           <p data-hero-fade className="label col-span-1 text-right md:col-span-4 md:col-start-9">
             <span className="label-strong">B.Tech, final year</span>
@@ -167,15 +168,15 @@ export function Hero() {
 
         {/* Headline */}
         <h1 id="hero-title" className="mt-[clamp(1.75rem,5vh,4.5rem)] font-display font-medium uppercase leading-[0.86] tracking-[-0.045em]">
-          <span className="sr-only">Sumit Pachkore, AI engineer</span>
-          <div ref={desk} aria-hidden className="hidden text-[clamp(3rem,12.5vw,16rem)] md:block">
+          <span className="sr-only">I don&apos;t just use intelligence. I build it.</span>
+          <div ref={desk} aria-hidden className="hidden text-[clamp(3rem,9.4vw,13.5rem)] md:block">
             {DESKTOP.map((l) => (
               <div key={l.text} className={l.indent}>
                 <Line text={l.text} reactive />
               </div>
             ))}
           </div>
-          <div aria-hidden className="text-[clamp(2.6rem,16vw,6rem)] md:hidden">
+          <div aria-hidden className="text-[clamp(2.35rem,11.4vw,4.6rem)] md:hidden">
             {MOBILE.map((t) => (
               <Line key={t} text={t} />
             ))}
@@ -219,7 +220,7 @@ export function Hero() {
 
         {/* Scroll indicator */}
         <div data-hero-fade className="mt-auto flex items-center justify-between pt-8 md:pt-10">
-          <span className="label">Now: intern at Genipix AI, Jul – Dec 2026</span>
+          <span className="label">{profile.tagline}</span>
           <a
             href="#work"
             onClick={(e) => {
