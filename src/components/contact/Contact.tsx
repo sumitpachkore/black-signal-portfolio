@@ -97,7 +97,7 @@ export function Contact() {
           id="contact-title"
           lines={["GET IN", "TOUCH."]}
           highlight={["TOUCH."]}
-          className="mt-12 text-[length:var(--text-giant)] md:mt-20"
+          className="mt-12 text-[length:var(--text-section)] md:mt-20"
           lineClassName="md:[&:nth-child(2)]:pl-[25%]"
         />
 

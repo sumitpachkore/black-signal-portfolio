@@ -9,6 +9,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { skillCategories, techById, techs } from "@/data/skills";
 import { projectsUsing, relatedTechs } from "@/data/projects";
+import { timeline } from "@/data/experience";
 import type { SkillCategoryId } from "@/types";
 import { blip } from "@/lib/sound";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
@@ -65,6 +66,8 @@ export function Capabilities() {
   const usedAll = useMemo(() => (selected ? projectsUsing(selected) : []), [selected]);
   const used = usedAll.filter((u) => u.status !== "concept");
   const planned = usedAll.filter((u) => u.status === "concept");
+  // Internships, courses and study where the tool appears, so tools from work outside the project list still show where they came from.
+  const usedAt = selected ? timeline.filter((t) => t.tech?.includes(selected) && t.kind !== "project") : [];
 
   const pick = (id: string) => {
     setSelected((s) => (s === id ? null : id));
@@ -80,7 +83,7 @@ export function Capabilities() {
           {/* Category explorer: the accessible, keyboard-first control for the whole section */}
           <div className="lg:col-span-4">
             {/* Split layout: the title lives beside the map rather than above it. */}
-            <MaskHeading id="cap-title" lines={["SKILLS &", "TOOLS."]} className="text-[clamp(2.6rem,4.4vw,4.75rem)] leading-[0.9]" />
+            <MaskHeading id="cap-title" lines={["SKILLS &", "TOOLS."]} className="text-[clamp(2.5rem,4.4vw,4.75rem)] leading-[0.9]" />
             <Reveal>
               <p data-reveal className="mt-5 text-pretty leading-relaxed text-ash">
                 Grouped by area. Pick a tool to see what I used it for and which project it was in. I&apos;ve left out anything I
@@ -277,7 +280,20 @@ export function Capabilities() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="mt-3 text-sm text-ash">Coursework and tooling. Not tied to a built project yet.</p>
+                  !usedAt.length && <p className="mt-3 text-sm text-ash">Coursework and tooling. Not tied to a built project yet.</p>
+                )}
+                {usedAt.length > 0 && (
+                  <p className="mt-4 text-sm leading-relaxed text-ash">
+                    Also at:{" "}
+                    {usedAt.map((t, i) => (
+                      <span key={t.id}>
+                        {i > 0 && ", "}
+                        <a href="#journey" className="text-bone underline decoration-line-strong underline-offset-4 hover:text-signal">
+                          {t.org.split(",")[0]}
+                        </a>
+                      </span>
+                    ))}
+                  </p>
                 )}
                 {planned.length > 0 && (
                   <p className="mt-4 text-sm leading-relaxed text-concrete">

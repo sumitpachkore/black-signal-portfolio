@@ -88,7 +88,7 @@ export function About() {
           id="about-title"
           lines={["ABOUT", "ME."]}
           highlight={["ME."]}
-          className="mt-12 text-[length:var(--text-giant)] uppercase md:mt-20"
+          className="mt-12 text-[length:var(--text-section)] uppercase md:mt-20"
           lineClassName="md:[&:nth-child(2)]:pl-[16.66%]"
         />
 

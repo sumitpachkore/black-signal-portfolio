@@ -24,6 +24,8 @@
   --text-mega: clamp(3.1rem, 11.2vw, 13.5rem);
   --text-giant: clamp(2.5rem, 7.4vw, 8.75rem);
   --text-huge: clamp(2.1rem, 5.2vw, 5.75rem);
+  /* One size for every section title, so the page has a single heading level. */
+  --text-section: clamp(2.5rem, 5.6vw, 6rem);
 
   --ease-signal: cubic-bezier(0.16, 1, 0.3, 1);
   --breakpoint-xs: 25rem;

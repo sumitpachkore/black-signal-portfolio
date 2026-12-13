@@ -22,6 +22,14 @@ const KIND: Record<string, string> = {
   learning: "Learning",
 };
 
+/* Filters group the entry kinds the way a reader asks: what did you do, what did you study, what can you prove. */
+const FILTERS = [
+  { id: "all", label: "All", kinds: null },
+  { id: "work", label: "Work & projects", kinds: ["experience", "project", "achievement"] },
+  { id: "study", label: "Study", kinds: ["education", "learning"] },
+  { id: "certs", label: "Certificates", kinds: ["certification"] },
+] as const;
+
 function Detail({ title, items }: { title: string; items?: string[] }) {
   if (!items?.length) return null;
   return (
@@ -41,6 +49,9 @@ function Detail({ title, items }: { title: string; items?: string[] }) {
 
 export function Journey() {
   const [open, setOpen] = useState<string | null>(timeline[0].id);
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
+  const kinds = FILTERS.find((f) => f.id === filter)?.kinds as readonly string[] | null;
+  const items = kinds ? timeline.filter((t) => kinds.includes(t.kind)) : timeline;
   const list = useRef<HTMLOListElement>(null);
   const bar = useRef<HTMLDivElement>(null);
 
@@ -83,18 +94,34 @@ export function Journey() {
         <div className="mt-12 grid gap-12 md:mt-20 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
-              <MaskHeading id="journey-title" lines={["EXPERIENCE", "& STUDY."]} className="text-[length:var(--text-huge)]" />
+              <MaskHeading id="journey-title" lines={["EXPERIENCE", "& STUDY."]} className="text-[length:var(--text-section)]" />
               <p className="mt-6 max-w-xs text-pretty text-sm leading-relaxed text-ash">
                 Internships, study and certificates, newest first. Open an entry for what I did, the tools I used and links to proof where I have
                 them.
               </p>
+              <div role="group" aria-label="Filter entries" className="mt-6 flex flex-wrap gap-2">
+                {FILTERS.map((f) => {
+                  const n = f.kinds ? timeline.filter((t) => (f.kinds as readonly string[]).includes(t.kind)).length : timeline.length;
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      aria-pressed={filter === f.id}
+                      onClick={() => setFilter(f.id)}
+                      className={cn("chip", filter === f.id ? "border-signal text-signal" : "hover:text-bone")}
+                    >
+                      {f.label} <span className="tabular-nums text-concrete">{n}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
           <ol ref={list} className="relative lg:col-span-8">
             <div aria-hidden className="absolute bottom-0 left-0 top-0 w-px bg-line md:left-[9.5rem]" />
             <div ref={bar} aria-hidden className="absolute bottom-0 left-0 top-0 w-px origin-top bg-signal md:left-[9.5rem]" />
-            {timeline.map((item) => {
+            {items.map((item) => {
               const isOpen = open === item.id;
               return (
                 <li key={item.id} className="relative border-b border-line pl-6 md:pl-0">
@@ -115,7 +142,10 @@ export function Journey() {
                     >
                       <span className="label pt-1.5 tabular-nums md:pr-6">{item.period}</span>
                       <span className="md:pl-8">
-                        <span className="label text-[0.6875rem]">{KIND[item.kind]}</span>
+                        <span className="label text-[0.6875rem]">
+                          {KIND[item.kind]}
+                          {item.current && <span className="ml-2 border border-signal/50 px-1.5 py-px text-signal">Current</span>}
+                        </span>
                         <span className={cn("mt-1 block font-display text-[clamp(1.3rem,2.3vw,2rem)] leading-[1.05] tracking-tight transition-colors", isOpen ? "text-bone" : "text-ash group-hover:text-bone")}>
                           {item.title}
                         </span>

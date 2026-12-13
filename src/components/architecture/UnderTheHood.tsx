@@ -38,7 +38,7 @@ export function UnderTheHood() {
         <SectionLabel code="04" label="How they work" />
         {/* Blueprint title block: a different rhythm from the giant headlines elsewhere. */}
         <div className="grid-bg mt-12 grid gap-8 border border-line px-5 py-10 md:mt-16 md:grid-cols-12 md:px-10 md:py-14">
-          <MaskHeading id="hood-title" lines={["HOW THEY", "WORK."]} className="text-[clamp(2.6rem,6.5vw,6.5rem)] leading-[0.9] md:col-span-6" />
+          <MaskHeading id="hood-title" lines={["HOW THEY", "WORK."]} className="text-[length:var(--text-section)] leading-[0.9] md:col-span-6" />
           <Reveal className="self-end md:col-span-6">
             <p data-reveal className="text-pretty leading-relaxed text-ash">
               Simplified diagrams of my projects. Click a box to see what it does, what goes in and out, and the tools behind it. Diagrams of
