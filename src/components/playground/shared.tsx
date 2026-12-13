@@ -27,8 +27,8 @@ export type Mode = "live" | "simulated" | "rule-based";
 
 const MODE_TEXT: Record<Mode, string> = {
   live: "Live AI",
-  simulated: "Simulated",
-  "rule-based": "Rule-based · no AI",
+  simulated: "Scripted example",
+  "rule-based": "Fixed rules · no AI",
 };
 
 /** Every result in the Lab carries one of these, so simulated output is never mistaken for a model's. */
