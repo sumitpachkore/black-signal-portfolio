@@ -243,7 +243,7 @@ function Query() {
 
 function Document() {
   return (
-    <Frame label="DOCUMENT INTELLIGENCE · CONCEPT">
+    <Frame label="DOCUMENT INTELLIGENCE">
       <g transform="translate(40 30) rotate(-2)">
         <rect width={250} height={330} fill="#161615" stroke={LINE} />
         <rect x={20} y={20} width={90} height={10} fill={B} />

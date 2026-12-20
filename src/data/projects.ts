@@ -9,7 +9,7 @@ import type { Project, ProjectCategory, ProjectStatus } from "@/types";
    • "concept" ........... proposed work. Never describe it as built.
    • repo / demo / screenshots stay undefined until real, public URLs exist.
 
-   Sources: SumitPachkore_RESUME.pdf (Nov 2026), ai-bi-analyst repository (Dec 2026), ssc-platform repository
+   Sources: SumitPachkore_RESUME.pdf (Nov 2026), ai-bi-analyst and document-intelligence repositories (Dec 2026), ssc-platform repository
    README + commit history (Dec 2026), IPABOTS "Ticket Diagram.pdf".
    ────────────────────────────────────────────────────────────── */
 
@@ -252,8 +252,55 @@ export const projects: Project[] = [
     visual: "query",
   },
   {
-    slug: "ai-film-director",
+    slug: "document-intelligence",
     index: "06",
+    title: "Intelligent Document Processing",
+    shortTitle: "Document Intelligence",
+    kicker: "Invoices in, checked fields out · FastAPI + Gemini",
+    summary:
+      "Upload an invoice as a PDF, scan or phone photo. Gemini reads it and fills in the fields, fixed rules check every value (totals, GST, GSTINs, dates), and anything doubtful waits for a person before it can be exported.",
+    status: "completed",
+    statusNote: "Built December 2026. Code, tests, sample documents and README are public on GitHub; it runs locally with your own Gemini key.",
+    period: "December 2026",
+    categories: ["generative"],
+    stack: ["python", "fastapi", "gemini", "llms", "structured-outputs", "prompt-engineering", "nlp", "sql", "html-css", "github"],
+    problem:
+      "Invoices arrive as PDFs, scans and phone photos, and someone re-types the fields into the accounts. A language model can read them, but it can also misread a digit or return a confident value that isn't on the page, and a wrong GSTIN or total is expensive.",
+    goals: [
+      "Turn an invoice into fixed fields: number, dates, seller, buyer, GSTINs, tax and totals, with line items.",
+      "Check every value with rules a person can follow, not with the model's own confidence.",
+      "Send only documents with a problem to a person, and show them exactly which field and why.",
+    ],
+    built: [
+      "Reading: PDFs with a text layer are read directly (pdfplumber, no AI); scans, photos and image-only PDFs are transcribed by Gemini, and the page says so.",
+      "Classification (invoice, purchase order, receipt, credit note, other) and field extraction by Gemini (gemini-3.5-flash-lite) as JSON, each value with the line it came from.",
+      "A rule-based extractor (regular expressions) that reads text PDFs when there is no key or the model fails.",
+      "Grounding: every value is searched for in the document's text, numbers as numbers and dates in any common format. A value that isn't there is marked “Not in document”.",
+      "Twelve checks in plain Python: quantity × rate = amount, lines add up to the sub total, sub total + tax = grand total, CGST + SGST or IGST, GST slab, GSTIN format and check character, tax type vs the seller's and buyer's states, dates, and duplicates.",
+      "A review queue: the document beside its fields, failed fields highlighted, each field marked AI, Rules or You; saving runs every check again.",
+      "Approval, with “approve anyway” recorded when checks failed, and CSV export of approved invoices with spreadsheet formulas neutralised.",
+      "Private by default: each browser has its own workspace, files are deleted after 24 hours, uploads are rate-limited. 49 pytest tests, with the model faked.",
+    ],
+    implementation: [
+      { heading: "The model proposes, the rules decide", body: "Gemini only fills in fields. Whether a document is ready is decided by fixed checks on arithmetic, GST and dates, and only a person can approve it." },
+      { heading: "Is it really on the page?", body: "Each value the model returns is looked for in the document's text. A total or GSTIN that the model invented or misread doesn't match, so the field is flagged instead of trusted." },
+      { heading: "Checks that explain themselves", body: "A failed check says what it found, for example “₹44,290 + tax ₹5,314.80 = ₹49,604.80; the invoice says ₹50,604.80, ₹1,000 more”, and highlights the fields involved." },
+    ],
+    challenges: [
+      "A model can return a confident value that isn't on the page. Every value is now compared with the document's own text before any check uses it.",
+      "Scans have no text layer, so without a key there is nothing to read. The app says so, the reviewer types the fields, and the same checks still run.",
+    ],
+    results: [
+      "On the five made-up sample documents, the clean invoice and the blurred, tilted photo pass all 12 checks; the ₹1,000 total error, the mistyped GSTIN character and the due date before the invoice date are each caught, and the purchase order is recognised as not an invoice.",
+      "A value the model invents is flagged as not in the document, covered by a test.",
+    ],
+    architectureId: "doc-intel",
+    repo: "https://github.com/sumitpachkore/document-intelligence",
+    visual: "document",
+  },
+  {
+    slug: "ai-film-director",
+    index: "07",
     title: "AI Film Director",
     shortTitle: "AI Film Director",
     kicker: "Script-to-production planning · multi-agent",
@@ -282,7 +329,7 @@ export const projects: Project[] = [
   },
   {
     slug: "business-agent",
-    index: "07",
+    index: "08",
     title: "Autonomous Business Agent",
     shortTitle: "Business Agent",
     kicker: "Operations agent · tools + approvals",
@@ -302,29 +349,6 @@ export const projects: Project[] = [
       "Follow-up automation with human approval gates.",
     ],
     visual: "inbox",
-  },
-  {
-    slug: "document-intelligence",
-    index: "08",
-    title: "Intelligent Document Processing",
-    shortTitle: "Document Intelligence",
-    kicker: "OCR · extraction · validation",
-    summary:
-      "A proposed system that classifies documents, reads them with OCR, extracts structured fields, validates them, summarises them and flags inconsistencies for review.",
-    status: "concept",
-    statusNote: "Concept. An extraction demo runs in the “Try it” section.",
-    categories: ["generative", "ml-vision"],
-    stack: ["llms", "structured-outputs", "python", "nlp", "prompt-engineering"],
-    problem: "Invoices, forms and letters arrive as images and PDFs. Re-typing fields is slow and error-prone.",
-    goals: ["Extract fields into a fixed schema.", "Validate them with deterministic rules.", "Send only uncertain documents to a human."],
-    planned: [
-      "Document classification and OCR.",
-      "Structured field extraction with confidence per field.",
-      "Field validation and inconsistency detection (e.g. totals vs line items).",
-      "Document summarisation and human review queue.",
-    ],
-    architectureId: "doc-intel",
-    visual: "document",
   },
   {
     slug: "traffic-monitoring",

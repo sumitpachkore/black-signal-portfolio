@@ -204,6 +204,24 @@ export const timeline: TimelineItem[] = [
     links: [{ label: "Code on GitHub", href: "https://github.com/sumitpachkore/ai-bi-analyst" }],
   },
   {
+    id: "document-intelligence",
+    period: "Dec 2026",
+    kind: "project",
+    title: "Built: Intelligent Document Processing",
+    org: "Project · FastAPI + Gemini",
+    summary:
+      "Invoices in as PDFs, scans or photos; checked fields out. Gemini reads the document and fills in the fields, fixed rules check every value, and anything doubtful waits for a person.",
+    responsibilities: [
+      "Text from PDFs directly, and from scans and photos through Gemini; field extraction as JSON with a rule-based fallback.",
+      "Every value checked against the document's own text, so a misread or invented value is flagged.",
+      "Twelve rule checks for arithmetic, GST, GSTIN check characters and dates, each explained in plain words.",
+      "A review queue with approval and CSV export, and 49 tests.",
+    ],
+    tech: ["python", "fastapi", "gemini", "llms", "structured-outputs", "prompt-engineering", "nlp", "html-css", "github"],
+    projects: ["document-intelligence"],
+    links: [{ label: "Code on GitHub", href: "https://github.com/sumitpachkore/document-intelligence" }],
+  },
+  {
     id: "final-year",
     period: "2026 – 2027",
     kind: "education",

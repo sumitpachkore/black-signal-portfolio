@@ -70,10 +70,10 @@ const MODULES: Module[] = [
   },
   {
     id: "docs",
-    group: "experiment",
+    group: "project",
     title: "Document Reader",
     does: "Pulls key fields out of documents",
-    shows: "Reads a sample document, pulls out the important fields such as dates and amounts, and flags anything that doesn't add up.",
+    shows: "A small version of my Document Processing project, running in your browser with fixed rules on sample text. It pulls out the important fields and flags anything that doesn't add up. The full project reads PDFs and photos with Gemini and checks GSTINs.",
     steps: ["Pick a document: Invoice, Purchase order, or Leave request.", "Press Extract.", "Check the table of fields, then the checks below it for totals, tax and dates."],
   },
   {
