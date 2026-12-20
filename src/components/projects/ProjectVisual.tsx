@@ -179,8 +179,8 @@ function Tickets() {
 
 function Storyboard() {
   return (
-    <Frame label="AI FILM DIRECTOR · CONCEPT">
-      <T x={20} y={34}>SCENE 07 · EXT. GHAT ROAD · DUSK</T>
+    <Frame label="AI FILM DIRECTOR">
+      <T x={20} y={34}>SCENE 04 · EXT. BHUSHI DAM ROAD · DAY</T>
       {Array.from({ length: 6 }, (_, i) => {
         const x = 20 + (i % 3) * 204, y = 50 + Math.floor(i / 3) * 150;
         return (
@@ -193,7 +193,7 @@ function Storyboard() {
           </g>
         );
       })}
-      <T x={620} y={34} a="end" c={L}>CONTINUITY: ASHA · RED SCARF</T>
+      <T x={620} y={34} a="end" c={L}>CONTINUITY: MEERA · YELLOW → RED RAINCOAT</T>
     </Frame>
   );
 }

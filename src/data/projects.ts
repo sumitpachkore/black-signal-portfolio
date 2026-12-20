@@ -9,7 +9,7 @@ import type { Project, ProjectCategory, ProjectStatus } from "@/types";
    • "concept" ........... proposed work. Never describe it as built.
    • repo / demo / screenshots stay undefined until real, public URLs exist.
 
-   Sources: SumitPachkore_RESUME.pdf (Nov 2026), ai-bi-analyst and document-intelligence repositories (Dec 2026), ssc-platform repository
+   Sources: SumitPachkore_RESUME.pdf (Nov 2026), ai-bi-analyst, document-intelligence and ai-film-director repositories (Dec 2026), ssc-platform repository
    README + commit history (Dec 2026), IPABOTS "Ticket Diagram.pdf".
    ────────────────────────────────────────────────────────────── */
 
@@ -303,28 +303,47 @@ export const projects: Project[] = [
     index: "07",
     title: "AI Film Director",
     shortTitle: "AI Film Director",
-    kicker: "Script-to-production planning · multi-agent",
+    kicker: "Screenplay to shot list · FastAPI + Gemini",
     summary:
-      "A proposed AI-assisted workflow that turns a script into a scene-by-scene production plan: characters, locations, props, storyboard descriptions and image/video prompts that keep visual continuity.",
-    status: "concept",
-    statusNote: "Concept. Architecture designed, not yet implemented.",
-    categories: ["agentic", "generative"],
-    stack: ["llms", "ai-agents", "agentic-workflows", "structured-outputs", "prompt-engineering", "python"],
+      "Upload a screenplay and get a stripboard, a production bible, a storyboard for every scene, and image and video prompts that describe each character the same way every time. Fixed rules check continuity, and a director approves each scene.",
+    status: "completed",
+    statusNote: "Built December 2026. Code, tests, an original sample script and README are public on GitHub; it runs locally with your own Gemini key. It writes prompts; it doesn't generate images or video.",
+    period: "December 2026",
+    categories: ["generative"],
+    stack: ["python", "fastapi", "gemini", "llms", "structured-outputs", "prompt-engineering", "sql", "html-css", "github"],
     problem:
-      "Pre-production turns a script into breakdowns, shot lists and boards by hand. Generative image and video tools need consistent, detailed prompts, and continuity drifts between scenes.",
+      "Pre-production turns a script into breakdowns, shot lists and boards by hand. Image and video generators need detailed prompts, and when each prompt is written separately a character's face, hair or coat drifts from shot to shot. Continuity slips in the script itself are easy to miss.",
     goals: [
-      "Break a script into scenes, characters, locations and props automatically.",
-      "Keep a single reference sheet per character and location so every prompt stays consistent.",
-      "Produce storyboard descriptions and generation prompts a director can edit.",
+      "Read a screenplay into scenes, cast, locations and time of day without AI, so the structure can be trusted.",
+      "Keep one description per character, location and prop, and build every prompt from it.",
+      "Catch continuity problems with rules, and let a director edit and approve every scene.",
     ],
-    planned: [
-      "Script upload and parsing into scenes.",
-      "Character, location and prop extraction into a shared 'production bible'.",
-      "Scene-by-scene production plans and cinematic storyboard descriptions.",
-      "Image and video prompt generation that reuses the bible for continuity.",
-      "Continuity checker that flags prompts contradicting earlier scenes.",
+    built: [
+      "A screenplay parser in plain Python for Fountain and plain text, plus PDF (pdfplumber) and Final Draft (.fdx) import: scene headings, INT/EXT, time of day, cast, dialogue and length in eighths of a page.",
+      "Gemini (gemini-3.5-flash-lite) writes the production bible and proposes 3 to 6 shots per scene as JSON: size, angle, camera movement, who is in shot, what we see and length.",
+      "Grounding: the model can't add characters or locations, shots can only use the scene's cast, its wording is matched to fixed shot and camera lists, and props the script never mentions are flagged.",
+      "A rule-based breakdown (wardrobe from the action, props from words in capitals, establishing shots for new locations) when there is no key or the model fails.",
+      "Image and video prompts written by code, not the model: the bible's descriptions quoted word for word, the scene's wardrobe, time-of-day light and the film's chosen look and aspect ratio.",
+      "Seven continuity checks: a costume that changes colour on the same story day, a shot that contradicts the wardrobe, night light in a day scene, a character in a shot who isn't in the scene, missing descriptions, invented props, and hand-written prompts that drop a description.",
+      "A web app with a colour-coded stripboard, storyboard panels with copy buttons, scene approval, and exports: a printable production pack, a shot-list CSV and JSON.",
+      "Private by default: each browser has its own workspace, projects are deleted 7 days after the last change, breakdowns are rate-limited. 53 pytest tests, with the model faked.",
+    ],
+    implementation: [
+      { heading: "Consistency by construction", body: "The model never writes the prompts. Code builds each one from the bible, so a character is described with the same words in every shot, and editing the description once updates every prompt that uses it." },
+      { heading: "The script is the source of truth", body: "Scenes, cast and locations come from a fixed parser. Whatever the model returns is checked against them, so it can describe a scene but can't add people or places to it." },
+      { heading: "Story days", body: "A new story day starts when the script goes from night back to day, and CONTINUOUS scenes take the time before them. That is what lets the wardrobe check tell a costume change overnight from a continuity slip." },
+    ],
+    challenges: [
+      "The model describes shots in its own words (“close up”, “slow dolly in”). Its answers are matched to fixed lists of sizes, angles and camera moves, and a test caught a first version that matched “close up” wrongly.",
+      "A continuity note is only useful if fixing it clears it. The wardrobe check reads each scene's editable wardrobe, so correcting it clears the note, and a second check then flags any shot description still saying the old colour.",
+    ],
+    results: [
+      "On the six-scene sample script (written for the project), a live Gemini breakdown took about 9 seconds and planned 19 to 24 shots across runs.",
+      "The continuity check caught the slip planted in the sample: Meera's raincoat is yellow in scene 1 and red in scene 4, on the same day.",
+      "In tests, a fake model that invents a character, a location and a prop has the first two removed and the prop flagged.",
     ],
     architectureId: "film-director",
+    repo: "https://github.com/sumitpachkore/ai-film-director",
     visual: "storyboard",
   },
   {
