@@ -225,7 +225,7 @@ function Inbox() {
 function Query() {
   const bars = [0.62, 0.95, 0.4, 0.33];
   return (
-    <Frame label="BI ANALYST · CONCEPT">
+    <Frame label="BI ANALYST">
       <rect x={20} y={20} width={600} height={70} fill="none" stroke={LINE} />
       <T x={34} y={44} c={B} s={12}>&ldquo;Which region grew fastest this quarter?&rdquo;</T>
       <T x={34} y={70} s={10}>SELECT region, SUM(revenue) … GROUP BY region</T>

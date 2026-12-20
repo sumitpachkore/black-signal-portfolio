@@ -78,10 +78,10 @@ const MODULES: Module[] = [
   },
   {
     id: "insight",
-    group: "experiment",
+    group: "project",
     title: "Data Questions",
     does: "Answers plain-English questions about sales data",
-    shows: "Ask a question about a small sample sales dataset. It shows the SQL it would run, a chart, and the answer.",
+    shows: "A small version of my BI Analyst project, running in your browser with fixed rules on made-up sales data. It shows the SQL it would run, a chart, and the answer. The full project uses Gemini and takes your own CSV.",
     steps: ["Click one of the example questions, or type your own.", "Press Ask.", "Read the answer, the chart and the SQL behind it."],
   },
 ];

@@ -186,6 +186,24 @@ export const timeline: TimelineItem[] = [
     projects: ["sahyadri-scholars"],
   },
   {
+    id: "bi-analyst",
+    period: "Dec 2026",
+    kind: "project",
+    title: "Built: AI Business Intelligence Analyst",
+    org: "Project · FastAPI + Gemini",
+    summary:
+      "Plain-English questions about sales data, answered with a chart and key numbers. Gemini writes the SQL, a parser checks every query is read-only before it runs, and owners can upload their own sales CSV.",
+    responsibilities: [
+      "Read-only SQL check with the sqlglot parser, plus a read-only database connection as a second safeguard.",
+      "Key numbers computed in Python from the result rows; the AI only writes a labelled summary.",
+      "CSV import that handles ₹ amounts, Indian commas, day-first dates and totals rows, with a column check by the owner.",
+      "Rule-based fallback, scheduled HTML reports and 47 tests.",
+    ],
+    tech: ["python", "fastapi", "sql", "gemini", "llms", "prompt-engineering", "structured-outputs", "html-css", "github"],
+    projects: ["business-intelligence"],
+    links: [{ label: "Code on GitHub", href: "https://github.com/sumitpachkore/ai-bi-analyst" }],
+  },
+  {
     id: "final-year",
     period: "2026 – 2027",
     kind: "education",

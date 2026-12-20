@@ -1,6 +1,6 @@
 /* Business Insight Explorer — a deterministic, rule-based "question → query → chart" engine
    over the fictional sample dataset in data/lab.ts. No LLM involved; the UI says so.
-   It mirrors the proposed BI Analyst pipeline: parse intent → build SQL → execute → narrate. */
+   It is a small in-browser version of the BI Analyst project's pipeline: parse intent → build SQL → execute → narrate. */
 
 import { categories, months, regions, salesData, type Category, type Region, type SalesRow } from "@/data/lab";
 

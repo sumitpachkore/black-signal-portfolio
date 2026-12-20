@@ -4,12 +4,12 @@ import type { Project, ProjectCategory, ProjectStatus } from "@/types";
    PROJECT DATA: source of truth for the gallery and case studies.
 
    Rules:
-   • "completed" ......... only what the resume documents as built.
+   • "completed" ......... only what the resume or a public repository documents as built.
    • "in-development" .... what the code genuinely does today + what is planned.
    • "concept" ........... proposed work. Never describe it as built.
    • repo / demo / screenshots stay undefined until real, public URLs exist.
 
-   Sources: SumitPachkore_RESUME.pdf (Nov 2026), ssc-platform repository
+   Sources: SumitPachkore_RESUME.pdf (Nov 2026), ai-bi-analyst repository (Dec 2026), ssc-platform repository
    README + commit history (Dec 2026), IPABOTS "Ticket Diagram.pdf".
    ────────────────────────────────────────────────────────────── */
 
@@ -203,8 +203,57 @@ export const projects: Project[] = [
     visual: "tickets",
   },
   {
-    slug: "ai-film-director",
+    slug: "business-intelligence",
     index: "05",
+    title: "AI Business Intelligence Analyst",
+    shortTitle: "BI Analyst",
+    kicker: "Plain-English questions → checked SQL · FastAPI + Gemini",
+    summary:
+      "Ask a business question in plain English and get the answer, a chart and the key numbers. Gemini writes the SQL, every query is checked as read-only before it runs, and owners can upload their own sales CSV.",
+    status: "completed",
+    statusNote: "Built December 2026. Code, tests and README are public on GitHub; it runs locally with your own Gemini key.",
+    period: "December 2026",
+    categories: ["generative", "agentic"],
+    stack: ["python", "fastapi", "sql", "gemini", "llms", "prompt-engineering", "structured-outputs", "html-css", "github"],
+    problem:
+      "Business questions wait in an analyst's queue because answering them needs SQL. Letting a language model write SQL straight against a database is risky: it can write a query that changes data, or invent numbers in its answer.",
+    goals: [
+      "Answer plain-English questions about sales data without the user writing SQL.",
+      "Never let generated SQL change data.",
+      "Keep every number in the answer computed, not generated.",
+      "Work on the owner's own sales file, not only on sample data.",
+    ],
+    built: [
+      "Question → SQL with Gemini (gemini-3.5-flash-lite), given the table description and asked for JSON with the query and a one-line explanation.",
+      "A read-only check on every query, written with the sqlglot parser: one SELECT only, known tables only, no PRAGMA, ATTACH or file functions, and a row limit. A refused query goes back to the model once with the reason.",
+      "A read-only SQLite connection with an authoriser and a 3-second time limit, as a second safeguard.",
+      "Automatic chart choice (headline number, line over time, or bars) drawn as SVG, and key numbers computed in Python: highest, lowest, share of total, change over time.",
+      "A short AI summary on top, labelled as AI, with amounts in Indian format (₹8,21,228).",
+      "CSV upload: reads messy exports (₹ and Indian commas, day-first dates, blank lines, Grand Total rows), detects each column's meaning, and lets the owner confirm it before asking.",
+      "Each upload is stored separately and deleted after 24 hours; a query can only see its own file.",
+      "A rule-based engine that still answers standard questions when there is no key or the model fails.",
+      "A scheduled HTML report of saved questions, and 47 pytest tests.",
+    ],
+    implementation: [
+      { heading: "Don't trust generated SQL", body: "The model only proposes a query. The query is parsed and checked as a single read-only SELECT on known tables, then run on a read-only connection that refuses writes even if the check missed something." },
+      { heading: "Numbers from the data, words from the model", body: "Highest, lowest, totals and percentage changes are calculated from the result rows in Python. The model only writes the short summary, and it is labelled as AI." },
+      { heading: "Real files are messy", body: "Uploads are cleaned before they reach the database: currency signs, Indian digit grouping, day-first dates and totals rows. The owner checks what each column means on a preview screen before asking anything." },
+    ],
+    challenges: [
+      "Google retired gemini-2.5-flash for new keys during the build; the model is now set in one place and the key check reports a missing model clearly.",
+      "Generated column names such as revenue_share were first shown as rupees; formats now come from the server, with shares and rates always shown as percentages.",
+    ],
+    results: [
+      "On the example store file, the total from questions matches the file's own Grand Total row exactly (₹2,63,97,446).",
+      "Writes, multiple statements, system tables and other uploads' data are all refused, each covered by a test.",
+    ],
+    architectureId: "bi-analyst",
+    repo: "https://github.com/sumitpachkore/ai-bi-analyst",
+    visual: "query",
+  },
+  {
+    slug: "ai-film-director",
+    index: "06",
     title: "AI Film Director",
     shortTitle: "AI Film Director",
     kicker: "Script-to-production planning · multi-agent",
@@ -233,7 +282,7 @@ export const projects: Project[] = [
   },
   {
     slug: "business-agent",
-    index: "06",
+    index: "07",
     title: "Autonomous Business Agent",
     shortTitle: "Business Agent",
     kicker: "Operations agent · tools + approvals",
@@ -253,29 +302,6 @@ export const projects: Project[] = [
       "Follow-up automation with human approval gates.",
     ],
     visual: "inbox",
-  },
-  {
-    slug: "business-intelligence",
-    index: "07",
-    title: "AI Business Intelligence Analyst",
-    shortTitle: "BI Analyst",
-    kicker: "Natural-language analytics",
-    summary:
-      "A proposed analytics product where users ask questions about business data in plain language and get validated SQL, charts, trends and automated reports.",
-    status: "concept",
-    statusNote: "Concept. A rule-based slice of it runs in the “Try it” section.",
-    categories: ["generative", "agentic"],
-    stack: ["llms", "sql", "structured-outputs", "python", "pandas", "power-bi"],
-    problem: "Business questions wait in an analyst's queue because answering them needs SQL.",
-    goals: ["Translate questions into safe, read-only SQL.", "Show the query, not just the answer.", "Summarise trends in plain language."],
-    planned: [
-      "Schema-aware SQL generation with read-only validation.",
-      "Automatic chart selection.",
-      "Trend identification and narrative summaries.",
-      "Scheduled automated reports.",
-    ],
-    architectureId: "bi-analyst",
-    visual: "query",
   },
   {
     slug: "document-intelligence",
