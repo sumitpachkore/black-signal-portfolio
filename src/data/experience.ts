@@ -240,6 +240,24 @@ export const timeline: TimelineItem[] = [
     links: [{ label: "Code on GitHub", href: "https://github.com/sumitpachkore/ai-film-director" }],
   },
   {
+    id: "business-agent",
+    period: "Dec 2026",
+    kind: "project",
+    title: "Built: Autonomous Business Agent",
+    org: "Project · FastAPI + Gemini tool calling",
+    summary:
+      "An AI agent that works through a small business's inbox: Gemini looks things up and proposes orders, payments, meetings, tasks and replies; fixed code checks every proposal, and a person approves anything outgoing.",
+    responsibilities: [
+      "A Gemini function-calling loop with lookup and action tools, and a rule-based fallback.",
+      "Code-enforced checks: prices, recipients, payment amounts, free slots, invented figures and dates.",
+      "Fraud checks for lookalike senders, bank-detail changes and instructions aimed at the AI.",
+      "Approval with edits, undo for routine actions, an activity log and 43 tests.",
+    ],
+    tech: ["python", "fastapi", "gemini", "llms", "ai-agents", "tool-calling", "agentic-workflows", "html-css", "github"],
+    projects: ["business-agent"],
+    links: [{ label: "Code on GitHub", href: "https://github.com/sumitpachkore/ai-business-agent" }],
+  },
+  {
     id: "final-year",
     period: "2026 – 2027",
     kind: "education",

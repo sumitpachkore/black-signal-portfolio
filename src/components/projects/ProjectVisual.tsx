@@ -200,14 +200,14 @@ function Storyboard() {
 
 function Inbox() {
   const rows = [
-    ["Invoice query · Patil Traders", "TASK"],
-    ["Meeting request · Thu 4pm", "CALENDAR"],
-    ["Weekly numbers please", "REPORT"],
-    ["Refund request · order 4471", "APPROVAL"],
-    ["Newsletter", "ARCHIVE"],
+    ["Order · 12 × filter coffee", "APPROVAL"],
+    ["Meeting request · Fernhill Cafés", "CALENDAR"],
+    ["Payment ₹8,550 · ORD-1043", "APPROVAL"],
+    ["New bank details · konkan-farms", "FLAGGED"],
+    ["Mandi prices digest", "ARCHIVE"],
   ];
   return (
-    <Frame label="BUSINESS AGENT · CONCEPT">
+    <Frame label="BUSINESS AGENT">
       <T x={20} y={34}>INBOX → ACTIONS</T>
       {rows.map(([t, a], i) => (
         <g key={t} transform={`translate(20 ${54 + i * 52})`}>

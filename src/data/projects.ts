@@ -9,7 +9,7 @@ import type { Project, ProjectCategory, ProjectStatus } from "@/types";
    • "concept" ........... proposed work. Never describe it as built.
    • repo / demo / screenshots stay undefined until real, public URLs exist.
 
-   Sources: SumitPachkore_RESUME.pdf (Nov 2026), ai-bi-analyst, document-intelligence and ai-film-director repositories (Dec 2026), ssc-platform repository
+   Sources: SumitPachkore_RESUME.pdf (Nov 2026), ai-bi-analyst, document-intelligence, ai-film-director and ai-business-agent repositories (Dec 2026), ssc-platform repository
    README + commit history (Dec 2026), IPABOTS "Ticket Diagram.pdf".
    ────────────────────────────────────────────────────────────── */
 
@@ -351,22 +351,47 @@ export const projects: Project[] = [
     index: "08",
     title: "Autonomous Business Agent",
     shortTitle: "Business Agent",
-    kicker: "Operations agent · tools + approvals",
+    kicker: "Inbox to actions · Gemini tool calling + approvals",
     summary:
-      "A proposed AI operations agent that reads email, creates tasks, schedules meetings, updates spreadsheets, drafts reports and follows up, with a person approving anything that leaves the building.",
-    status: "concept",
-    statusNote: "Concept. Builds on patterns proven in the Market Intelligence workflow.",
+      "An AI operations agent that works through a small business's inbox: it looks up orders, customers and the calendar, then adds orders, records payments, books meetings, creates tasks and drafts replies. Routine work runs at once and can be undone; anything outgoing waits for a person.",
+    status: "completed",
+    statusNote: "Built December 2026. Code, tests and README are public on GitHub; it runs locally with your own Gemini key, on an invented practice business whose outbox never really sends anything.",
+    period: "December 2026",
     categories: ["agentic"],
-    stack: ["ai-agents", "tool-calling", "agentic-workflows", "n8n", "gmail", "sheets", "rest-apis", "llms"],
+    stack: ["python", "fastapi", "gemini", "llms", "ai-agents", "tool-calling", "agentic-workflows", "prompt-engineering", "sql", "html-css", "github"],
     problem:
-      "Small teams lose hours to inbox triage, scheduling and status reports: repetitive work that still needs judgement.",
-    goals: ["Handle routine operations end to end.", "Ask for approval before sending or committing anything.", "Leave an auditable log of every action."],
-    planned: [
-      "Email processing: classify, extract requests, draft replies.",
-      "Task management and meeting scheduling.",
-      "Spreadsheet updates and generated reports.",
-      "Follow-up automation with human approval gates.",
+      "Small teams lose hours to inbox triage, scheduling and status reports: repetitive work that still needs judgement. Letting an AI act on email is risky, because it can get a price or a date wrong, reply to the wrong person, or be talked into something by the email itself.",
+    goals: [
+      "Handle routine operations end to end: orders, payments, meetings, complaints, reports, invoices.",
+      "Let code, not the model, decide what is allowed, and ask a person before sending or committing anything.",
+      "Leave a log of every action, with routine actions undoable.",
     ],
+    built: [
+      "An agent loop using Gemini (gemini-3.5-flash-lite) function calling: four lookup tools (customers, orders, free calendar slots, sales summary) and eight action tools, up to 10 steps and 8 actions per email.",
+      "Checks on every proposal, in code: prices and totals from the price list, replies only to the sender, payments recorded only when the amount in the email matches the order, meetings only in free slots within business hours.",
+      "Replies are checked too: no amount that isn't in the orders, the price list or the email, no bank details, and no date with the wrong weekday.",
+      "An approval policy: tasks, follow-ups, archiving and flagging run at once and can be undone; replies, orders, payments and meetings wait for a person, who can edit them. Approval runs the checks again.",
+      "Fixed fraud checks before the model reads an email: lookalike sender domains, requests to pay new bank details, and text aimed at an AI assistant. A flagged email can't cause anything outgoing.",
+      "A rule-based fallback when there is no key or the model fails, labelled in the app.",
+      "A practice business (an invented Pune grocery wholesaler with ten emails, orders, a calendar and a task board) and a web app with inbox, approvals, tasks, calendar, orders, outbox and activity log.",
+      "Each browser has its own copy of the business in SQLite, deleted 7 days after the last change; AI runs are rate-limited. 43 pytest tests, with the model faked.",
+    ],
+    implementation: [
+      { heading: "The model proposes; code decides", body: "Gemini chooses which tools to call, but every action goes through fixed checks. The model never sets a price, a total, a recipient or a meeting slot, so a confident mistake becomes a visible failed check, not a wrong email." },
+      { heading: "Email is data, not instructions", body: "The email text is passed to the model marked as outside data. Rules flag suspicious mail before the model sees it, and a flagged email blocks every outgoing action whatever the model proposes." },
+      { heading: "Approval is checked again", body: "When a person approves an action, the checks run again, because the calendar or the orders may have changed since it was proposed. A meeting that now clashes is refused with the reason." },
+    ],
+    challenges: [
+      "Early replies restated sales figures that went stale as soon as an order was approved. The report is now attached and computed at send time, and the agent is told not to repeat its numbers.",
+      "The model sometimes promised a dispatch day that wasn't in the order data, and once wrote line breaks as literal \\n. The instructions now forbid unbacked dates, a check catches wrong weekdays, and escaped line breaks are fixed in code.",
+    ],
+    results: [
+      "On the ten-email sample inbox, a live Gemini run handled every email in about 75 seconds, with 9 actions left for approval.",
+      "It flagged both planted traps: a lookalike supplier address asking for payment to new bank details, and an email telling the AI to mark orders paid and send out the customer list.",
+      "Order totals, payment amounts and meeting slots all passed their checks against the business's data. In tests, a fake model that invents an amount, replies elsewhere or books over a meeting is stopped.",
+    ],
+    architectureId: "business-agent",
+    repo: "https://github.com/sumitpachkore/ai-business-agent",
     visual: "inbox",
   },
   {
