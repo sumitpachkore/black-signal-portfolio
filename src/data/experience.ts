@@ -215,7 +215,7 @@ export const timeline: TimelineItem[] = [
       "Text from PDFs directly, and from scans and photos through Gemini; field extraction as JSON with a rule-based fallback.",
       "Every value checked against the document's own text, so a misread or invented value is flagged.",
       "Twelve rule checks for arithmetic, GST, GSTIN check characters and dates, each explained in plain words.",
-      "A review queue with approval and CSV export, and 49 tests.",
+      "A review queue with approval and CSV export, and 54 tests.",
     ],
     tech: ["python", "fastapi", "gemini", "llms", "structured-outputs", "prompt-engineering", "nlp", "html-css", "github"],
     projects: ["document-intelligence"],

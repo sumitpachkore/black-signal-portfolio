@@ -279,7 +279,7 @@ export const projects: Project[] = [
       "Twelve checks in plain Python: quantity × rate = amount, lines add up to the sub total, sub total + tax = grand total, CGST + SGST or IGST, GST slab, GSTIN format and check character, tax type vs the seller's and buyer's states, dates, and duplicates.",
       "A review queue: the document beside its fields, failed fields highlighted, each field marked AI, Rules or You; saving runs every check again.",
       "Approval, with “approve anyway” recorded when checks failed, and CSV export of approved invoices with spreadsheet formulas neutralised.",
-      "Private by default: each browser has its own workspace, files are deleted after 24 hours, uploads are rate-limited. 49 pytest tests, with the model faked.",
+      "Private by default: each browser has its own workspace, files are deleted after 24 hours, uploads are rate-limited. 54 pytest tests, with the model faked.",
     ],
     implementation: [
       { heading: "The model proposes, the rules decide", body: "Gemini only fills in fields. Whether a document is ready is decided by fixed checks on arithmetic, GST and dates, and only a person can approve it." },
