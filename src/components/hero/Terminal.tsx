@@ -32,7 +32,7 @@ const HELP: [string, string][] = [
 const COMMANDS = ["help", "whoami", "about", "skills", "projects", "open", "experience", "certs", "contact", "resume", "goto", "clear"];
 
 const WHOAMI: Line[] = [
-  { t: `${profile.name}: AI engineer · ML engineer · Prompt engineer` },
+  { t: `${profile.name}: AI engineer · Agentic AI developer · ML & computer vision engineer` },
   { t: "Final-year B.Tech CSE (AI & Analytics), MIT ADT University, Pune.", tone: "muted" },
 ];
 

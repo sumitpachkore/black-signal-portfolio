@@ -44,7 +44,7 @@ function Line({ text, reactive }: { text: string; reactive?: boolean }) {
   );
 }
 
-const ROLES = ["AI Engineer", "ML Engineer", "Prompt Engineer"];
+const ROLES = ["AI Engineer", "Agentic AI Developer", "ML & Vision Engineer"];
 
 /** Cycles through the roles in place. Screen readers and reduced motion get all three at once. */
 function RoleCycle() {
@@ -58,13 +58,13 @@ function RoleCycle() {
     const id = window.setInterval(() => setI((n) => (n + 1) % ROLES.length), 2400);
     return () => window.clearInterval(id);
   }, []);
-  if (still) return <>AI · ML · Prompt Engineer</>;
+  if (still) return <>AI · Agents · ML &amp; Vision</>;
   return (
     <>
-      <span className="sr-only">AI, ML and prompt engineer</span>
+      <span className="sr-only">AI engineer, agentic AI developer, ML and computer vision engineer</span>
       <span aria-hidden className="relative inline-grid overflow-hidden align-bottom">
         {/* Widest label reserves the space so nothing shifts. */}
-        <span className="invisible col-start-1 row-start-1">Prompt Engineer</span>
+        <span className="invisible col-start-1 row-start-1">Agentic AI Developer</span>
         <span key={i} className="col-start-1 row-start-1 text-bone motion-safe:animate-[bs-role_2.4s_cubic-bezier(.16,1,.3,1)]">
           {ROLES[i]}
         </span>
@@ -218,11 +218,11 @@ export function Hero() {
         <div className="mt-6 grid gap-8 md:grid-cols-12 md:gap-6">
           <div className="md:col-span-5">
             <p data-hero-fade className="font-display text-[clamp(1.5rem,2.4vw,2.25rem)] font-medium leading-[1.1] tracking-[-0.02em] text-bone">
-              AI &amp; ML engineer. I connect language models to real workflows.
+              AI &amp; ML engineer. I build AI systems whose output gets checked.
             </p>
             <p data-hero-fade className="mt-4 max-w-[34rem] text-pretty text-[1.05rem] leading-relaxed text-ash md:text-lg">
-              I build LLM workflows in n8n, write prompts that return clean, checkable JSON, trained a support-ticket classifier on Vertex
-              AI at IPABOTS, and built a security checker that explains vulnerabilities with Gemini.
+              Gemini agents and document tools where code checks every answer and a person approves what goes out, computer vision that
+              counts traffic on a CPU, LLM workflows in n8n, and a support-ticket classifier I trained on Vertex AI at IPABOTS.
             </p>
             <div data-hero-fade className="mt-6 flex flex-wrap gap-3">
               <a

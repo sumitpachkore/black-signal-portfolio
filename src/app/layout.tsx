@@ -51,7 +51,7 @@ const jsonLd = {
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "Pune", addressRegion: "Maharashtra", addressCountry: "IN" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "MIT Art, Design and Technology University" },
-  knowsAbout: ["Generative AI", "Agentic AI", "Workflow automation", "Machine learning", "Prompt engineering"],
+  knowsAbout: ["Generative AI", "Agentic AI", "Workflow automation", "Machine learning", "Computer vision", "Prompt engineering"],
   sameAs: [profile.linkedin, profile.github],
 };
 

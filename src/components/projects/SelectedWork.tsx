@@ -120,8 +120,8 @@ export function SelectedWork() {
           <MaskHeading id="work-title" lines={["PROJECTS."]} className="text-[length:var(--text-section)] md:col-span-7" />
           <Reveal className="self-end md:col-span-5">
             <p data-reveal className="text-pretty leading-relaxed text-ash">
-              Three finished projects and one I&apos;m still building. Each opens a case study with what I built, how it works and what I&apos;d
-              change. Ideas I haven&apos;t built yet are listed separately below.
+              Finished work first, then the one I&apos;m still building. Each opens a case study with what I built, how
+              it works, what I measured and what I&apos;d change.
             </p>
             <ul data-reveal className="mt-5 flex flex-wrap gap-x-6 gap-y-2" aria-label="Project status counts">
               {(Object.keys(statusMeta) as ProjectStatus[]).map((s) => (
