@@ -48,6 +48,10 @@ export const techs: Tech[] = [
   { id: "pandas", name: "Pandas", category: "ml", description: "Cleaning and shaping ticket and tabular datasets before training." },
   { id: "numpy", name: "NumPy", category: "ml", description: "Numerical arrays under the ML and image-processing work." },
   { id: "vertex-ai", name: "Vertex AI", category: "ml", description: "Google Cloud's ML platform used to train and serve the ticket classifier." },
+  { id: "object-detection", name: "Object Detection", category: "ml", description: "YOLOX-s vehicle detection in Lanewatch, with my own decoding, tiling and non-maximum suppression." },
+  { id: "object-tracking", name: "Object Tracking", category: "ml", description: "A tracker written for Lanewatch: motion prediction, overlap and distance matching, class voting." },
+  { id: "opencv", name: "OpenCV", category: "ml", description: "Video decoding, live camera streams, drawing and slit-scan images in Lanewatch." },
+  { id: "onnx-runtime", name: "ONNX Runtime", category: "ml", description: "Runs the YOLOX-s detector on the CPU in Lanewatch, with no GPU needed." },
 
   // Backend
   { id: "flask", name: "Flask", category: "backend", description: "Backend for the user-authentication system (registration, login, OTP) and the meal-suggestion app." },

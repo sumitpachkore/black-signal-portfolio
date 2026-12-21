@@ -9,7 +9,7 @@ import type { Project, ProjectCategory, ProjectStatus } from "@/types";
    • "concept" ........... proposed work. Never describe it as built.
    • repo / demo / screenshots stay undefined until real, public URLs exist.
 
-   Sources: SumitPachkore_RESUME.pdf (Nov 2026), ai-bi-analyst, document-intelligence, ai-film-director and ai-business-agent repositories (Dec 2026), ssc-platform repository
+   Sources: SumitPachkore_RESUME.pdf (Nov 2026), ai-bi-analyst, document-intelligence, ai-film-director, ai-business-agent and ai-traffic-monitor repositories (Dec 2026), ssc-platform repository
    README + commit history (Dec 2026), IPABOTS "Ticket Diagram.pdf".
    ────────────────────────────────────────────────────────────── */
 
@@ -399,16 +399,50 @@ export const projects: Project[] = [
     index: "09",
     title: "Intelligent Traffic Monitoring",
     shortTitle: "Traffic Monitoring",
-    kicker: "Computer vision · traffic analysis",
+    kicker: "Computer vision · counts, turns and congestion from video",
     summary:
-      "A proposed computer-vision system that detects and classifies vehicles in camera footage, estimates traffic density and analyses congestion over time.",
-    status: "concept",
-    statusNote: "Concept. Not yet implemented.",
+      "Lanewatch counts vehicles by direction and type, measures turning movements at junctions and rates congestion per stretch of road, from a recorded clip or a live camera stream. It runs on the CPU, and its counts are checked against a hand count in CI.",
+    status: "completed",
+    statusNote: "Built December 2026. Code, tests, the hand-count evaluation and README are public on GitHub, with CI on every push. It runs locally or in Docker; there is no hosted demo yet.",
+    period: "December 2026",
     categories: ["ml-vision"],
-    stack: ["python", "tensorflow", "cnn", "numpy", "pandas"],
-    problem: "Traffic is usually counted by hand or by fixed sensors, so congestion data is sparse and late.",
-    goals: ["Count and classify vehicles from ordinary video.", "Estimate density per lane and time window.", "Surface congestion patterns."],
-    planned: ["Vehicle detection.", "Vehicle classification.", "Traffic density estimation.", "Congestion analysis and reporting."],
+    stack: ["python", "object-detection", "object-tracking", "onnx-runtime", "opencv", "numpy", "fastapi", "docker", "github-actions", "html-css", "github"],
+    problem:
+      "Traffic is usually counted by hand or by fixed sensors, so congestion data is sparse and late. Ordinary cameras are already on many roads, but a raw video is not a count: vehicles have to be found, followed from frame to frame and counted once, and speed in pixels means nothing without calibration.",
+    goals: [
+      "Count and classify vehicles from ordinary video, by direction.",
+      "Count turning movements at junctions and rate congestion per stretch of road over time.",
+      "Work on live camera streams as well as recorded clips, on a CPU.",
+      "Measure accuracy against a hand count instead of trusting the pipeline.",
+    ],
+    built: [
+      "Detection with YOLOX-s (Apache-2.0) in ONNX Runtime on the CPU: my own decoding, filtering to the five road-vehicle classes, class-agnostic non-maximum suppression, and optional overlapping tiles for small, distant vehicles.",
+      "A tracker written for the project: motion prediction, matching by overlap with both the predicted and the last box, a distance fallback for small fast vehicles, a jump gate, and class by majority vote.",
+      "A counting line (each vehicle counted once, when the point where it touches the road crosses the line, with direction from the side) and up to 4 zones with vehicle count, road covered and speed.",
+      "Junction gates (2 to 6): each vehicle's first and last gate give an origin–destination table of turning movements.",
+      "Congestion per zone per time step (free flow, moderate, heavy, jammed) from three signals that need no calibration: occupancy, the share of stopped vehicles, and speed against the zone's own normal speed.",
+      "Live cameras (RTSP, RTMP, HTTP, HLS): a reader thread keeps only the newest frame so a slow CPU drops frames instead of falling behind; reconnects with back-off, an idle stop, and address checks so a public server can't be pointed at its own network.",
+      "An evaluation tool: a slit-scan image of the counting line over time makes hand counting quick, and a scorer matches the app's crossings to the hand count for precision, recall and vehicle-type agreement.",
+      "A web app (FastAPI, plain HTML/CSS/JS) for drawing the line, zones and gates, with playback, a ticking counter, charts, a crossings table and CSV/JSON downloads. 33 pytest tests on synthetic videos, two GitHub Actions workflows, and a Docker image.",
+    ],
+    implementation: [
+      { heading: "One engine for clips and live streams", body: "The analysis takes frames one at a time, so a recorded clip and an endless camera share the same detection, tracking, counting and congestion code. For live cameras it keeps the last 96 time steps and forgets older vehicles." },
+      { heading: "Congestion without calibration", body: "A vehicle's speed is measured in its own sizes per second and compared with that zone's normal speed (the 85th percentile), so perspective along the road doesn't make far vehicles look slow. A zone's level is the worst of occupancy, stopped share and relative speed." },
+      { heading: "Accuracy checked by CI", body: "The hand count, the slit-scan it was made from and the setup are in the repository. On every push to main, a workflow runs the real detector on the clip and fails if any crossing is missed or counted twice." },
+    ],
+    challenges: [
+      "Congestion first read \"heavy\" on a free-flowing motorway, because distant vehicles move fewer pixels. Rating speed against each zone's own normal speed fixed it.",
+      "A track once jumped across the central reservation onto a different vehicle; a jump gate now refuses matches that move too far. Vehicles turning sharply at a junction lost their track until matching also compared with the last seen box.",
+      "On Indian footage filmed from the pavement, two-wheelers and auto-rickshaws hide each other completely, so I could not make a trustworthy hand count and haven't published a score. The COCO-trained detector also labelled an auto-rickshaw as a truck: fine-tuning on Indian vehicles is the next step.",
+    ],
+    results: [
+      "On a 30-second motorway clip (Pexels 4261446), the app counted 11 vehicles, 7 towards the camera and 4 away, and all 11 matched the hand count: none missed, none extra, all vehicle types right. Analysing 5 or 10 frames a second gave the same counts.",
+      "The same clip played as a live HTTP camera gave the same 11 on its first loop, about 0.3 s behind real time, and four junction gates gave 7 trips one way and 4 the other, matching the line.",
+      "About 0.3 s per analysed frame on a 14-core laptop CPU, so a 30-second clip takes roughly a minute.",
+      "Light daytime traffic on one clip: a check, not a benchmark.",
+    ],
+    architectureId: "traffic-monitor",
+    repo: "https://github.com/sumitpachkore/ai-traffic-monitor",
     visual: "traffic",
   },
 ];

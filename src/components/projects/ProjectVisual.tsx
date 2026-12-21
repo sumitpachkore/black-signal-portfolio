@@ -277,23 +277,23 @@ function Document() {
 }
 
 function Traffic() {
-  const boxes = [[250, 250, 70, 46, "CAR"], [340, 200, 40, 28, "2W"], [180, 300, 110, 70, "BUS"], [400, 236, 64, 40, "CAR"], [300, 170, 34, 22, "CAR"]] as const;
+  const boxes = [[250, 250, 70, 46, "CAR"], [340, 200, 40, 28, "BIKE"], [180, 300, 110, 70, "TRUCK"], [400, 236, 64, 40, "CAR"], [300, 170, 34, 22, "CAR"]] as const;
   return (
-    <Frame label="TRAFFIC MONITORING · CONCEPT">
-      <T x={20} y={34}>CAM 03 · JUNCTION · FRAME 04412</T>
+    <Frame label="LANEWATCH">
+      <T x={20} y={34}>COUNTING LINE · 7 TOWARDS · 4 AWAY</T>
       {[-3, -1, 1, 3].map((k) => (
         <line key={k} x1={320 + k * 8} y1={110} x2={320 + k * 130} y2={380} stroke={k === -1 || k === 1 ? "rgb(245 245 240 / .3)" : LINE} strokeDasharray={k === -1 || k === 1 ? "10 10" : undefined} />
       ))}
       <line x1={0} x2={640} y1={110} y2={110} stroke={LINE} />
       {boxes.map(([x, y, w, h, l], i) => (
         <g key={i} className="transition-transform duration-700 group-hover:translate-y-0.5">
-          <rect x={x} y={y} width={w} height={h} fill="none" stroke={l === "BUS" ? L : B} />
-          <rect x={x} y={y - 14} width={l.length * 8 + 10} height={14} fill={l === "BUS" ? L : B} />
+          <rect x={x} y={y} width={w} height={h} fill="none" stroke={l === "TRUCK" ? L : B} />
+          <rect x={x} y={y - 14} width={l.length * 8 + 10} height={14} fill={l === "TRUCK" ? L : B} />
           <T x={x + 5} y={y - 4} s={9} c="#050505">{l}</T>
         </g>
       ))}
       <g transform="translate(540 140)">
-        <T x={0} y={0} s={8}>LANE DENSITY</T>
+        <T x={0} y={0} s={8}>ROAD COVERED</T>
         {[0.3, 0.7, 0.9, 0.4].map((d, i) => (
           <g key={i} transform={`translate(0 ${14 + i * 22})`}>
             <rect width={80} height={10} fill="none" stroke={LINE} />

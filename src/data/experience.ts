@@ -258,6 +258,24 @@ export const timeline: TimelineItem[] = [
     links: [{ label: "Code on GitHub", href: "https://github.com/sumitpachkore/ai-business-agent" }],
   },
   {
+    id: "traffic-monitoring",
+    period: "Dec 2026",
+    kind: "project",
+    title: "Built: Intelligent Traffic Monitoring (Lanewatch)",
+    org: "Project · computer vision on the CPU",
+    summary:
+      "Vehicle counts by direction and type, junction turning movements and congestion per stretch of road, from recorded clips or live camera streams, with accuracy checked against a hand count in CI.",
+    responsibilities: [
+      "YOLOX-s detection in ONNX Runtime with my own decoding, tiling and suppression.",
+      "A tracker written from scratch, a counting line, junction gates and calibration-free congestion levels.",
+      "Live RTSP/HTTP cameras that never fall behind, with reconnects and address checks.",
+      "A slit-scan hand-count tool and scorer: 11 of 11 on the sample clip, re-checked by GitHub Actions; 33 tests.",
+    ],
+    tech: ["python", "object-detection", "object-tracking", "onnx-runtime", "opencv", "fastapi", "docker", "github-actions", "github"],
+    projects: ["traffic-monitoring"],
+    links: [{ label: "Code on GitHub", href: "https://github.com/sumitpachkore/ai-traffic-monitor" }],
+  },
+  {
     id: "final-year",
     period: "2026 – 2027",
     kind: "education",
