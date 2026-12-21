@@ -251,7 +251,7 @@ export const timeline: TimelineItem[] = [
       "A Gemini function-calling loop with lookup and action tools, and a rule-based fallback.",
       "Code-enforced checks: prices, recipients, payment amounts, free slots, invented figures and dates.",
       "Fraud checks for lookalike senders, bank-detail changes and instructions aimed at the AI.",
-      "Approval with edits, undo for routine actions, an activity log and 43 tests.",
+      "Approval with edits, undo for routine actions, an activity log and 44 tests.",
     ],
     tech: ["python", "fastapi", "gemini", "llms", "ai-agents", "tool-calling", "agentic-workflows", "html-css", "github"],
     projects: ["business-agent"],

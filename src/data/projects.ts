@@ -56,7 +56,7 @@ export const projects: Project[] = [
       "Fixed fraud checks before the model reads an email: lookalike sender domains, requests to pay new bank details, and text aimed at an AI assistant. A flagged email can't cause anything outgoing.",
       "A rule-based fallback when there is no key or the model fails, labelled in the app.",
       "A practice business (an invented Pune grocery wholesaler with ten emails, orders, a calendar and a task board) and a web app with inbox, approvals, tasks, calendar, orders, outbox and activity log.",
-      "Each browser has its own copy of the business in SQLite, deleted 7 days after the last change; AI runs are rate-limited. 43 pytest tests, with the model faked.",
+      "Each browser has its own copy of the business in SQLite, deleted 7 days after the last change; AI runs are rate-limited. 44 pytest tests, with the model faked.",
     ],
     implementation: [
       { heading: "The model proposes; code decides", body: "Gemini chooses which tools to call, but every action goes through fixed checks. The model never sets a price, a total, a recipient or a meeting slot, so a confident mistake becomes a visible failed check, not a wrong email." },
@@ -74,7 +74,8 @@ export const projects: Project[] = [
     ],
     architectureId: "business-agent",
     repo: "https://github.com/sumitpachkore/ai-business-agent",
-    tests: 43,
+    tests: 44,
+    ci: "https://github.com/sumitpachkore/ai-business-agent/actions/workflows/tests.yml",
     screenshots: [
       { src: "/work/business-agent-1.webp", alt: "The agent flagging an email from a lookalike supplier domain that asks for payment to new bank details, with a task created to check it and a second email flagged for prompt injection." },
       { src: "/work/business-agent-2.webp", alt: "Seven actions waiting for approval: reply drafts checked to go only to the sender, with buttons to send, edit or reject." },
@@ -127,6 +128,7 @@ export const projects: Project[] = [
     architectureId: "doc-intel",
     repo: "https://github.com/sumitpachkore/document-intelligence",
     tests: 54,
+    ci: "https://github.com/sumitpachkore/document-intelligence/actions/workflows/tests.yml",
     screenshots: [
       { src: "/work/document-intelligence-1.webp", alt: "An invoice under review: the PDF beside the extracted fields, each showing the line it came from, with a failed check saying the grand total is ₹1,000 more than the items and tax add up to." },
       { src: "/work/document-intelligence-2.webp", alt: "The invoice list after reading five sample documents: two ready to approve, two needing review with the reason, and a purchase order recognised as not an invoice." },
@@ -238,6 +240,7 @@ export const projects: Project[] = [
     architectureId: "bi-analyst",
     repo: "https://github.com/sumitpachkore/ai-bi-analyst",
     tests: 47,
+    ci: "https://github.com/sumitpachkore/ai-bi-analyst/actions/workflows/tests.yml",
     screenshots: [
       { src: "/work/business-intelligence-1.webp", alt: "BI Analyst answering “Compare revenue by city in 2025”: an AI summary, the key numbers and a bar chart, in Indian number format." },
       { src: "/work/business-intelligence-2.webp", alt: "The chart, the result table and the SQL Gemini wrote, which was checked as read-only before it ran." },
@@ -291,6 +294,7 @@ export const projects: Project[] = [
     architectureId: "film-director",
     repo: "https://github.com/sumitpachkore/ai-film-director",
     tests: 53,
+    ci: "https://github.com/sumitpachkore/ai-film-director/actions/workflows/tests.yml",
     screenshots: [
       { src: "/work/ai-film-director-1.webp", alt: "A scene in AI Film Director: the colour-coded stripboard, the screenplay text, and storyboard panels with shot size, description, cast and prompt buttons." },
       { src: "/work/ai-film-director-2.webp", alt: "The continuity check flagging that Meera’s raincoat is yellow in scene 1 and red in scene 4 on the same story day." },
