@@ -119,13 +119,19 @@ export const timeline: TimelineItem[] = [
     current: true,
     title: "Intern, prompt engineering & AI automation",
     org: "Genipix AI",
-    summary: "Prompt engineering, AI workflow automation and digital marketing.",
+    summary:
+      "Built AI Film Director here: a screenplay in; a stripboard, production bible, storyboard and shot prompts out. Gemini proposes descriptions and shots, fixed code builds consistent prompts and checks continuity, and a director approves each scene. Also prompt engineering, AI workflow automation and AI for marketing.",
     responsibilities: [
+      "AI Film Director: a screenplay parser for Fountain and plain text, with PDF and Final Draft import.",
+      "AI breakdown checked against the script, so the model can't add characters, locations or props.",
+      "Image and video prompts built by code from one description per character, so every shot matches.",
+      "Seven continuity checks, scene approval, production-pack exports and 53 tests.",
       "Writing prompts for LLMs with a defined role, explicit rules and a fixed JSON output format.",
-      "Connecting LLM agents to external APIs and tools to automate workflows.",
-      "Learning how AI is used in digital marketing and market research.",
+      "Connecting LLM agents to external APIs and tools to automate workflows; learning how AI is used in digital marketing and market research.",
     ],
-    tech: ["prompt-engineering", "llms", "structured-outputs", "ai-agents", "rest-apis"],
+    tech: ["python", "fastapi", "gemini", "prompt-engineering", "llms", "structured-outputs", "ai-agents", "rest-apis"],
+    projects: ["ai-film-director"],
+    links: [{ label: "AI Film Director on GitHub", href: "https://github.com/sumitpachkore/ai-film-director" }],
   },
   {
     id: "ibm-genai",
@@ -220,24 +226,6 @@ export const timeline: TimelineItem[] = [
     tech: ["python", "fastapi", "gemini", "llms", "structured-outputs", "prompt-engineering", "nlp", "html-css", "github"],
     projects: ["document-intelligence"],
     links: [{ label: "Code on GitHub", href: "https://github.com/sumitpachkore/document-intelligence" }],
-  },
-  {
-    id: "film-director",
-    period: "Dec 2026",
-    kind: "project",
-    title: "Built: AI Film Director",
-    org: "Project · FastAPI + Gemini",
-    summary:
-      "A screenplay in; a stripboard, production bible, storyboard and shot prompts out. Gemini proposes descriptions and shots, fixed code builds consistent prompts and checks continuity, and a director approves each scene.",
-    responsibilities: [
-      "A screenplay parser for Fountain and plain text, with PDF and Final Draft import.",
-      "AI breakdown checked against the script, so the model can't add characters, locations or props.",
-      "Image and video prompts built by code from one description per character, so every shot matches.",
-      "Seven continuity checks, scene approval, production-pack exports and 53 tests.",
-    ],
-    tech: ["python", "fastapi", "gemini", "llms", "structured-outputs", "prompt-engineering", "html-css", "github"],
-    projects: ["ai-film-director"],
-    links: [{ label: "Code on GitHub", href: "https://github.com/sumitpachkore/ai-film-director" }],
   },
   {
     id: "business-agent",

@@ -252,12 +252,13 @@ export const projects: Project[] = [
     index: "05",
     title: "AI Film Director",
     shortTitle: "AI Film Director",
-    kicker: "Screenplay to shot list · FastAPI + Gemini",
+    kicker: "Internship project · FastAPI + Gemini",
     summary:
       "Upload a screenplay and get a stripboard, a production bible, a storyboard for every scene, and image and video prompts that describe each character the same way every time. Fixed rules check continuity, and a director approves each scene.",
     status: "completed",
-    statusNote: "Built December 2026. Code, tests, an original sample script and README are public on GitHub; it runs locally with your own Gemini key. It writes prompts; it doesn't generate images or video.",
-    period: "December 2026",
+    statusNote: "Built during my Genipix AI internship (Jul – Dec 2026). Code, tests, an original sample script and README are public on GitHub; it runs locally with your own Gemini key. It writes prompts; it doesn't generate images or video.",
+    period: "Jul – Dec 2026",
+    context: "Internship project · Genipix AI",
     categories: ["generative"],
     stack: ["python", "fastapi", "gemini", "llms", "structured-outputs", "prompt-engineering", "sql", "html-css", "github"],
     problem:
