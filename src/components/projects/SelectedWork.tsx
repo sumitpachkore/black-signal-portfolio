@@ -185,7 +185,19 @@ export function SelectedWork() {
                 <Link href={`/work/${p.slug}`} className="group block" data-cursor="View" draggable={false}>
                   <div className="relative overflow-hidden border border-line transition-colors duration-500 group-hover:border-line-strong">
                     <div className="transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.025]">
-                      <ProjectVisual variant={p.visual} title={p.title} />
+                      {p.screenshots?.length ? (
+                        // Real screenshots replace the illustration when they exist.
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={p.screenshots[0].src}
+                          alt={p.screenshots[0].alt}
+                          loading="lazy"
+                          draggable={false}
+                          className="block aspect-[16/10] w-full object-cover object-top"
+                        />
+                      ) : (
+                        <ProjectVisual variant={p.visual} title={p.title} />
+                      )}
                     </div>
                     <div className="absolute bottom-0 right-0 flex items-center gap-3 border-l border-t border-line bg-obsidian px-3 py-2">
                       <StatusBadge status={p.status} />

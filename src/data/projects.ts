@@ -74,6 +74,10 @@ export const projects: Project[] = [
     ],
     architectureId: "business-agent",
     repo: "https://github.com/sumitpachkore/ai-business-agent",
+    screenshots: [
+      { src: "/work/business-agent-1.webp", alt: "The agent flagging an email from a lookalike supplier domain that asks for payment to new bank details, with a task created to check it and a second email flagged for prompt injection." },
+      { src: "/work/business-agent-2.webp", alt: "Seven actions waiting for approval: reply drafts checked to go only to the sender, with buttons to send, edit or reject." },
+    ],
     visual: "inbox",
   },
   {
@@ -121,6 +125,10 @@ export const projects: Project[] = [
     ],
     architectureId: "doc-intel",
     repo: "https://github.com/sumitpachkore/document-intelligence",
+    screenshots: [
+      { src: "/work/document-intelligence-1.webp", alt: "An invoice under review: the PDF beside the extracted fields, each showing the line it came from, with a failed check saying the grand total is ₹1,000 more than the items and tax add up to." },
+      { src: "/work/document-intelligence-2.webp", alt: "The invoice list after reading five sample documents: two ready to approve, two needing review with the reason, and a purchase order recognised as not an invoice." },
+    ],
     visual: "document",
   },
   {
@@ -172,6 +180,10 @@ export const projects: Project[] = [
     ],
     architectureId: "traffic-monitor",
     repo: "https://github.com/sumitpachkore/ai-traffic-monitor",
+    screenshots: [
+      { src: "/work/traffic-monitoring-1.webp", alt: "Lanewatch analysing the sample motorway clip: vehicles boxed and labelled, the counting line across the road, and a counter showing 11 vehicles, 7 towards the camera and 4 away." },
+      { src: "/work/traffic-monitoring-2.webp", alt: "Lanewatch results: traffic over time by direction, congestion level per carriageway, a plain-language summary and the list of crossings." },
+    ],
     visual: "traffic",
   },
   {
@@ -221,6 +233,10 @@ export const projects: Project[] = [
     ],
     architectureId: "bi-analyst",
     repo: "https://github.com/sumitpachkore/ai-bi-analyst",
+    screenshots: [
+      { src: "/work/business-intelligence-1.webp", alt: "BI Analyst answering “Compare revenue by city in 2025”: an AI summary, the key numbers and a bar chart, in Indian number format." },
+      { src: "/work/business-intelligence-2.webp", alt: "The chart, the result table and the SQL Gemini wrote, which was checked as read-only before it ran." },
+    ],
     visual: "query",
   },
   {
@@ -269,6 +285,10 @@ export const projects: Project[] = [
     ],
     architectureId: "film-director",
     repo: "https://github.com/sumitpachkore/ai-film-director",
+    screenshots: [
+      { src: "/work/ai-film-director-1.webp", alt: "A scene in AI Film Director: the colour-coded stripboard, the screenplay text, and storyboard panels with shot size, description, cast and prompt buttons." },
+      { src: "/work/ai-film-director-2.webp", alt: "The continuity check flagging that Meera’s raincoat is yellow in scene 1 and red in scene 4 on the same story day." },
+    ],
     visual: "storyboard",
   },
   {
