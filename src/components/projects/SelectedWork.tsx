@@ -225,6 +225,32 @@ export function SelectedWork() {
                     {p.stack.length > 5 && <li className="chip">+{p.stack.length - 5}</li>}
                   </ul>
                 </Link>
+                {/* Proof row sits outside the card link: links can't nest. */}
+                {(p.tests || p.repo) && (
+                  <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 pl-[calc(1.5rem+1rem)]">
+                    {p.tests ? (
+                      p.ci ? (
+                        <a href={p.ci} target="_blank" rel="noopener noreferrer" className="label text-bone transition-colors hover:text-signal">
+                          {p.tests} tests · run on every push
+                        </a>
+                      ) : (
+                        <span className="label text-bone">{p.tests} tests</span>
+                      )
+                    ) : null}
+                    {p.repo && (
+                      <a
+                        href={p.repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${p.title} code on GitHub (opens in a new tab)`}
+                        className="label inline-flex items-center gap-1 text-bone transition-colors hover:text-signal"
+                      >
+                        Code on GitHub
+                        <ArrowUpRight size={13} aria-hidden />
+                      </a>
+                    )}
+                  </div>
+                )}
               </motion.li>
             ))}
           </AnimatePresence>

@@ -37,6 +37,10 @@ export interface Project {
   results?: string[];
   architectureId?: string; // id in data/architectures.ts
   repo?: string; // only real, verified URLs
+  /** Automated tests in the repo, counted with pytest --collect-only */
+  tests?: number;
+  /** Tests run on GitHub Actions on every push: the workflow page */
+  ci?: string;
   demo?: string; // only real, verified URLs
   screenshots?: { src: string; alt: string }[];
   visual: VisualVariant;
