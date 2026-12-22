@@ -46,12 +46,11 @@ const SCENARIOS: { id: string; chip: string; project: string; hops: { node: Node
     chip: "Competitor news",
     project: "Market Intelligence",
     hops: [
-      { node: "input", text: "The daily schedule starts a run at 08:00" },
+      { node: "input", text: "A run starts; a reviewer approves the competitor list by email" },
       { node: "tools", text: "Search and news APIs return 9 signals" },
-      { node: "model", text: "Summarised, then labelled as JSON: risk High" },
-      { node: "check", text: "High risk, so it needs approval" },
-      { node: "human", text: "A reviewer approves it by email" },
-      { node: "out", text: "Alert sent to stakeholders" },
+      { node: "model", text: "Summarised, then rated as JSON: risk Medium" },
+      { node: "check", text: "Medium or high, so an alert is needed" },
+      { node: "out", text: "Alert emailed and the run logged to Sheets" },
     ],
   },
   {

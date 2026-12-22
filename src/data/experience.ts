@@ -152,14 +152,15 @@ export const timeline: TimelineItem[] = [
   },
   {
     id: "market-intelligence",
-    period: "2026",
+    period: "Nov 2026",
     kind: "project",
     title: "Built: Real-Time Market Intelligence Platform",
     org: "Project · n8n",
     summary:
-      "A scheduled multi-agent n8n workflow that gathers the last 24 hours of competitor news, summarises it with LLM chains, classifies risk and asks a person to approve by email before any alert goes out.",
-    tech: ["n8n", "openai", "gemini", "structured-outputs", "ai-agents", "agentic-workflows", "tool-calling", "rest-apis", "gmail", "sheets"],
+      "A scheduled multi-agent n8n workflow: an AI agent proposes competitors, a person approves the list by email, a second agent gathers the last 24 hours of news, and LLM chains summarise it and rate the risk, with email alerts and a Google Sheets log.",
+    tech: ["n8n", "openai", "structured-outputs", "ai-agents", "agentic-workflows", "tool-calling", "rest-apis", "gmail", "sheets"],
     projects: ["market-intelligence"],
+    links: [{ label: "Workflow on GitHub", href: "https://github.com/sumitpachkore/market-intelligence-n8n" }],
   },
   {
     id: "secure-code-review",

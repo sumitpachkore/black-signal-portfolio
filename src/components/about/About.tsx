@@ -28,7 +28,7 @@ const MODES = [
     ],
     examples: [
       { slug: "ticket-classification", note: "Low-confidence tickets were queued for people and for retraining." },
-      { slug: "market-intelligence", note: "A person approves by email before any risk alert goes out." },
+      { slug: "market-intelligence", note: "A person approves the AI's competitor list by email before the analysis runs." },
     ],
   },
   {
