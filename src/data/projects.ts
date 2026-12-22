@@ -342,6 +342,9 @@ export const projects: Project[] = [
     ],
     architectureId: "market-intel",
     repo: "https://github.com/sumitpachkore/market-intelligence-n8n",
+    screenshots: [
+      { src: "/work/market-intelligence-1.webp", alt: "The Market Intelligence workflow in n8n: schedule trigger, competitor AI agent with a SerpAPI tool and output parser, Gmail approval, market-insights agent with SerpAPI and NewsAPI tools, summarisation and risk-analysis LLM nodes, information extractor, a high-or-medium risk check, alert email and a Google Sheets log." },
+    ],
     visual: "signal",
   },
   {
