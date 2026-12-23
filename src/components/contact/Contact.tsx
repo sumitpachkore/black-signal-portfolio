@@ -119,9 +119,9 @@ export function Contact() {
             </div>
             <ul data-reveal className="mt-10 border-t border-line">
               {[
-                { label: "LinkedIn", href: profile.linkedin, meta: "/in/sumitpachkore" },
+                { label: "LinkedIn", href: profile.linkedin, meta: "linkedin.com/in/sumitpachkore" },
                 { label: "GitHub", href: profile.github, meta: "@sumitpachkore" },
-                { label: "Resume", href: profile.resume, meta: "PDF · Nov 2026" },
+                { label: "Resume", href: profile.resume, meta: "PDF · Dec 2026" },
               ].map((l) => (
                 <li key={l.label} className="border-b border-line">
                   <a href={l.href} target="_blank" rel="noopener" className="group flex items-center justify-between py-5" data-cursor="Open">
