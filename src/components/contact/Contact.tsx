@@ -119,7 +119,7 @@ export function Contact() {
             </div>
             <ul data-reveal className="mt-10 border-t border-line">
               {[
-                { label: "LinkedIn", href: profile.linkedin, meta: "/in/sumit-pachkore-685b9228a" },
+                { label: "LinkedIn", href: profile.linkedin, meta: "/in/sumitpachkore" },
                 { label: "GitHub", href: profile.github, meta: "@sumitpachkore" },
                 { label: "Resume", href: profile.resume, meta: "PDF · Nov 2026" },
               ].map((l) => (

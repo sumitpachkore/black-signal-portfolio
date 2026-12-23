@@ -87,7 +87,7 @@ export function Terminal({ className }: { className?: string }) {
       case "contact":
         return [
           { t: `email     ${profile.email}`, href: `mailto:${profile.email}` },
-          { t: "linkedin  linkedin.com/in/sumit-pachkore-685b9228a", href: profile.linkedin, external: true },
+          { t: "linkedin  linkedin.com/in/sumitpachkore", href: profile.linkedin, external: true },
           { t: "github    github.com/sumitpachkore", href: profile.github, external: true },
         ];
       case "resume":
