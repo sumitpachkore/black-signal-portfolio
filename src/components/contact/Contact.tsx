@@ -124,7 +124,7 @@ export function Contact() {
                 { label: "Resume", href: profile.resume, meta: "PDF · Dec 2026" },
               ].map((l) => (
                 <li key={l.label} className="border-b border-line">
-                  <a href={l.href} target="_blank" rel="noopener" className="group flex items-center justify-between py-5" data-cursor="Open">
+                  <a href={l.href} target="_blank" rel="noopener" className="group flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-5" data-cursor="Open">
                     <span className="font-display text-2xl tracking-tight group-hover:text-signal">{l.label}</span>
                     <span className="label flex items-center gap-2">
                       {l.meta} <ArrowUpRight size={14} aria-hidden className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
