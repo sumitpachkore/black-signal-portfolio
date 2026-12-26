@@ -14,7 +14,7 @@ export const profile = {
   resume: "/resume/Sumit-Pachkore-Resume.pdf",
   languages: ["English", "Hindi", "Marathi", "Japanese"],
   summary:
-    "Final-year B.Tech Computer Science student specialising in Artificial Intelligence and Analytics, with hands-on experience building LLM-powered multi-agent workflows in n8n, ML pipelines on Google Cloud Vertex AI and AI-assisted security tools.",
+    "Final-year B.Tech Computer Science student specialising in AI and Analytics. I build AI agents and document tools with Gemini, traffic computer vision that runs on a CPU, and LLM workflows in n8n, and I trained a ticket classifier on Google Cloud Vertex AI.",
 } as const;
 
 /** Canonical origin. Falls back to Vercel's production domain, then localhost; a malformed value never breaks the build. */

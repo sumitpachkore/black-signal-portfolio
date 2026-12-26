@@ -59,7 +59,7 @@ Optimisations made during this pass:
 | `/api/lab` without a key | `503 not_configured`; UI shows SIMULATED | ✅ |
 | `/api/lab` validation | Empty / too short / too long / bad mode → 400 | ✅ |
 | `/api/lab` live path | Tested against a local **mock** OpenAI-compatible server (`OPENAI_BASE_URL`), not a real provider: sanitiser drops unknown keys, extract adds deterministic rule checks, timeout and 429 rate limit work | ✅ (mock) |
-| `/api/contact` | Validation errors → 400; honeypot → silent 200; no Resend key → 503 with a pre-filled mailto fallback; 4th request in 10 min → 429 | ✅ |
+| Contact | Name and message fill in Gmail and email-app links; nothing is sent by the site | ✅ |
 | Document demo (rules) | Invoice passes; purchase order flags the deliberate total mismatch; leave request flags the reversed dates; "Subtotal" no longer matches "Total" | ✅ |
 | Responsive | No horizontal overflow at 360 / 390 / 430 / 768 / 1024 / 1440 px | ✅ |
 | Console | No errors or hydration warnings on the production build | ✅ |
@@ -68,7 +68,6 @@ Optimisations made during this pass:
 **Not yet tested:**
 
 - a real Gemini or OpenAI key, end to end
-- real Resend delivery
 - Safari and Firefox (only Chromium was used)
 - a physical touch device (touch was tested only through Chromium mobile emulation)
 - screen readers (accessibility was checked with Lighthouse/axe and keyboard only)

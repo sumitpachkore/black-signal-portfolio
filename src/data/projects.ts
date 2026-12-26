@@ -72,6 +72,11 @@ export const projects: Project[] = [
       "It flagged both planted traps: a lookalike supplier address asking for payment to new bank details, and an email telling the AI to mark orders paid and send out the customer list.",
       "Order totals, payment amounts and meeting slots all passed their checks against the business's data. In tests, a fake model that invents an amount, replies elsewhere or books over a meeting is stopped.",
     ],
+    highlights: [
+      { value: "10 emails", label: "handled in about 75 seconds in a live Gemini run" },
+      { value: "2 of 2", label: "planted scam emails flagged" },
+      { value: "44 tests", label: "run on every push" },
+    ],
     architectureId: "business-agent",
     repo: "https://github.com/sumitpachkore/ai-business-agent",
     tests: 44,
@@ -124,6 +129,11 @@ export const projects: Project[] = [
     results: [
       "On the five made-up sample documents, the clean invoice and the blurred, tilted photo pass all 12 checks; the ₹1,000 total error, the mistyped GSTIN character and the due date before the invoice date are each caught, and the purchase order is recognised as not an invoice.",
       "A value the model invents is flagged as not in the document, covered by a test.",
+    ],
+    highlights: [
+      { value: "3 of 3", label: "planted invoice errors caught, including a ₹1,000 total mismatch" },
+      { value: "12 checks", label: "on totals, GST, GSTINs, dates and duplicates" },
+      { value: "54 tests", label: "run on every push" },
     ],
     architectureId: "doc-intel",
     repo: "https://github.com/sumitpachkore/document-intelligence",
@@ -182,6 +192,11 @@ export const projects: Project[] = [
       "About 0.3 s per analysed frame on a 14-core laptop CPU, so a 30-second clip takes roughly a minute.",
       "Light daytime traffic on one clip: a check, not a benchmark.",
     ],
+    highlights: [
+      { value: "11 of 11", label: "vehicles matched the hand count on the test clip" },
+      { value: "0.3 s", label: "per analysed frame on a laptop CPU" },
+      { value: "33 tests", label: "run on every push" },
+    ],
     architectureId: "traffic-monitor",
     repo: "https://github.com/sumitpachkore/ai-traffic-monitor",
     tests: 33,
@@ -236,6 +251,11 @@ export const projects: Project[] = [
     results: [
       "On the example store file, the total from questions matches the file's own Grand Total row exactly (₹2,63,97,446).",
       "Writes, multiple statements, system tables and other uploads' data are all refused, each covered by a test.",
+    ],
+    highlights: [
+      { value: "₹2,63,97,446", label: "matches the sales file's own grand total exactly" },
+      { value: "Read-only", label: "every AI-written query is checked before it runs" },
+      { value: "47 tests", label: "run on every push" },
     ],
     architectureId: "bi-analyst",
     repo: "https://github.com/sumitpachkore/ai-bi-analyst",
@@ -292,6 +312,11 @@ export const projects: Project[] = [
       "The continuity check caught the slip planted in the sample: Meera's raincoat is yellow in scene 1 and red in scene 4, on the same day.",
       "In tests, a fake model that invents a character, a location and a prop has the first two removed and the prop flagged.",
     ],
+    highlights: [
+      { value: "9 seconds", label: "to break down the six-scene sample script" },
+      { value: "Colour slip", label: "planted in the sample script was caught" },
+      { value: "53 tests", label: "run on every push" },
+    ],
     architectureId: "film-director",
     repo: "https://github.com/sumitpachkore/ai-film-director",
     tests: 53,
@@ -339,6 +364,11 @@ export const projects: Project[] = [
       "The approval check in the exported workflow always passes: the If node tests a fixed true instead of the Gmail reply.",
       "Competitor names are typed into the approval email and the insights prompt instead of taken from the first agent's output.",
       "The summarisation, risk and extraction prompts hold the 10 November 2026 test run's output as fixed text, so later runs re-analyse that day's findings.",
+    ],
+    highlights: [
+      { value: "2 AI agents", label: "one finds competitors, one gathers the news" },
+      { value: "24 hours", label: "of news and social signals, gathered by the second agent" },
+      { value: "Every run", label: "logged to Google Sheets" },
     ],
     architectureId: "market-intel",
     repo: "https://github.com/sumitpachkore/market-intelligence-n8n",
@@ -390,6 +420,11 @@ export const projects: Project[] = [
       "Ideas from my internship report: try Gemini 2.5 Flash, add multi-language support, retrain automatically from flagged tickets, and connect to a chatbot or support dashboard.",
     ],
     results: ["The retraining workflow improved accuracy by 10–15% over time (as recorded on the resume)."],
+    highlights: [
+      { value: "10–15%", label: "accuracy improvement over time from retraining" },
+      { value: "75%", label: "confidence needed before a ticket is routed automatically" },
+      { value: "60 hours", label: "internship project at IPABOTS" },
+    ],
     architectureId: "tickets",
     visual: "tickets",
   },

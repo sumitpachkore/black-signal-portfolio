@@ -35,6 +35,8 @@ export interface Project {
   implementation?: ProjectSection[];
   challenges?: string[];
   results?: string[];
+  /** Up to three short facts shown at the top of the case study. Each must also be stated in results, built or tests. */
+  highlights?: { value: string; label: string }[];
   architectureId?: string; // id in data/architectures.ts
   repo?: string; // only real, verified URLs
   /** Automated tests in the repo, counted with pytest --collect-only */

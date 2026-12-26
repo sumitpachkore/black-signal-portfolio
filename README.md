@@ -41,7 +41,7 @@ If `node` isn't found in a new terminal after installing it with winget, open a 
 
 ## Environment variables
 
-All variables are optional. Without them, the site runs fully: the "Try it" demos are clearly labelled **SIMULATED**, and the contact form falls back to a pre-filled email.
+All variables are optional. Without them, the site runs fully: the "Try it" demos are clearly labelled **SIMULATED**.
 
 | Variable | Purpose |
 | --- | --- |
@@ -50,7 +50,6 @@ All variables are optional. Without them, the site runs fully: the "Try it" demo
 | `LLM_MODEL` | Model override. Defaults: `gemini-2.5-flash`, `gpt-4.1-mini`. Check that these are still current. |
 | `OPENAI_BASE_URL` | Any OpenAI-compatible endpoint (e.g. a proxy or a local server) |
 | `LAB_RATE_LIMIT`, `LAB_RATE_WINDOW_SEC` | Live requests allowed per IP per window (default 8 per 10 min) |
-| `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Contact form delivery through [Resend](https://resend.com). The sender domain must be verified in Resend. |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata, the sitemap and the Open Graph image |
 
 Keys are only read in server code (`src/lib/llm.ts` is `server-only`), and they never reach the browser bundle.
@@ -71,7 +70,7 @@ Keys are only read in server code (`src/lib/llm.ts` is `server-only`), and they 
 1. Push the folder to a GitHub repository. `.env*` files are ignored, except `.env.example`.
 2. Import the repository in Vercel. It detects Next.js; the build command `npm run build` works as is.
 3. Add the environment variables above under **Project → Settings → Environment Variables**. Set `NEXT_PUBLIC_SITE_URL` to the production URL.
-4. Deploy. The home page and the 9 case studies are pre-rendered; only `/api/lab` and `/api/contact` run as functions.
+4. Deploy. The home page and the 9 case studies are pre-rendered; only `/api/lab` runs as a function.
 
 Any Node host works too: run `npm run build`, then `npm start`. Put it behind a proxy that sets `x-forwarded-for`.
 
@@ -112,7 +111,7 @@ To use a real screenshot:
 
 ```
 src/
-  app/            routes: home, /work/[slug], api/lab, api/contact, OG image, sitemap, robots, errors
+  app/            routes: home, /work/[slug], api/lab, OG image, sitemap, robots, errors
   components/     one folder per section + navigation, cursor, loader, animations, ui
   data/           all content (see above)
   lib/            llm client, lab + insight engines, rate limiter, sound, observers

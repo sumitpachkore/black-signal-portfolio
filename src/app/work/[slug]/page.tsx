@@ -8,6 +8,7 @@ import { techById } from "@/data/skills";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { ProjectVisual } from "@/components/projects/ProjectVisual";
 import { CaseSection } from "@/components/case-study/CaseSection";
+import { MoreDetail } from "@/components/case-study/MoreDetail";
 import { CaseArchitecture } from "@/components/case-study/CaseArchitecture";
 import { MaskHeading, MaskImage, Reveal } from "@/components/animations/Reveal";
 
@@ -74,13 +75,24 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
                 )}
                 {p.repo && (
                   <a href={p.repo} target="_blank" rel="noopener" className="btn">
-                    Repository <ArrowUpRight size={14} aria-hidden />
+                    Code on GitHub <ArrowUpRight size={14} aria-hidden />
                   </a>
                 )}
               </div>
             )}
           </div>
         </Reveal>
+
+        {p.highlights?.length ? (
+          <dl className="mt-14 grid border-l border-t border-line sm:grid-cols-3">
+            {p.highlights.map((h) => (
+              <div key={h.value} className="flex flex-col-reverse justify-end border-b border-r border-line p-5">
+                <dt className="mt-2 text-sm leading-relaxed text-ash">{h.label}</dt>
+                <dd className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-none tracking-tight text-bone">{h.value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
       </header>
 
       <MaskImage className="shell mt-16 md:mt-24">
@@ -95,43 +107,33 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       </MaskImage>
 
       <div className="shell mt-20 md:mt-32">
-        <CaseSection num={num()} title="Overview">
-          <dl className="grid gap-6 sm:grid-cols-3">
-            <div>
-              <dt className="label">Kind</dt>
-              <dd className="mt-2 text-bone">{p.kicker}</dd>
-            </div>
-            <div>
-              <dt className="label">Status</dt>
-              <dd className="mt-2">
-                <StatusBadge status={p.status} />
-              </dd>
-            </div>
-            <div>
-              <dt className="label">Stack</dt>
-              <dd className="mt-2 text-bone">{p.stack.map((s) => techById[s]?.name ?? s).join(", ")}</dd>
-            </div>
-          </dl>
-        </CaseSection>
-
         {p.problem && (
           <CaseSection num={num()} title="Problem">
             <p className="max-w-3xl text-pretty text-lg leading-relaxed text-ash">{p.problem}</p>
           </CaseSection>
         )}
 
-        {p.goals?.length ? (
-          <CaseSection num={num()} title="Goals">
-            <ol className="grid border-l border-t border-line sm:grid-cols-2">
-              {p.goals.map((g, i) => (
-                <li key={g} className="border-b border-r border-line p-5">
-                  <span className="label text-signal">G{i + 1}</span>
-                  <p className="mt-2 text-bone">{g}</p>
+        {p.results?.length ? (
+          <CaseSection num={num()} title="Results">
+            <ul className="space-y-3">
+              {p.results.map((r) => (
+                <li key={r} className="font-display text-2xl leading-snug tracking-tight text-bone">
+                  {r}
                 </li>
               ))}
-            </ol>
+            </ul>
           </CaseSection>
         ) : null}
+
+        {p.screenshots && p.screenshots.length > 1 && (
+          <CaseSection num={num()} title="Screenshots">
+            <div className="grid gap-4 md:grid-cols-2">
+              {p.screenshots.slice(1).map((s) => (
+                <img key={s.src} src={s.src} alt={s.alt} loading="lazy" className="h-auto w-full border border-line" />
+              ))}
+            </div>
+          </CaseSection>
+        )}
 
         {p.built?.length ? (
           <CaseSection num={num()} title={p.status === "completed" ? "What was built" : "What exists today"}>
@@ -167,22 +169,22 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           </CaseSection>
         )}
 
-        <CaseSection num={num()} title="Technology">
-          <ul className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
-            {p.stack.map((s) => {
-              const t = techById[s];
-              return (
-                <li key={s} className="border-b border-r border-line p-5">
-                  <p className="font-display text-xl tracking-tight text-bone">{t?.name ?? s}</p>
-                  {t && <p className="mt-2 text-sm leading-relaxed text-ash">{t.description}</p>}
+        <CaseSection num={num()} title="More detail">
+          <div className="border-t border-line">
+        {p.goals?.length ? (
+          <MoreDetail title="Goals">
+            <ol className="grid border-l border-t border-line sm:grid-cols-2">
+              {p.goals.map((g, i) => (
+                <li key={g} className="border-b border-r border-line p-5">
+                  <span className="label text-signal">G{i + 1}</span>
+                  <p className="mt-2 text-bone">{g}</p>
                 </li>
-              );
-            })}
-          </ul>
-        </CaseSection>
-
+              ))}
+            </ol>
+          </MoreDetail>
+        ) : null}
         {p.implementation?.length ? (
-          <CaseSection num={num()} title="Implementation">
+          <MoreDetail title="Implementation">
             <div className="grid gap-10 md:grid-cols-2">
               {p.implementation.map((s) => (
                 <div key={s.heading}>
@@ -198,11 +200,10 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
                 </div>
               ))}
             </div>
-          </CaseSection>
+          </MoreDetail>
         ) : null}
-
         {p.challenges?.length ? (
-          <CaseSection num={num()} title="Challenges">
+          <MoreDetail title="Challenges">
             <ul className="space-y-3">
               {p.challenges.map((c) => (
                 <li key={c} className="flex gap-4 text-ash">
@@ -211,30 +212,23 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
                 </li>
               ))}
             </ul>
-          </CaseSection>
+          </MoreDetail>
         ) : null}
-
-        {p.results?.length ? (
-          <CaseSection num={num()} title="Results">
-            <ul className="space-y-3">
-              {p.results.map((r) => (
-                <li key={r} className="font-display text-2xl leading-snug tracking-tight text-bone">
-                  {r}
+        <MoreDetail title="Technology">
+          <ul className="grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
+            {p.stack.map((s) => {
+              const t = techById[s];
+              return (
+                <li key={s} className="border-b border-r border-line p-5">
+                  <p className="font-display text-xl tracking-tight text-bone">{t?.name ?? s}</p>
+                  {t && <p className="mt-2 text-sm leading-relaxed text-ash">{t.description}</p>}
                 </li>
-              ))}
-            </ul>
-          </CaseSection>
-        ) : null}
-
-        {p.screenshots && p.screenshots.length > 1 && (
-          <CaseSection num={num()} title="Screenshots">
-            <div className="grid gap-4 md:grid-cols-2">
-              {p.screenshots.slice(1).map((s) => (
-                <img key={s.src} src={s.src} alt={s.alt} loading="lazy" className="h-auto w-full border border-line" />
-              ))}
-            </div>
-          </CaseSection>
-        )}
+              );
+            })}
+          </ul>
+        </MoreDetail>
+          </div>
+        </CaseSection>
       </div>
 
       {/* Next project */}

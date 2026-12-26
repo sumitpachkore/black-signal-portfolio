@@ -9,7 +9,7 @@ const body = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swa
 const mono = IBM_Plex_Mono({ subsets: ["latin"], variable: "--font-plex-mono", display: "swap", weight: ["400", "500"] });
 
 const description =
-  "Sumit Pachkore, AI engineer and final-year B.Tech student in Pune. LLM workflows in n8n, an ML ticket classifier on Vertex AI, a security review tool and an SSC learning platform.";
+  "AI engineer and final-year B.Tech student in Pune. I build AI agents, invoice-reading tools, traffic computer vision and n8n workflows, with public code.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   applicationName: "Sumit Pachkore",
   authors: [{ name: profile.name, url: profile.linkedin }],
   creator: profile.name,
-  keywords: ["AI Engineer", "Generative AI", "Agentic AI", "Workflow Automation", "n8n", "LLM", "Machine Learning", "Sumit Pachkore", "Pune"],
+  keywords: ["AI Engineer", "Generative AI", "Agentic AI", "AI Agents", "Document AI", "Computer Vision", "Workflow Automation", "n8n", "LLM", "Machine Learning", "Sumit Pachkore", "Pune"],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

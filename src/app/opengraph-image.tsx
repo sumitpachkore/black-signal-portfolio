@@ -21,7 +21,7 @@ export default function OG() {
           </span>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, letterSpacing: 3, color: "#777777", borderTop: "1px solid #333", paddingTop: 20 }}>
-          <span>LLM WORKFLOWS · ML ON VERTEX AI · SECURITY TOOLING</span>
+          <span>AI AGENTS · DOCUMENT AI · COMPUTER VISION</span>
           <span style={{ color: "#C5FF43" }}>THINK IN SYSTEMS.</span>
         </div>
       </div>
