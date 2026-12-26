@@ -12,6 +12,14 @@ export interface ProjectSection {
   points?: string[];
 }
 
+/** Screen recording of the real app */
+export interface DemoVideo {
+  src: string;
+  poster: string;
+  seconds: number;
+  description: string;
+}
+
 export interface Project {
   slug: string;
   index: string; // "01"
@@ -44,6 +52,7 @@ export interface Project {
   /** Tests run on GitHub Actions on every push: the workflow page */
   ci?: string;
   demo?: string; // only real, verified URLs
+  video?: DemoVideo;
   screenshots?: { src: string; alt: string }[];
   visual: VisualVariant;
 }

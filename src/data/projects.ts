@@ -81,6 +81,12 @@ export const projects: Project[] = [
     repo: "https://github.com/sumitpachkore/ai-business-agent",
     tests: 44,
     ci: "https://github.com/sumitpachkore/ai-business-agent/actions/workflows/tests.yml",
+    video: {
+      src: "/work/business-agent-demo.mp4",
+      poster: "/work/business-agent-demo.webp",
+      seconds: 45,
+      description: "The real app on its practice inbox: it flags a lookalike supplier asking for payment to a new bank account, then prepares a customer order that a person approves. Waiting for the AI is sped up.",
+    },
     screenshots: [
       { src: "/work/business-agent-1.webp", alt: "The agent flagging an email from a lookalike supplier domain that asks for payment to new bank details, with a task created to check it and a second email flagged for prompt injection." },
       { src: "/work/business-agent-2.webp", alt: "Seven actions waiting for approval: reply drafts checked to go only to the sender, with buttons to send, edit or reject." },

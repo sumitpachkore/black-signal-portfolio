@@ -8,6 +8,7 @@ import { techById } from "@/data/skills";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { ProjectVisual } from "@/components/projects/ProjectVisual";
 import { CaseSection } from "@/components/case-study/CaseSection";
+import { DemoVideo } from "@/components/case-study/DemoVideo";
 import { MoreDetail } from "@/components/case-study/MoreDetail";
 import { CaseArchitecture } from "@/components/case-study/CaseArchitecture";
 import { MaskHeading, MaskImage, Reveal } from "@/components/animations/Reveal";
@@ -40,6 +41,9 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
   const idx = projects.findIndex((x) => x.slug === p.slug);
   const next = projects[(idx + 1) % projects.length];
   const arch = p.architectureId ? architectureById[p.architectureId] : undefined;
+
+  // The first screenshot is the lead image, unless a video takes that place.
+  const shots = p.screenshots?.slice(p.video ? 0 : 1) ?? [];
 
   // Section numbering only counts sections that actually render.
   let n = 0;
@@ -99,6 +103,9 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       </header>
 
       <MaskImage className="shell mt-16 md:mt-24">
+        {p.video ? (
+          <DemoVideo video={p.video} title={p.title} />
+        ) : (
         <div className="border border-line">
           {p.screenshots?.length ? (
             // Real screenshots replace the illustration when they exist.
@@ -107,6 +114,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             <ProjectVisual variant={p.visual} title={p.title} />
           )}
         </div>
+        )}
       </MaskImage>
 
       <div className="shell mt-20 md:mt-32">
@@ -128,10 +136,10 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           </CaseSection>
         ) : null}
 
-        {p.screenshots && p.screenshots.length > 1 && (
+        {shots.length > 0 && (
           <CaseSection num={num()} title="Screenshots">
             <div className="grid gap-4 md:grid-cols-2">
-              {p.screenshots.slice(1).map((s) => (
+              {shots.map((s) => (
                 <img key={s.src} src={s.src} alt={s.alt} loading="lazy" className="h-auto w-full border border-line" />
               ))}
             </div>
