@@ -14,8 +14,9 @@ export function DemoVideo({ video, title }: { video: Demo; title: string }) {
     void ref.current?.play().catch(() => {});
   };
   return (
-    <figure>
-      <div className="relative border border-line">
+    <figure id="demo" className="flex scroll-mt-28 flex-col gap-5 lg:flex-row lg:items-end lg:gap-10">
+      {/* Sized so the whole player, controls included, fits on screen. */}
+      <div className="relative w-full border border-line md:w-[min(100%,52rem,96svh)] lg:shrink-0 lg:max-w-[68%]">
         <video ref={ref} src={video.src} poster={video.poster} width={1600} height={1000} preload="none" muted playsInline controls={started} tabIndex={started ? 0 : -1} className="block h-auto w-full" aria-label={`${title} demo: ${video.description}`} />
         {!started && (
           <button type="button" onClick={start} className="group absolute inset-0 grid cursor-pointer place-items-center bg-obsidian/35 transition-colors hover:bg-obsidian/20" aria-label={`Play the ${title} demo, ${video.seconds} seconds, no sound`} data-cursor="Play">
@@ -25,7 +26,7 @@ export function DemoVideo({ video, title }: { video: Demo; title: string }) {
           </button>
         )}
       </div>
-      <figcaption className="mt-4 max-w-3xl text-sm leading-relaxed text-ash">{video.description} No sound; captions are in the video.</figcaption>
+      <figcaption className="max-w-xl text-sm leading-relaxed text-ash">{video.description} No sound; captions are in the video.</figcaption>
     </figure>
   );
 }
