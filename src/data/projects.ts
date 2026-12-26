@@ -145,6 +145,12 @@ export const projects: Project[] = [
     repo: "https://github.com/sumitpachkore/document-intelligence",
     tests: 54,
     ci: "https://github.com/sumitpachkore/document-intelligence/actions/workflows/tests.yml",
+    video: {
+      src: "/work/document-intelligence-demo.mp4",
+      poster: "/work/document-intelligence-demo.webp",
+      seconds: 40,
+      description: "The real app reading five made-up sample files: it catches an invoice total that is ₹1,000 too high, shows where each value was read, and a person approves the one that passes. Waiting for the AI is sped up.",
+    },
     screenshots: [
       { src: "/work/document-intelligence-1.webp", alt: "An invoice under review: the PDF beside the extracted fields, each showing the line it came from, with a failed check saying the grand total is ₹1,000 more than the items and tax add up to." },
       { src: "/work/document-intelligence-2.webp", alt: "The invoice list after reading five sample documents: two ready to approve, two needing review with the reason, and a purchase order recognised as not an invoice." },
@@ -207,6 +213,12 @@ export const projects: Project[] = [
     repo: "https://github.com/sumitpachkore/ai-traffic-monitor",
     tests: 33,
     ci: "https://github.com/sumitpachkore/ai-traffic-monitor/actions",
+    video: {
+      src: "/work/traffic-monitoring-demo.mp4",
+      poster: "/work/traffic-monitoring-demo.webp",
+      seconds: 42,
+      description: "The real app analysing a 30-second motorway clip: vehicles are tracked and counted once as they cross the line. It counted 11, the same as a count by hand. The analysis is sped up.",
+    },
     screenshots: [
       { src: "/work/traffic-monitoring-1.webp", alt: "Lanewatch analysing the sample motorway clip: vehicles boxed and labelled, the counting line across the road, and a counter showing 11 vehicles, 7 towards the camera and 4 away." },
       { src: "/work/traffic-monitoring-2.webp", alt: "Lanewatch results: traffic over time by direction, congestion level per carriageway, a plain-language summary and the list of crossings." },
@@ -267,6 +279,12 @@ export const projects: Project[] = [
     repo: "https://github.com/sumitpachkore/ai-bi-analyst",
     tests: 47,
     ci: "https://github.com/sumitpachkore/ai-bi-analyst/actions/workflows/tests.yml",
+    video: {
+      src: "/work/business-intelligence-demo.mp4",
+      poster: "/work/business-intelligence-demo.webp",
+      seconds: 34,
+      description: "The real app on made-up shop data: a plain-English question becomes a chart with the query shown, and a question the data can't answer is refused instead of guessed. Waiting for the AI is sped up.",
+    },
     screenshots: [
       { src: "/work/business-intelligence-1.webp", alt: "BI Analyst answering “Compare revenue by city in 2025”: an AI summary, the key numbers and a bar chart, in Indian number format." },
       { src: "/work/business-intelligence-2.webp", alt: "The chart, the result table and the SQL Gemini wrote, which was checked as read-only before it ran." },
@@ -327,6 +345,12 @@ export const projects: Project[] = [
     repo: "https://github.com/sumitpachkore/ai-film-director",
     tests: 53,
     ci: "https://github.com/sumitpachkore/ai-film-director/actions/workflows/tests.yml",
+    video: {
+      src: "/work/ai-film-director-demo.mp4",
+      poster: "/work/ai-film-director-demo.webp",
+      seconds: 37,
+      description: "The real app on an original sample script: it plans the scenes, storyboards and prompts, then flags a raincoat that changes colour between scenes. Waiting for the AI is sped up.",
+    },
     screenshots: [
       { src: "/work/ai-film-director-1.webp", alt: "A scene in AI Film Director: the colour-coded stripboard, the screenplay text, and storyboard panels with shot size, description, cast and prompt buttons." },
       { src: "/work/ai-film-director-2.webp", alt: "The continuity check flagging that Meera’s raincoat is yellow in scene 1 and red in scene 4 on the same story day." },
