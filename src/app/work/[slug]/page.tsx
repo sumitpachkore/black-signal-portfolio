@@ -21,11 +21,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = projectBySlug[slug];
   if (!p) return {};
   const title = `${p.title}${p.status === "concept" ? " (concept)" : ""}`;
+  // Setting openGraph here replaces the layout's, so the site's preview image has to be named again.
+  const images = [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Sumit Pachkore, AI Engineer" }];
   return {
     title,
     description: p.summary,
     alternates: { canonical: `/work/${p.slug}` },
-    openGraph: { title: `${title} · Sumit Pachkore`, description: p.summary, url: `/work/${p.slug}`, type: "article" },
+    openGraph: { title: `${title} · Sumit Pachkore`, description: p.summary, url: `/work/${p.slug}`, type: "article", images },
+    twitter: { card: "summary_large_image", title: `${title} · Sumit Pachkore`, description: p.summary, images },
   };
 }
 
